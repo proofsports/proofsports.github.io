@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Head-to-Head · NBA · Proof Sports</title>
+<meta name="description" content="Compare any two NBA players side by side: who leads each line, categories won and the verdict.">
+<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/compare/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Head-to-Head">
+<meta property="og:description" content="Compare any two NBA players side by side: who leads each line, categories won and the verdict.">
+<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/compare/">
+<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/compare.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Head-to-Head · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Head-to-Head">
+<meta name="twitter:description" content="Compare any two NBA players side by side: who leads each line, categories won and the verdict.">
+<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/compare.png">
+<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
+<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
+<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
+<script src="/proof-sports/assets/js/tables.js" defer></script>
+<script src="/proof-sports/assets/js/ui.js" defer></script>
+<script src="/proof-sports/assets/js/picker.js" defer></script>
+<script src="/proof-sports/assets/js/format.js" defer></script>
+<script src="/proof-sports/assets/js/compare.js" defer></script></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
+          data-search data-src="/proof-sports/nba/data/players.json"
+          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/proof-sports/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/proof-sports/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu menu--current" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/" aria-current="page">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>Head-to-Head</h1>
+  <p class="lede">Pick any two players. ◀ or ▶ shows who leads each line; ratings closer than
+    3 points are too close to call.
+    <a class="how" href="/proof-sports/nba/methodology/#best-player">How is this calculated?<span class="sr"> (the ratings compared)</span></a></p>
+</div>
+<div class="compare" data-compare data-src="/proof-sports/nba/data/profiles.json" data-player-base="/proof-sports/nba/player/">
+<script type="application/json" data-compare-spec>{"contract": [{"column": "Salary", "edge": null, "label": "Salary 2026-27"}, {"column": "Years Left", "edge": null, "label": "Years left"}, {"column": "Total Remaining", "edge": null, "label": "Total remaining"}, {"column": "Fair Salary", "edge": "high", "label": "Fair salary (by value)"}, {"column": "Value Gap", "edge": "high", "label": "Value gap (fair \u2212 actual)"}, {"column": "Contract", "edge": null, "label": "Contract verdict"}, {"column": "Contract Note", "edge": null, "label": "Note"}], "lines": [{"column": "Team", "edge": null, "label": "Team"}, {"column": "Pos", "edge": null, "label": "Position"}, {"column": "Age", "edge": null, "label": "Age"}, {"column": "Tier", "edge": null, "label": "Best Player Tier"}, {"column": "Best Player", "edge": "high", "label": "Best Player Rating"}, {"column": "Best Player Rank", "edge": "low", "label": "Best Player Rank"}, {"column": "Most Valuable", "edge": "high", "label": "Most Valuable Rating"}, {"column": "Most Valuable Rank", "edge": "low", "label": "Most Valuable Rank"}, {"column": "Offense", "edge": "high", "label": "Offense Rating"}, {"column": "Defense", "edge": "high", "label": "Defense Rating"}, {"column": "Two-Way", "edge": "high", "label": "Two-Way Rating"}, {"column": "Workload", "edge": "high", "label": "Workload Score"}, {"column": "MPG", "edge": "high", "label": "Minutes per game"}, {"column": "PTS", "edge": "high", "label": "Points"}, {"column": "TRB", "edge": "high", "label": "Rebounds"}, {"column": "AST", "edge": "high", "label": "Assists"}, {"column": "STL", "edge": "high", "label": "Steals"}, {"column": "BLK", "edge": "high", "label": "Blocks"}, {"column": "TS%", "edge": "high", "label": "True Shooting %"}, {"column": "BPM", "edge": "high", "label": "Box Plus/Minus"}, {"column": "VORP", "edge": "high", "label": "VORP"}, {"column": "On-Off", "edge": "high", "label": "On-Off (per 100)"}, {"column": "Def Impact", "edge": "high", "label": "Def Impact (DBPM)"}, {"column": "Availability", "edge": "high", "label": "Availability"}, {"column": "Status", "edge": null, "label": "Status"}], "marks": {"left": "\u25c0", "level": "=", "right": "\u25b6"}, "percentiles": [{"column": "Pctl: Scoring", "label": "Scoring"}, {"column": "Pctl: Efficiency (TS%)", "label": "Efficiency (TS%)"}, {"column": "Pctl: Playmaking", "label": "Playmaking"}, {"column": "Pctl: Offensive impact", "label": "Offensive impact"}, {"column": "Pctl: Ball security", "label": "Ball security"}, {"column": "Pctl: Defensive impact", "label": "Defensive impact"}, {"column": "Pctl: Steals", "label": "Steals"}, {"column": "Pctl: Blocks", "label": "Blocks"}, {"column": "Pctl: Def. rebounding", "label": "Def. rebounding"}, {"column": "Pctl: Overall impact (BPM)", "label": "Overall impact (BPM)"}, {"column": "Pctl: Total value (VORP)", "label": "Total value (VORP)"}, {"column": "Pctl: On-Off", "label": "On-Off"}], "texts": {"better": "{winner} is the better player (+{gap} rating, wins {won} of {total} categories)", "better_close": "Too close to call: {a} vs {b} Best Player Rating", "caution": " \u00b7 small-sample caution", "pick_two": "Pick two players above", "valuable": "{winner} means more to his team (+{gap} Most Valuable Rating)", "valuable_close": "Too close to call: {a} vs {b} Most Valuable Rating"}, "too_close": 3.0}</script>
+<form class="compare__form" data-compare-form hidden>
+  <div class="picker-field">
+    <label for="pick-a">First player</label>
+    <div class="picker">
+      <input type="text" id="pick-a" class="picker__input" data-side="a" spellcheck="false">
+      <ul class="picker__list" data-side="a" hidden></ul>
+    </div>
+  </div>
+  <div class="picker-field">
+    <label for="pick-b">Second player</label>
+    <div class="picker">
+      <input type="text" id="pick-b" class="picker__input" data-side="b" spellcheck="false">
+      <ul class="picker__list" data-side="b" hidden></ul>
+    </div>
+  </div>
+</form>
+<p class="note" data-compare-fallback>Head-to-Head needs JavaScript to compare players. Every player's own page has his full numbers:
+  <a href="/proof-sports/nba/search/">find a player</a>.</p>
+<div class="compare__result" data-compare-result aria-live="polite" hidden></div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 13, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Outlook · NBA · Proof Sports</title>
+<meta name="description" content="Projected standings for each conference: record, recent form, projected wins and outlook.">
+<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/outlook/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Team Outlook">
+<meta property="og:description" content="Projected standings for each conference: record, recent form, projected wins and outlook.">
+<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/outlook/">
+<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/outlook.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Team Outlook · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team Outlook">
+<meta name="twitter:description" content="Projected standings for each conference: record, recent form, projected wins and outlook.">
+<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/outlook.png">
+<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
+<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
+<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
+<script src="/proof-sports/assets/js/tables.js" defer></script>
+<script src="/proof-sports/assets/js/ui.js" defer></script>
+<script src="/proof-sports/assets/js/picker.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
+          data-search data-src="/proof-sports/nba/data/players.json"
+          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/proof-sports/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/proof-sports/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu menu--current" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/" aria-current="page">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>Team Outlook</h1>
+  <p class="lede">Each conference by projected seed: where every team is heading, from its strength and recent form.
+    <a class="how" href="/proof-sports/nba/methodology/#outlook">How is this calculated?<span class="sr"> (Team Outlook projection)</span></a></p>
+  <p class="note">Outlook comes from the projected seed. Power tier comes from the power rank on Team Rankings, so a team
+    can be headed for the playoffs while playing like a play-in team, or the other way round.</p>
+</div>
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Conference" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-outlook-east" aria-controls="panel-outlook-east" aria-selected="true">East</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-outlook-west" aria-controls="panel-outlook-west" aria-selected="false" tabindex="-1">West</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-outlook-east" aria-labelledby="tab-outlook-east">
+  <div class="table-card">
+  <div class="table-scroll" role="region" aria-labelledby="outlook-east-caption" tabindex="0"><table id="outlook-east" data-bundle-table="outlook_east" class="data-table">
+<caption id="outlook-east-caption">Eastern Conference projected standings</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Seed" data-format="int" class="n c-rank">Seed</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Record" data-format="record">Record</th>
+<th scope="col" data-col="Last 10" data-format="record" class="p2">Last 10</th>
+<th scope="col" data-col="L10 Margin" data-format="signed1" class="p3">L10 +/-</th>
+<th scope="col" data-col="Proj W" data-format="int" class="n">Proj W</th>
+<th scope="col" data-col="Proj L" data-format="int" class="n p3">Proj L</th>
+<th scope="col" data-col="Outlook" data-format="text">Outlook</th>
+<th scope="col" data-col="Tier" data-format="tier" class="p2">Power tier</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a><span class="extra" data-extra>16-8 · Playoffs</span></td>
+<td data-value="16-8">16-8</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="4.5" class="p3">+4.5</td>
+<td data-value="58.83822000000001" class="n">59</td>
+<td data-value="23.161779999999993" class="n p3">23</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Title Contender" class="p2"><span class="tier t1">Title Contender</span></td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Detroit Pistons" class="c-name"><a href="/proof-sports/nba/rosters/det/">Detroit Pistons</a><span class="extra" data-extra>15-8 · Playoffs</span></td>
+<td data-value="15-8">15-8</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="5.0" class="p3">+5.0</td>
+<td data-value="54.05977" class="n">54</td>
+<td data-value="27.94023" class="n p3">28</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Miami Heat" class="c-name"><a href="/proof-sports/nba/rosters/mia/">Miami Heat</a><span class="extra" data-extra>16-8 · Playoffs</span></td>
+<td data-value="16-8">16-8</td>
+<td data-value="8-2" class="p2">8-2</td>
+<td data-value="5.5" class="p3">+5.5</td>
+<td data-value="48.69402" class="n">49</td>
+<td data-value="33.30598" class="n p3">33</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Atlanta Hawks" class="c-name"><a href="/proof-sports/nba/rosters/atl/">Atlanta Hawks</a><span class="extra" data-extra>15-9 · Playoffs</span></td>
+<td data-value="15-9">15-9</td>
+<td data-value="7-3" class="p2">7-3</td>
+<td data-value="4.3" class="p3">+4.3</td>
+<td data-value="48.1151" class="n">48</td>
+<td data-value="33.8849" class="n p3">34</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Philadelphia 76ers" class="c-name"><a href="/proof-sports/nba/rosters/phi/">Philadelphia 76ers</a><span class="extra" data-extra>18-8 · Playoffs</span></td>
+<td data-value="18-8">18-8</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="-4.3" class="p3">-4.3</td>
+<td data-value="45.09448" class="n">45</td>
+<td data-value="36.90552" class="n p3">37</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="New York Knicks" class="c-name"><a href="/proof-sports/nba/rosters/nyk/">New York Knicks</a><span class="extra" data-extra>13-12 · Playoffs</span></td>
+<td data-value="13-12">13-12</td>
+<td data-value="4-6" class="p2">4-6</td>
+<td data-value="-1.5" class="p3">-1.5</td>
+<td data-value="43.45624" class="n">43</td>
+<td data-value="38.54376" class="n p3">39</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Toronto Raptors" class="c-name"><a href="/proof-sports/nba/rosters/tor/">Toronto Raptors</a><span class="extra" data-extra>10-13 · Play-In</span></td>
+<td data-value="10-13">10-13</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="2.3" class="p3">+2.3</td>
+<td data-value="41.09654" class="n">41</td>
+<td data-value="40.90346" class="n p3">41</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Orlando Magic" class="c-name"><a href="/proof-sports/nba/rosters/orl/">Orlando Magic</a><span class="extra" data-extra>12-11 · Play-In</span></td>
+<td data-value="12-11">12-11</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="2.5" class="p3">+2.5</td>
+<td data-value="38.22904" class="n">38</td>
+<td data-value="43.77096" class="n p3">44</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Indiana Pacers" class="c-name"><a href="/proof-sports/nba/rosters/ind/">Indiana Pacers</a><span class="extra" data-extra>9-15 · Play-In</span></td>
+<td data-value="9-15">9-15</td>
+<td data-value="4-6" class="p2">4-6</td>
+<td data-value="0.1" class="p3">+0.1</td>
+<td data-value="33.27242" class="n">33</td>
+<td data-value="48.72758" class="n p3">49</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Cleveland Cavaliers" class="c-name"><a href="/proof-sports/nba/rosters/cle/">Cleveland Cavaliers</a><span class="extra" data-extra>10-15 · Play-In</span></td>
+<td data-value="10-15">10-15</td>
+<td data-value="2-8" class="p2">2-8</td>
+<td data-value="-11.0" class="p3">-11.0</td>
+<td data-value="30.82552" class="n">31</td>
+<td data-value="51.17448" class="n p3">51</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="10">
+<td data-value="11" class="n c-rank">11</td>
+<td data-value="Chicago Bulls" class="c-name"><a href="/proof-sports/nba/rosters/chi/">Chicago Bulls</a><span class="extra" data-extra>9-14 · Lottery</span></td>
+<td data-value="9-14">9-14</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="0.9" class="p3">+0.9</td>
+<td data-value="24.81259" class="n">25</td>
+<td data-value="57.18741" class="n p3">57</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="11">
+<td data-value="12" class="n c-rank">12</td>
+<td data-value="Washington Wizards" class="c-name"><a href="/proof-sports/nba/rosters/was/">Washington Wizards</a><span class="extra" data-extra>9-16 · Lottery</span></td>
+<td data-value="9-16">9-16</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="-3.0" class="p3">-3.0</td>
+<td data-value="24.27657" class="n">24</td>
+<td data-value="57.72343" class="n p3">58</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="12">
+<td data-value="13" class="n c-rank">13</td>
+<td data-value="Brooklyn Nets" class="c-name"><a href="/proof-sports/nba/rosters/brk/">Brooklyn Nets</a><span class="extra" data-extra>8-15 · Lottery</span></td>
+<td data-value="8-15">8-15</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="-4.1" class="p3">-4.1</td>
+<td data-value="23.773649999999996" class="n">24</td>
+<td data-value="58.226350000000004" class="n p3">58</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="13">
+<td data-value="14" class="n c-rank">14</td>
+<td data-value="Charlotte Hornets" class="c-name"><a href="/proof-sports/nba/rosters/cho/">Charlotte Hornets</a><span class="extra" data-extra>6-17 · Lottery</span></td>
+<td data-value="6-17">6-17</td>
+<td data-value="2-8" class="p2">2-8</td>
+<td data-value="-3.3" class="p3">-3.3</td>
+<td data-value="18.911559999999998" class="n">19</td>
+<td data-value="63.088440000000006" class="n p3">63</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="14">
+<td data-value="15" class="n c-rank">15</td>
+<td data-value="Milwaukee Bucks" class="c-name"><a href="/proof-sports/nba/rosters/mil/">Milwaukee Bucks</a><span class="extra" data-extra>5-21 · Lottery</span></td>
+<td data-value="5-21">5-21</td>
+<td data-value="4-6" class="p2">4-6</td>
+<td data-value="-6.5" class="p3">-6.5</td>
+<td data-value="16.682159999999996" class="n">17</td>
+<td data-value="65.31784" class="n p3">65</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+  </div>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-outlook-west" aria-labelledby="tab-outlook-west">
+  <div class="table-card">
+  <div class="table-scroll" role="region" aria-labelledby="outlook-west-caption" tabindex="0"><table id="outlook-west" data-bundle-table="outlook_west" class="data-table">
+<caption id="outlook-west-caption">Western Conference projected standings</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Seed" data-format="int" class="n c-rank">Seed</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Record" data-format="record">Record</th>
+<th scope="col" data-col="Last 10" data-format="record" class="p2">Last 10</th>
+<th scope="col" data-col="L10 Margin" data-format="signed1" class="p3">L10 +/-</th>
+<th scope="col" data-col="Proj W" data-format="int" class="n">Proj W</th>
+<th scope="col" data-col="Proj L" data-format="int" class="n p3">Proj L</th>
+<th scope="col" data-col="Outlook" data-format="text">Outlook</th>
+<th scope="col" data-col="Tier" data-format="tier" class="p2">Power tier</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a><span class="extra" data-extra>20-5 · Playoffs</span></td>
+<td data-value="20-5">20-5</td>
+<td data-value="8-2" class="p2">8-2</td>
+<td data-value="9.9" class="p3">+9.9</td>
+<td data-value="68.72075000000001" class="n">69</td>
+<td data-value="13.27924999999999" class="n p3">13</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Title Contender" class="p2"><span class="tier t1">Title Contender</span></td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a><span class="extra" data-extra>19-5 · Playoffs</span></td>
+<td data-value="19-5">19-5</td>
+<td data-value="8-2" class="p2">8-2</td>
+<td data-value="8.5" class="p3">+8.5</td>
+<td data-value="67.04429999999999" class="n">67</td>
+<td data-value="14.955700000000007" class="n p3">15</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Title Contender" class="p2"><span class="tier t1">Title Contender</span></td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a><span class="extra" data-extra>19-7 · Playoffs</span></td>
+<td data-value="19-7">19-7</td>
+<td data-value="8-2" class="p2">8-2</td>
+<td data-value="7.6" class="p3">+7.6</td>
+<td data-value="62.72648" class="n">63</td>
+<td data-value="19.273519999999998" class="n p3">19</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Title Contender" class="p2"><span class="tier t1">Title Contender</span></td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a><span class="extra" data-extra>17-9 · Playoffs</span></td>
+<td data-value="17-9">17-9</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="2.7" class="p3">+2.7</td>
+<td data-value="56.716319999999996" class="n">57</td>
+<td data-value="25.283680000000004" class="n p3">25</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Los Angeles Lakers" class="c-name"><a href="/proof-sports/nba/rosters/lal/">Los Angeles Lakers</a><span class="extra" data-extra>18-6 · Playoffs</span></td>
+<td data-value="18-6">18-6</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="1.8" class="p3">+1.8</td>
+<td data-value="56.49344" class="n">56</td>
+<td data-value="25.50656" class="n p3">26</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Portland Trail Blazers" class="c-name"><a href="/proof-sports/nba/rosters/por/">Portland Trail Blazers</a><span class="extra" data-extra>15-10 · Playoffs</span></td>
+<td data-value="15-10">15-10</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="-0.9" class="p3">-0.9</td>
+<td data-value="52.75452000000001" class="n">53</td>
+<td data-value="29.245479999999993" class="n p3">29</td>
+<td data-value="Playoffs">Playoffs</td>
+<td data-value="Playoff Team" class="p2"><span class="tier t2">Playoff Team</span></td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Dallas Mavericks" class="c-name"><a href="/proof-sports/nba/rosters/dal/">Dallas Mavericks</a><span class="extra" data-extra>13-10 · Play-In</span></td>
+<td data-value="13-10">13-10</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="1.5" class="p3">+1.5</td>
+<td data-value="47.93213" class="n">48</td>
+<td data-value="34.06787" class="n p3">34</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Golden State Warriors" class="c-name"><a href="/proof-sports/nba/rosters/gsw/">Golden State Warriors</a><span class="extra" data-extra>14-10 · Play-In</span></td>
+<td data-value="14-10">14-10</td>
+<td data-value="6-4" class="p2">6-4</td>
+<td data-value="-1.8" class="p3">-1.8</td>
+<td data-value="45.985839999999996" class="n">46</td>
+<td data-value="36.014160000000004" class="n p3">36</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Oklahoma City Thunder" class="c-name"><a href="/proof-sports/nba/rosters/okc/">Oklahoma City Thunder</a><span class="extra" data-extra>12-12 · Play-In</span></td>
+<td data-value="12-12">12-12</td>
+<td data-value="3-7" class="p2">3-7</td>
+<td data-value="-1.4" class="p3">-1.4</td>
+<td data-value="44.713159999999995" class="n">45</td>
+<td data-value="37.286840000000005" class="n p3">37</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Play-In" class="p2"><span class="tier t3">Play-In</span></td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Denver Nuggets" class="c-name"><a href="/proof-sports/nba/rosters/den/">Denver Nuggets</a><span class="extra" data-extra>13-10 · Play-In</span></td>
+<td data-value="13-10">13-10</td>
+<td data-value="5-5" class="p2">5-5</td>
+<td data-value="-3.1" class="p3">-3.1</td>
+<td data-value="41.42915" class="n">41</td>
+<td data-value="40.57085" class="n p3">41</td>
+<td data-value="Play-In">Play-In</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="10">
+<td data-value="11" class="n c-rank">11</td>
+<td data-value="Phoenix Suns" class="c-name"><a href="/proof-sports/nba/rosters/pho/">Phoenix Suns</a><span class="extra" data-extra>10-14 · Lottery</span></td>
+<td data-value="10-14">10-14</td>
+<td data-value="3-7" class="p2">3-7</td>
+<td data-value="-4.6" class="p3">-4.6</td>
+<td data-value="35.49738" class="n">35</td>
+<td data-value="46.50262" class="n p3">47</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="11">
+<td data-value="12" class="n c-rank">12</td>
+<td data-value="Utah Jazz" class="c-name"><a href="/proof-sports/nba/rosters/uta/">Utah Jazz</a><span class="extra" data-extra>7-19 · Lottery</span></td>
+<td data-value="7-19">7-19</td>
+<td data-value="4-6" class="p2">4-6</td>
+<td data-value="-2.4" class="p3">-2.4</td>
+<td data-value="30.084319999999998" class="n">30</td>
+<td data-value="51.91568" class="n p3">52</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Fringe" class="p2"><span class="tier t4">Fringe</span></td>
+</tr>
+<tr data-row="12">
+<td data-value="13" class="n c-rank">13</td>
+<td data-value="Los Angeles Clippers" class="c-name"><a href="/proof-sports/nba/rosters/lac/">Los Angeles Clippers</a><span class="extra" data-extra>5-18 · Lottery</span></td>
+<td data-value="5-18">5-18</td>
+<td data-value="1-9" class="p2">1-9</td>
+<td data-value="-6.2" class="p3">-6.2</td>
+<td data-value="27.04299" class="n">27</td>
+<td data-value="54.95701" class="n p3">55</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="13">
+<td data-value="14" class="n c-rank">14</td>
+<td data-value="New Orleans Pelicans" class="c-name"><a href="/proof-sports/nba/rosters/nop/">New Orleans Pelicans</a><span class="extra" data-extra>7-18 · Lottery</span></td>
+<td data-value="7-18">7-18</td>
+<td data-value="2-8" class="p2">2-8</td>
+<td data-value="-5.2" class="p3">-5.2</td>
+<td data-value="23.931849999999997" class="n">24</td>
+<td data-value="58.06815" class="n p3">58</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+<tr data-row="14">
+<td data-value="15" class="n c-rank">15</td>
+<td data-value="Sacramento Kings" class="c-name"><a href="/proof-sports/nba/rosters/sac/">Sacramento Kings</a><span class="extra" data-extra>3-20 · Lottery</span></td>
+<td data-value="3-20">3-20</td>
+<td data-value="2-8" class="p2">2-8</td>
+<td data-value="-10.8" class="p3">-10.8</td>
+<td data-value="14.899120000000002" class="n">15</td>
+<td data-value="67.10088" class="n p3">67</td>
+<td data-value="Lottery">Lottery</td>
+<td data-value="Lottery" class="p2"><span class="tier t5">Lottery</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+  </div>
+
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 13, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

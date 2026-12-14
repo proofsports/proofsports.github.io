@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology · NBA · Proof Sports</title>
+<meta name="description" content="How the NBA ratings work: the 0-100 scale, the tiers, what each score is built from, and the stats behind them.">
+<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/methodology/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Methodology">
+<meta property="og:description" content="How the NBA ratings work: the 0-100 scale, the tiers, what each score is built from, and the stats behind them.">
+<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/methodology/">
+<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/methodology.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Methodology · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Methodology">
+<meta name="twitter:description" content="How the NBA ratings work: the 0-100 scale, the tiers, what each score is built from, and the stats behind them.">
+<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/methodology.png">
+<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
+<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
+<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
+<script src="/proof-sports/assets/js/tables.js" defer></script>
+<script src="/proof-sports/assets/js/ui.js" defer></script>
+<script src="/proof-sports/assets/js/picker.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
+          data-search data-src="/proof-sports/nba/data/players.json"
+          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/proof-sports/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/proof-sports/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/" aria-current="page">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<aside class="creator-note" aria-label="A note from the creator">
+  <span class="creator-note__mark" aria-hidden="true">P</span>
+  <div class="creator-note__body">
+    <p class="creator-note__title">A note from the creator:</p>
+<p>These rankings are my own. They come from a model I built and tuned myself, not from the NBA or any official source, so think of them as one fan&#39;s take, backed by a lot of numbers. Everything below explains how it works. Dig in, compare players, poke holes in it, and have fun with it.</p>
+  </div>
+</aside>
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>Methodology</h1>
+  <p class="lede">How every number on this site is made: the scale, the tiers, what each score is built from, and the stats behind them.
+    Every weight below is the one the model uses today.</p>
+</div>
+
+<div class="prose">
+<section aria-labelledby="scale">
+  <h2 id="scale">The 0-100 scale</h2>
+  <ul>
+    <li><strong>Stats are scaled, not ranked.</strong> Within each stat the best qualified player gets 100 and the worst gets 0, so the size
+      of a lead counts: a big scoring lead shows as a big gap, not a few percentile points.</li>
+    <li><strong>Best Player and Two-Way put every part on one scale:</strong> 50 is an average qualified player, and each standard
+      deviation adds 15 points. There is no ceiling, so the very best can go past 100.</li>
+    <li><strong>Small samples are pulled toward replacement level.</strong> Until a player has 800
+      minutes, his scores are blended toward 40, so a hot first week doesn't make him a star.</li>
+    <li><strong>Qualified players</strong> have played at least 13 of 26 games
+      (50%) and 15 minutes a game.</li>
+    <li><strong>Read the tiers, not the decimals.</strong> Ranks are stable; raw ratings drift as everyone's stats change.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="tiers">
+  <h2 id="tiers">Tiers</h2>
+  <div class="tier-tables">
+  <table class="plain">
+    <caption>Player tiers</caption>
+    <thead><tr><th scope="col">Tier</th><th scope="col">Best-player rank</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="tier t1">MVP Tier</span></th>
+          <td>1–5</td></tr>
+      <tr><th scope="row"><span class="tier t2">All-NBA</span></th>
+          <td>6–15</td></tr>
+      <tr><th scope="row"><span class="tier t3">All-Star</span></th>
+          <td>16–30</td></tr>
+      <tr><th scope="row"><span class="tier t4">Quality Starter</span></th>
+          <td>31–75</td></tr>
+      <tr><th scope="row"><span class="tier t5">Starter</span></th>
+          <td>76–150</td></tr>
+      <tr><th scope="row"><span class="tier t6">Rotation</span></th>
+          <td>151–250</td></tr>
+      <tr><th scope="row"><span class="tier t7">Bench / Developing</span></th>
+          <td>251+</td></tr>
+    </tbody>
+  </table>
+  <table class="plain">
+    <caption>Team tiers</caption>
+    <thead><tr><th scope="col">Tier</th><th scope="col">Power rank</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><span class="tier t1">Title Contender</span></th>
+          <td>1–4</td></tr>
+      <tr><th scope="row"><span class="tier t2">Playoff Team</span></th>
+          <td>5–10</td></tr>
+      <tr><th scope="row"><span class="tier t3">Play-In</span></th>
+          <td>11–16</td></tr>
+      <tr><th scope="row"><span class="tier t4">Fringe</span></th>
+          <td>17–22</td></tr>
+      <tr><th scope="row"><span class="tier t5">Lottery</span></th>
+          <td>23–30</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="scores">
+  <h2 id="scores">What each score means</h2>
+  <dl class="defs">
+    <dt id="best-player">Best Player rating</dt>
+    <dd>Who is the best player. Offense 35%, defense 20%, impact
+      35% and workload 10%, each standardized (50 = average, no ceiling).</dd>
+    <dt id="offense">Offense rating (0-100)</dt>
+    <dd>Scoring volume, scoring value (true shooting above average times usage), playmaking, offensive box plus/minus, offensive win
+      shares, usage, and ball security compared with what's expected for his role. Scaled so the best is 100.</dd>
+    <dt id="defense">Defense rating (0-100)</dt>
+    <dd>The Proof Defense Score, our own blend of six parts. Each stat is compared only with players at the same position
+      (guards, wings or bigs), so a guard isn't judged on blocks against centers.
+      <ul>
+        <li><strong>Team-context impact (30%):</strong> his individual defensive rating (points
+          allowed per 100 possessions while he plays, lower is better) and defensive win shares per 48 minutes.</li>
+        <li><strong>Box impact (20%):</strong> defensive box plus/minus.</li>
+        <li><strong>Stopper role (20%):</strong> how much his coach trusts him on that end: low usage,
+          big minutes and a high share of starts. A player who plays heavy minutes without carrying the offense is usually
+          there for his defense.</li>
+        <li><strong>Rim protection and disruption (20%):</strong> block rate, steal rate and
+          charges drawn. Blocks count most for bigs (60% of this part) and steals most for guards
+          and wings (blocks 25%).</li>
+        <li><strong>Rebounding (5%):</strong> defensive rebounding rate.</li>
+        <li><strong>On/off (5%):</strong> the team's net rating with him on the floor versus off, over
+          this season and last (last season's minutes count 50%), pulled toward zero
+          by 1000 minutes so a small sample can't swing it.</li>
+      </ul>
+      Players with few minutes are pulled toward average. Every stat comes from Basketball-Reference box scores and
+      play-by-play. None of it can see how well a player guards his man, so a quiet defender who rarely blocks, steals or
+      rebounds can rate lower than his reputation. Every player page breaks the score down.</dd>
+    <dt id="two-way">Two-Way rating</dt>
+    <dd>Great at both ends: 75% his weaker end and the rest the average of the two, using standardized
+      offense and defense (50 = average).</dd>
+    <dt id="most-valuable">Most Valuable rating (0-100)</dt>
+    <dd>Who his team can least afford to lose: value over replacement (25%), win shares
+      (20%), on-off (15%), his share of the team's points,
+      assists and minutes (25%), team success (5%)
+      and availability (10%).</dd>
+    <dt id="impact">Impact score (0-100)</dt>
+    <dd>The all-in-one metrics, scaled: box plus/minus, VORP, win shares per 48, PER and on-off.</dd>
+    <dt id="workload">Workload score (0-100)</dt>
+    <dd>Minutes per game and usage rate: how big a role he carries.</dd>
+    <dt id="role">Role Player rating</dt>
+    <dd>For players with a usage rate under 20% who aren't top-30 players by
+      Best Player rating. Impact from on-off, box plus/minus and defensive box plus/minus (35%),
+      defense rating (25%), efficiency from true shooting and turnover rate
+      (20%) and his coach's trust: minutes, starts and availability (20%),
+      each as a percentile.</dd>
+    <dt id="worst">Worst Players</dt>
+    <dd>The lowest Best Player, offense and defense ratings among regulars: players with at least 10
+      games and 20 minutes a game.</dd>
+    <dt id="power">Team power score (0-100)</dt>
+    <dd>Win % (30%), net rating (35%) and schedule-adjusted margin
+      (35%), then blended with the margin over the last 10 games (15%).</dd>
+    <dt id="outlook">Team Outlook projection</dt>
+    <dd>Projected wins are current wins plus the games left (of 82) times an expected win rate:
+      50% plus 3.3% for each point of schedule-adjusted margin, kept between
+      5% and 95%. Seeds rank the projected wins
+      within each conference: 1-6 make the playoffs, 7-10 the play-in.</dd>
+    <dt id="team-scores">Team offense and defense scores (0-100)</dt>
+    <dd>The four factors plus points scored or allowed per 100 possessions.</dd>
+    <dt id="predictor">Game Predictor</dt>
+    <dd>Each team's schedule-adjusted margin, 25% weighted to its last 10 games, plus
+      2.5 points for the home team. The win chance assumes the projected margin is off by
+      12 points on a typical night. The model spread is the projected margin, written like a betting line with the
+      favored team: "MEM −14.2" means the model has Memphis by 14.2 ("PK" for a projected tie). It is the model's own number, not a
+      sportsbook line. Each pick is locked at tip-off. Once a game is final: <strong>pick won</strong> if the picked
+      team won; <strong>spread right</strong> if it won by more than the model spread; <strong>off by</strong> is the picked team's
+      actual margin minus the model spread (+ means it did better than projected).</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="contracts">
+  <h2 id="contracts">Contract value</h2>
+  <ul>
+    <li><strong>Fair salary</strong> is what the league pays a player at the same rank: players are ranked by
+      Most Valuable rating, then each gets the matching salary from the league's pay ladder.</li>
+    <li><strong>Value gap</strong> is fair salary minus actual salary, as a share of the $164,961,000 cap:
+      Steal at 10% or more, Good Value at 4%, Fair in between,
+      Overpaid at -4% and Bad Contract at -10% or worse.</li>
+    <li>Young players on rookie-scale deals naturally show as Steals. That's real value to the team, not a model error.</li>
+    <li>"Limited sample" means injury-shortened or not qualified, so read the verdict loosely. Two-way and 10-day players have no listed contract.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="glossary">
+  <h2 id="glossary">Stat glossary</h2>
+  <div class="table-scroll" role="region" aria-labelledby="glossary-caption" tabindex="0">
+  <table class="plain">
+    <caption id="glossary-caption">Stats, with a rough league average and an elite mark</caption>
+    <thead><tr><th scope="col">Stat</th><th scope="col">Average</th><th scope="col">Elite</th><th scope="col">What it means</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">TS% (true shooting)</th><td>~57%</td><td>62%+</td><td>Scoring efficiency counting 2s, 3s and free throws</td></tr>
+      <tr><th scope="row">USG% (usage)</th><td>20%</td><td>30%+</td><td>Share of team plays a player finishes while on the floor</td></tr>
+      <tr><th scope="row">PER</th><td>15.0</td><td>25+</td><td>Per-minute box-score production</td></tr>
+      <tr><th scope="row">BPM (box plus/minus)</th><td>0.0</td><td>+6</td><td>Points per 100 possessions better than an average player (box-score estimate)</td></tr>
+      <tr><th scope="row">VORP</th><td>–</td><td>2.0+ by now</td><td>Total value over a replacement-level player (grows with minutes)</td></tr>
+      <tr><th scope="row">Win shares, WS/48</th><td>0.100 per 48</td><td>0.200+</td><td>Wins produced; WS/48 is the per-minute rate</td></tr>
+      <tr><th scope="row">On-off (per 100)</th><td>0</td><td>+10</td><td>Team point margin with him on the floor minus off it (noisy early)</td></tr>
+      <tr><th scope="row">DBPM (defensive box plus/minus)</th><td>0.0</td><td>+2.5</td><td>Points per 100 possessions saved on defense (box-score estimate)</td></tr>
+      <tr><th scope="row">ORtg, DRtg, NRtg</th><td>~113</td><td>NRtg +8</td><td>Team points scored, allowed and the margin per 100 possessions</td></tr>
+      <tr><th scope="row">SRS</th><td>0.0</td><td>+7</td><td>Point margin adjusted for strength of schedule</td></tr>
+      <tr><th scope="row">Percentile</th><td>50</td><td>90+</td><td>Share of players he beats in that stat</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 13, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

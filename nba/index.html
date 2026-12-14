@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · NBA · Proof Sports</title>
+<meta name="description" content="The NBA season at a glance: the top players and teams, the award races and who's moving.">
+<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dashboard">
+<meta property="og:description" content="The NBA season at a glance: the top players and teams, the award races and who's moving.">
+<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/">
+<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dashboard · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dashboard">
+<meta name="twitter:description" content="The NBA season at a glance: the top players and teams, the award races and who's moving.">
+<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba.png">
+<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
+<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
+<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
+<script src="/proof-sports/assets/js/tables.js" defer></script>
+<script src="/proof-sports/assets/js/ui.js" defer></script>
+<script src="/proof-sports/assets/js/picker.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
+          data-search data-src="/proof-sports/nba/data/players.json"
+          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/proof-sports/nba/" aria-current="page">NBA</a></li>
+        <li><a href="/proof-sports/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>NBA Dashboard</h1>
+  <p class="meta"><span>493 players ranked</span><span>273 qualified</span><span>30 teams</span><span>Data through Dec 13, 2026</span></p>
+</div>
+
+<section aria-labelledby="leaders-heading">
+  <h2 id="leaders-heading" class="sr">Leaders</h2>
+  <ul class="leaders">
+    <li class="leader">
+  <p class="leader__label">#1 player</p>
+  <p class="leader__name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></p>
+  <p class="leader__meta"><span>SAS</span> <span class="tier t1">MVP Tier</span></p>
+  <p class="leader__score"><span class="num" data-cell-table="dashboard_top_players" data-cell-row="0" data-cell-col="Rating">97.6</span> <span class="leader__unit">best player</span></p>
+  <span class="meter" aria-hidden="true"><span style="width:97.6%"></span></span>
+<a class="how" href="/proof-sports/nba/methodology/#best-player">How is this calculated?<span class="sr"> (#1 player)</span></a></li>
+
+    <li class="leader">
+  <p class="leader__label">#1 team</p>
+  <p class="leader__name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></p>
+  <p class="leader__meta"><span>20-5</span> <span class="tier t1">Title Contender</span></p>
+  <p class="leader__score"><span class="num" data-cell-table="dashboard_top_teams_power" data-cell-row="0" data-cell-col="Power">100.0</span> <span class="leader__unit">power</span></p>
+  <span class="meter" aria-hidden="true"><span style="width:100.0%"></span></span>
+<a class="how" href="/proof-sports/nba/methodology/#power">How is this calculated?<span class="sr"> (#1 team)</span></a></li>
+
+    <li class="leader">
+  <p class="leader__label">Best offense</p>
+  <p class="leader__name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></p>
+  <p class="leader__meta"><span>Off Rtg <span class="num" data-cell-table="dashboard_top_teams_offense" data-cell-row="0" data-cell-col="Off Rtg">122.8</span></span> <span class="tier t1">Title Contender</span></p>
+  <p class="leader__score"><span class="num" data-cell-table="dashboard_top_teams_offense" data-cell-row="0" data-cell-col="Off Score">92.1</span> <span class="leader__unit">offense</span></p>
+  <span class="meter" aria-hidden="true"><span style="width:92.1%"></span></span>
+<a class="how" href="/proof-sports/nba/methodology/#team-scores">How is this calculated?<span class="sr"> (Best offense)</span></a></li>
+
+    <li class="leader">
+  <p class="leader__label">Best defense</p>
+  <p class="leader__name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></p>
+  <p class="leader__meta"><span>Def Rtg <span class="num" data-cell-table="dashboard_top_teams_defense" data-cell-row="0" data-cell-col="Def Rtg">107.1</span></span> <span class="tier t1">Title Contender</span></p>
+  <p class="leader__score"><span class="num" data-cell-table="dashboard_top_teams_defense" data-cell-row="0" data-cell-col="Def Score">88.9</span> <span class="leader__unit">defense</span></p>
+  <span class="meter" aria-hidden="true"><span style="width:88.9%"></span></span>
+<a class="how" href="/proof-sports/nba/methodology/#team-scores">How is this calculated?<span class="sr"> (Best defense)</span></a></li>
+
+  </ul>
+</section>
+
+<div class="split">
+  <div class="split__main">
+    <section class="panel" aria-labelledby="top-players-heading">
+  <div class="panel__head"><h2 id="top-players-heading">Top players</h2></div>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list" role="tablist" aria-label="Top players by" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-players-best" aria-controls="panel-top-players-best" aria-selected="true">Best Player</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-players-offense" aria-controls="panel-top-players-offense" aria-selected="false" tabindex="-1">Offense</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-players-defense" aria-controls="panel-top-players-defense" aria-selected="false" tabindex="-1">Defense</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-players-two-way" aria-controls="panel-top-players-two-way" aria-selected="false" tabindex="-1">Two-Way</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-top-players-best" aria-labelledby="tab-top-players-best">
+      <div class="list list--quiet"><table id="top-best" data-bundle-table="dashboard_top_players" data-rows="5">
+<caption id="top-best-caption">Best player</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="Rating" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="97.58080420381258" class="n c-score">97.6</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="LAL" class="c-sub"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="91.54339590335134" class="n c-score">91.5</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="DEN" class="c-sub"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="81.67292548070847" class="n c-score">81.7</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="DAL" class="c-sub"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="80.78432034269666" class="n c-score">80.8</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="MIA" class="c-sub"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="79.9342683209776" class="n c-score">79.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/players/">See all best player rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-players-offense" aria-labelledby="tab-top-players-offense">
+      <div class="list list--quiet"><table id="top-offense" data-bundle-table="dashboard_top_offense" data-rows="5">
+<caption id="top-offense-caption">Offense</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="Offense" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="LAL" class="c-sub"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="99.14555632999965" class="n c-score">99.1</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="90.09022658486943" class="n c-score">90.1</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Shai Gilgeous-Alexander" class="c-name"><a href="/proof-sports/nba/player/shai-gilgeous-alexander/">Shai Gilgeous-Alexander</a></td>
+<td data-value="OKC" class="c-sub"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="89.41234855758333" class="n c-score">89.4</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="DEN" class="c-sub"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="88.35902161512907" class="n c-score">88.4</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Jamal Murray" class="c-name"><a href="/proof-sports/nba/player/jamal-murray/">Jamal Murray</a></td>
+<td data-value="DEN" class="c-sub"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="85.62901632798128" class="n c-score">85.6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/players/?sort=Offense">See all offense rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-players-defense" aria-labelledby="tab-top-players-defense">
+      <div class="list list--quiet"><table id="top-defense" data-bundle-table="dashboard_top_defense" data-rows="5">
+<caption id="top-defense-caption">Defense</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="Defense" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Dyson Daniels" class="c-name"><a href="/proof-sports/nba/player/dyson-daniels/">Dyson Daniels</a></td>
+<td data-value="ATL" class="c-sub"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="86.28367718446601" class="n c-score">86.3</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="84.26727941176472" class="n c-score">84.3</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Devin Vassell" class="c-name"><a href="/proof-sports/nba/player/devin-vassell/">Devin Vassell</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="81.67913105413106" class="n c-score">81.7</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Jaden McDaniels" class="c-name"><a href="/proof-sports/nba/player/jaden-mcdaniels/">Jaden McDaniels</a></td>
+<td data-value="MIN" class="c-sub"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="81.30258899676376" class="n c-score">81.3</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Ausar Thompson" class="c-name"><a href="/proof-sports/nba/player/ausar-thompson/">Ausar Thompson</a></td>
+<td data-value="DET" class="c-sub"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="80.42106593851132" class="n c-score">80.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/players/?sort=Defense">See all defense rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-players-two-way" aria-labelledby="tab-top-players-two-way">
+      <div class="list list--quiet"><table id="top-two-way" data-bundle-table="dashboard_top_two_way" data-rows="5">
+<caption id="top-two-way-caption">Two-way</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="Two-Way" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="92.472818151061" class="n c-score">92.5</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="LAL" class="c-sub"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="87.5750361870288" class="n c-score">87.6</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="DAL" class="c-sub"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="82.12110407796604" class="n c-score">82.1</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Jayson Tatum" class="c-name"><a href="/proof-sports/nba/player/jayson-tatum/">Jayson Tatum</a></td>
+<td data-value="BOS" class="c-sub"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="79.76008492551586" class="n c-score">79.8</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Karl-Anthony Towns" class="c-name"><a href="/proof-sports/nba/player/karl-anthony-towns/">Karl-Anthony Towns</a></td>
+<td data-value="NYK" class="c-sub"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="75.39372999104378" class="n c-score">75.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/players/?sort=Two-Way">See all two-way rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+  </div>
+</section>
+
+    <section class="panel" aria-labelledby="top-teams-heading">
+  <div class="panel__head"><h2 id="top-teams-heading">Top teams</h2></div>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list" role="tablist" aria-label="Top teams by" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-teams-power" aria-controls="panel-top-teams-power" aria-selected="true">Power</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-teams-offense" aria-controls="panel-top-teams-offense" aria-selected="false" tabindex="-1">Offense</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-teams-defense" aria-controls="panel-top-teams-defense" aria-selected="false" tabindex="-1">Defense</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-top-teams-two-way" aria-controls="panel-top-teams-two-way" aria-selected="false" tabindex="-1">Two-Way</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-top-teams-power" aria-labelledby="tab-top-teams-power">
+      <div class="list list--quiet"><table id="top-teams-power" data-bundle-table="dashboard_top_teams_power" data-rows="5">
+<caption id="top-teams-power-caption">Power</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Record" data-format="record" class="c-sub">Record</th>
+<th scope="col" data-col="Power" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="20-5" class="c-sub">20-5</td>
+<td data-value="100.0" class="n c-score">100.0</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="19-5" class="c-sub">19-5</td>
+<td data-value="96.49999999999999" class="n c-score">96.5</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="19-7" class="c-sub">19-7</td>
+<td data-value="91.16625" class="n c-score">91.2</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="16-8" class="c-sub">16-8</td>
+<td data-value="86.97975" class="n c-score">87.0</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="17-9" class="c-sub">17-9</td>
+<td data-value="81.988" class="n c-score">82.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/teams/">See all power rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-teams-offense" aria-labelledby="tab-top-teams-offense">
+      <div class="list list--quiet"><table id="top-teams-offense" data-bundle-table="dashboard_top_teams_offense" data-rows="5">
+<caption id="top-teams-offense-caption">Offense</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Off Rtg" data-format="dec1" class="n c-sub">Off Rtg</th>
+<th scope="col" data-col="Off Score" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="122.8" class="n c-sub">122.8</td>
+<td data-value="92.07000000000001" class="n c-score">92.1</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="119.2" class="n c-sub">119.2</td>
+<td data-value="82.38" class="n c-score">82.4</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Los Angeles Lakers" class="c-name"><a href="/proof-sports/nba/rosters/lal/">Los Angeles Lakers</a></td>
+<td data-value="118.6" class="n c-sub">118.6</td>
+<td data-value="80.855" class="n c-score">80.9</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Miami Heat" class="c-name"><a href="/proof-sports/nba/rosters/mia/">Miami Heat</a></td>
+<td data-value="117.2" class="n c-sub">117.2</td>
+<td data-value="79.81" class="n c-score">79.8</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="118.2" class="n c-sub">118.2</td>
+<td data-value="77.91" class="n c-score">77.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/teams/#team-offense">See all offense rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-teams-defense" aria-labelledby="tab-top-teams-defense">
+      <div class="list list--quiet"><table id="top-teams-defense" data-bundle-table="dashboard_top_teams_defense" data-rows="5">
+<caption id="top-teams-defense-caption">Defense</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Def Rtg" data-format="dec1" class="n c-sub">Def Rtg</th>
+<th scope="col" data-col="Def Score" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="107.1" class="n c-sub">107.1</td>
+<td data-value="88.86500000000001" class="n c-score">88.9</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Detroit Pistons" class="c-name"><a href="/proof-sports/nba/rosters/det/">Detroit Pistons</a></td>
+<td data-value="108.6" class="n c-sub">108.6</td>
+<td data-value="81.3875" class="n c-score">81.4</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="107.2" class="n c-sub">107.2</td>
+<td data-value="80.69500000000001" class="n c-score">80.7</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="108.3" class="n c-sub">108.3</td>
+<td data-value="79.0025" class="n c-score">79.0</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Atlanta Hawks" class="c-name"><a href="/proof-sports/nba/rosters/atl/">Atlanta Hawks</a></td>
+<td data-value="110.4" class="n c-sub">110.4</td>
+<td data-value="73.3" class="n c-score">73.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/teams/#team-defense">See all defense rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-top-teams-two-way" aria-labelledby="tab-top-teams-two-way">
+      <div class="list list--quiet"><table id="top-teams-two-way" data-bundle-table="dashboard_top_teams_two_way" data-rows="5">
+<caption id="top-teams-two-way-caption">Two-way</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Record" data-format="record" class="c-sub">Record</th>
+<th scope="col" data-col="2-Way" data-format="score" class="n c-score">Score</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="20-5" class="c-sub">20-5</td>
+<td data-value="80.69125" class="n c-score">80.7</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="19-7" class="c-sub">19-7</td>
+<td data-value="79.94500000000001" class="n c-score">79.9</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="19-5" class="c-sub">19-5</td>
+<td data-value="75.30875" class="n c-score">75.3</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Los Angeles Lakers" class="c-name"><a href="/proof-sports/nba/rosters/lal/">Los Angeles Lakers</a></td>
+<td data-value="18-6" class="c-sub">18-6</td>
+<td data-value="73.46125" class="n c-score">73.5</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="17-9" class="c-sub">17-9</td>
+<td data-value="72.87875" class="n c-score">72.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      <p class="panel__foot"><a class="more" href="/proof-sports/nba/teams/#team-two-way">See all two-way rankings <span aria-hidden="true">→</span></a></p>
+
+</div>
+  </div>
+</section>
+
+    <section class="panel" aria-labelledby="trend-heading">
+  <div class="panel__head"><h2 id="trend-heading">Rank trend</h2></div>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list" role="tablist" aria-label="Rank trend for" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-trend-players" aria-controls="panel-trend-players" aria-selected="true">Players</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-trend-teams" aria-controls="panel-trend-teams" aria-selected="false" tabindex="-1">Teams</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-trend-players" aria-labelledby="tab-trend-players">
+      <figure class="chart-box">
+        <svg class="chart chart--trend chart--wide" data-chart viewBox="0 0 560 250" role="img" aria-label="Today&#39;s top five players by best-player rank at each snapshot" xmlns="http://www.w3.org/2000/svg"><line class="chart__grid" x1="34" x2="384" y1="14" y2="14"/><text class="chart__tick" x="26" y="18" text-anchor="end">#1</text><line class="chart__grid" x1="34" x2="384" y1="43.43" y2="43.43"/><text class="chart__tick" x="26" y="47.43" text-anchor="end">#2</text><line class="chart__grid" x1="34" x2="384" y1="72.86" y2="72.86"/><text class="chart__tick" x="26" y="76.86" text-anchor="end">#3</text><line class="chart__grid" x1="34" x2="384" y1="102.29" y2="102.29"/><text class="chart__tick" x="26" y="106.29" text-anchor="end">#4</text><line class="chart__grid" x1="34" x2="384" y1="131.71" y2="131.71"/><text class="chart__tick" x="26" y="135.71" text-anchor="end">#5</text><line class="chart__grid" x1="34" x2="384" y1="161.14" y2="161.14"/><text class="chart__tick" x="26" y="165.14" text-anchor="end">#6</text><line class="chart__grid" x1="34" x2="384" y1="190.57" y2="190.57"/><text class="chart__tick" x="26" y="194.57" text-anchor="end">#7</text><line class="chart__grid" x1="34" x2="384" y1="220" y2="220"/><text class="chart__tick" x="26" y="224" text-anchor="end">#8</text><text class="chart__tick" x="34" y="242" text-anchor="start">Dec 8</text><text class="chart__tick" x="104" y="242" text-anchor="middle">Dec 9</text><text class="chart__tick" x="174" y="242" text-anchor="middle">Dec 10</text><text class="chart__tick" x="384" y="242" text-anchor="end">Dec 13</text><g class="chart__series s1"><path class="chart__line" d="M34 14 L104 14 L174 14 L384 14"/><circle class="chart__dot" cx="34" cy="14" r="4.5" data-mark-table="trend_players" data-row="0" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="14" r="4.5" data-mark-table="trend_players" data-row="1" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="14" r="4.5" data-mark-table="trend_players" data-row="2" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="14" r="4.5" data-mark-table="trend_players" data-row="3" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 13, 2026</title></circle></g><g class="chart__series s2"><path class="chart__line" d="M34 43.43 L104 43.43 L174 43.43 L384 43.43"/><circle class="chart__dot" cx="34" cy="43.43" r="4.5" data-mark-table="trend_players" data-row="4" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="43.43" r="4.5" data-mark-table="trend_players" data-row="5" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="43.43" r="4.5" data-mark-table="trend_players" data-row="6" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="43.43" r="4.5" data-mark-table="trend_players" data-row="7" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 13, 2026</title></circle></g><g class="chart__series s3"><path class="chart__line" d="M34 102.29 L104 72.86 L174 72.86 L384 72.86"/><circle class="chart__dot" cx="34" cy="102.29" r="4.5" data-mark-table="trend_players" data-row="8" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Nikola Jokić: #4 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="72.86" r="4.5" data-mark-table="trend_players" data-row="9" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="72.86" r="4.5" data-mark-table="trend_players" data-row="10" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="72.86" r="4.5" data-mark-table="trend_players" data-row="11" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 13, 2026</title></circle></g><g class="chart__series s4"><path class="chart__line" d="M34 220 L104 131.71 L174 131.71 L384 102.29"/><circle class="chart__dot" cx="34" cy="220" r="4.5" data-mark-table="trend_players" data-row="12" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;8&#34;}"><title>Cooper Flagg: #8 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="131.71" r="4.5" data-mark-table="trend_players" data-row="13" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Cooper Flagg: #5 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="131.71" r="4.5" data-mark-table="trend_players" data-row="14" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Cooper Flagg: #5 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="102.29" r="4.5" data-mark-table="trend_players" data-row="15" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Cooper Flagg: #4 on Dec 13, 2026</title></circle></g><g class="chart__series s5"><path class="chart__line" d="M34 72.86 L104 161.14 L174 161.14 L384 131.71"/><circle class="chart__dot" cx="34" cy="72.86" r="4.5" data-mark-table="trend_players" data-row="16" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Giannis Antetokounmpo: #3 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="161.14" r="4.5" data-mark-table="trend_players" data-row="17" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;6&#34;}"><title>Giannis Antetokounmpo: #6 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="161.14" r="4.5" data-mark-table="trend_players" data-row="18" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;6&#34;}"><title>Giannis Antetokounmpo: #6 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="131.71" r="4.5" data-mark-table="trend_players" data-row="19" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Giannis Antetokounmpo: #5 on Dec 13, 2026</title></circle></g><text class="chart__label s1" x="396" y="18"><a href="/proof-sports/nba/player/victor-wembanyama/"><tspan data-cell-table="trend_players" data-cell-row="3" data-cell-col="Player">Victor Wembanyama</tspan></a></text><text class="chart__label s2" x="396" y="47.43"><a href="/proof-sports/nba/player/luka-doncic/"><tspan data-cell-table="trend_players" data-cell-row="7" data-cell-col="Player">Luka Dončić</tspan></a></text><text class="chart__label s3" x="396" y="76.86"><a href="/proof-sports/nba/player/nikola-jokic/"><tspan data-cell-table="trend_players" data-cell-row="11" data-cell-col="Player">Nikola Jokić</tspan></a></text><text class="chart__label s4" x="396" y="106.29"><a href="/proof-sports/nba/player/cooper-flagg/"><tspan data-cell-table="trend_players" data-cell-row="15" data-cell-col="Player">Cooper Flagg</tspan></a></text><text class="chart__label s5" x="396" y="135.71"><a href="/proof-sports/nba/player/giannis-antetokounmpo/"><tspan data-cell-table="trend_players" data-cell-row="19" data-cell-col="Player">Giannis Antetokounmpo</tspan></a></text></svg>
+        <svg class="chart chart--trend chart--narrow" data-chart viewBox="0 0 340 230" role="img" aria-label="Today&#39;s top five players by best-player rank at each snapshot" xmlns="http://www.w3.org/2000/svg"><line class="chart__grid" x1="34" x2="172" y1="14" y2="14"/><text class="chart__tick" x="26" y="18" text-anchor="end">#1</text><line class="chart__grid" x1="34" x2="172" y1="40.57" y2="40.57"/><text class="chart__tick" x="26" y="44.57" text-anchor="end">#2</text><line class="chart__grid" x1="34" x2="172" y1="67.14" y2="67.14"/><text class="chart__tick" x="26" y="71.14" text-anchor="end">#3</text><line class="chart__grid" x1="34" x2="172" y1="93.71" y2="93.71"/><text class="chart__tick" x="26" y="97.71" text-anchor="end">#4</text><line class="chart__grid" x1="34" x2="172" y1="120.29" y2="120.29"/><text class="chart__tick" x="26" y="124.29" text-anchor="end">#5</text><line class="chart__grid" x1="34" x2="172" y1="146.86" y2="146.86"/><text class="chart__tick" x="26" y="150.86" text-anchor="end">#6</text><line class="chart__grid" x1="34" x2="172" y1="173.43" y2="173.43"/><text class="chart__tick" x="26" y="177.43" text-anchor="end">#7</text><line class="chart__grid" x1="34" x2="172" y1="200" y2="200"/><text class="chart__tick" x="26" y="204" text-anchor="end">#8</text><text class="chart__tick" x="34" y="222" text-anchor="start">Dec 8</text><text class="chart__tick" x="61.6" y="222" text-anchor="middle">Dec 9</text><text class="chart__tick" x="89.2" y="222" text-anchor="middle">Dec 10</text><text class="chart__tick" x="172" y="222" text-anchor="end">Dec 13</text><g class="chart__series s1"><path class="chart__line" d="M34 14 L61.6 14 L89.2 14 L172 14"/><circle class="chart__dot" cx="34" cy="14" r="4.5" data-mark-table="trend_players" data-row="0" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="14" r="4.5" data-mark-table="trend_players" data-row="1" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="14" r="4.5" data-mark-table="trend_players" data-row="2" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="14" r="4.5" data-mark-table="trend_players" data-row="3" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>Victor Wembanyama: #1 on Dec 13, 2026</title></circle></g><g class="chart__series s2"><path class="chart__line" d="M34 40.57 L61.6 40.57 L89.2 40.57 L172 40.57"/><circle class="chart__dot" cx="34" cy="40.57" r="4.5" data-mark-table="trend_players" data-row="4" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="40.57" r="4.5" data-mark-table="trend_players" data-row="5" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="40.57" r="4.5" data-mark-table="trend_players" data-row="6" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="40.57" r="4.5" data-mark-table="trend_players" data-row="7" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Luka Dončić: #2 on Dec 13, 2026</title></circle></g><g class="chart__series s3"><path class="chart__line" d="M34 93.71 L61.6 67.14 L89.2 67.14 L172 67.14"/><circle class="chart__dot" cx="34" cy="93.71" r="4.5" data-mark-table="trend_players" data-row="8" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Nikola Jokić: #4 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="67.14" r="4.5" data-mark-table="trend_players" data-row="9" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="67.14" r="4.5" data-mark-table="trend_players" data-row="10" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="67.14" r="4.5" data-mark-table="trend_players" data-row="11" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Nikola Jokić: #3 on Dec 13, 2026</title></circle></g><g class="chart__series s4"><path class="chart__line" d="M34 200 L61.6 120.29 L89.2 120.29 L172 93.71"/><circle class="chart__dot" cx="34" cy="200" r="4.5" data-mark-table="trend_players" data-row="12" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;8&#34;}"><title>Cooper Flagg: #8 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="120.29" r="4.5" data-mark-table="trend_players" data-row="13" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Cooper Flagg: #5 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="120.29" r="4.5" data-mark-table="trend_players" data-row="14" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Cooper Flagg: #5 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="93.71" r="4.5" data-mark-table="trend_players" data-row="15" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Cooper Flagg: #4 on Dec 13, 2026</title></circle></g><g class="chart__series s5"><path class="chart__line" d="M34 67.14 L61.6 146.86 L89.2 146.86 L172 120.29"/><circle class="chart__dot" cx="34" cy="67.14" r="4.5" data-mark-table="trend_players" data-row="16" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Giannis Antetokounmpo: #3 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="146.86" r="4.5" data-mark-table="trend_players" data-row="17" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;6&#34;}"><title>Giannis Antetokounmpo: #6 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="146.86" r="4.5" data-mark-table="trend_players" data-row="18" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;6&#34;}"><title>Giannis Antetokounmpo: #6 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="120.29" r="4.5" data-mark-table="trend_players" data-row="19" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Giannis Antetokounmpo: #5 on Dec 13, 2026</title></circle></g><text class="chart__label s1" x="184" y="18"><a href="/proof-sports/nba/player/victor-wembanyama/"><tspan data-cell-table="trend_players" data-cell-row="3" data-cell-col="Player">Victor Wembanyama</tspan></a></text><text class="chart__label s2" x="184" y="44.57"><a href="/proof-sports/nba/player/luka-doncic/"><tspan data-cell-table="trend_players" data-cell-row="7" data-cell-col="Player">Luka Dončić</tspan></a></text><text class="chart__label s3" x="184" y="71.14"><a href="/proof-sports/nba/player/nikola-jokic/"><tspan data-cell-table="trend_players" data-cell-row="11" data-cell-col="Player">Nikola Jokić</tspan></a></text><text class="chart__label s4" x="184" y="97.71"><a href="/proof-sports/nba/player/cooper-flagg/"><tspan data-cell-table="trend_players" data-cell-row="15" data-cell-col="Player">Cooper Flagg</tspan></a></text><text class="chart__label s5" x="184" y="124.29"><a href="/proof-sports/nba/player/giannis-antetokounmpo/"><tspan data-cell-table="trend_players" data-cell-row="19" data-cell-col="Player">Giannis Antetokounmpo</tspan></a></text></svg>
+        <figcaption>Today's top five players: best-player rank at each nightly snapshot since Dec 8, 2026.</figcaption>
+      </figure>
+      <details class="as-table">
+        <summary>Show as a table</summary>
+        <div class="list"><table id="trend-players" data-bundle-table="trend_players">
+<caption id="trend-players-caption">Rank trend, players</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Date" data-format="date">Date</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Rank" data-format="int" class="n c-score">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="1">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="2">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="3">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="4">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="5">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="6">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="7">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="8">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="9">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="10">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="11">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="12">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="8" class="n c-score">8</td>
+</tr>
+<tr data-row="13">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="5" class="n c-score">5</td>
+</tr>
+<tr data-row="14">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="5" class="n c-score">5</td>
+</tr>
+<tr data-row="15">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="16">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="17">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="6" class="n c-score">6</td>
+</tr>
+<tr data-row="18">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="6" class="n c-score">6</td>
+</tr>
+<tr data-row="19">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="5" class="n c-score">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      </details>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-trend-teams" aria-labelledby="tab-trend-teams">
+      <figure class="chart-box">
+        <svg class="chart chart--trend chart--wide" data-chart viewBox="0 0 560 250" role="img" aria-label="Today&#39;s top five teams by power rank at each snapshot" xmlns="http://www.w3.org/2000/svg"><line class="chart__grid" x1="34" x2="384" y1="14" y2="14"/><text class="chart__tick" x="26" y="18" text-anchor="end">#1</text><line class="chart__grid" x1="34" x2="384" y1="48.33" y2="48.33"/><text class="chart__tick" x="26" y="52.33" text-anchor="end">#2</text><line class="chart__grid" x1="34" x2="384" y1="82.67" y2="82.67"/><text class="chart__tick" x="26" y="86.67" text-anchor="end">#3</text><line class="chart__grid" x1="34" x2="384" y1="117" y2="117"/><text class="chart__tick" x="26" y="121" text-anchor="end">#4</text><line class="chart__grid" x1="34" x2="384" y1="151.33" y2="151.33"/><text class="chart__tick" x="26" y="155.33" text-anchor="end">#5</text><line class="chart__grid" x1="34" x2="384" y1="185.67" y2="185.67"/><text class="chart__tick" x="26" y="189.67" text-anchor="end">#6</text><line class="chart__grid" x1="34" x2="384" y1="220" y2="220"/><text class="chart__tick" x="26" y="224" text-anchor="end">#7</text><text class="chart__tick" x="34" y="242" text-anchor="start">Dec 8</text><text class="chart__tick" x="104" y="242" text-anchor="middle">Dec 9</text><text class="chart__tick" x="174" y="242" text-anchor="middle">Dec 10</text><text class="chart__tick" x="384" y="242" text-anchor="end">Dec 13</text><g class="chart__series s1"><path class="chart__line" d="M34 14 L104 14 L174 14 L384 14"/><circle class="chart__dot" cx="34" cy="14" r="4.5" data-mark-table="trend_teams" data-row="0" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="14" r="4.5" data-mark-table="trend_teams" data-row="1" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="14" r="4.5" data-mark-table="trend_teams" data-row="2" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="14" r="4.5" data-mark-table="trend_teams" data-row="3" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 13, 2026</title></circle></g><g class="chart__series s2"><path class="chart__line" d="M34 48.33 L104 48.33 L174 48.33 L384 48.33"/><circle class="chart__dot" cx="34" cy="48.33" r="4.5" data-mark-table="trend_teams" data-row="4" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="48.33" r="4.5" data-mark-table="trend_teams" data-row="5" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="48.33" r="4.5" data-mark-table="trend_teams" data-row="6" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="48.33" r="4.5" data-mark-table="trend_teams" data-row="7" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 13, 2026</title></circle></g><g class="chart__series s3"><path class="chart__line" d="M34 82.67 L104 82.67 L174 82.67 L384 82.67"/><circle class="chart__dot" cx="34" cy="82.67" r="4.5" data-mark-table="trend_teams" data-row="8" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="82.67" r="4.5" data-mark-table="trend_teams" data-row="9" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="82.67" r="4.5" data-mark-table="trend_teams" data-row="10" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="82.67" r="4.5" data-mark-table="trend_teams" data-row="11" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 13, 2026</title></circle></g><g class="chart__series s4"><path class="chart__line" d="M34 220 L104 117 L174 117 L384 117"/><circle class="chart__dot" cx="34" cy="220" r="4.5" data-mark-table="trend_teams" data-row="12" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Boston Celtics: #7 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="117" r="4.5" data-mark-table="trend_teams" data-row="13" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="117" r="4.5" data-mark-table="trend_teams" data-row="14" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="117" r="4.5" data-mark-table="trend_teams" data-row="15" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 13, 2026</title></circle></g><g class="chart__series s5"><path class="chart__line" d="M34 117 L104 220 L174 220 L384 151.33"/><circle class="chart__dot" cx="34" cy="117" r="4.5" data-mark-table="trend_teams" data-row="16" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Memphis Grizzlies: #4 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="104" cy="220" r="4.5" data-mark-table="trend_teams" data-row="17" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Memphis Grizzlies: #7 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="174" cy="220" r="4.5" data-mark-table="trend_teams" data-row="18" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Memphis Grizzlies: #7 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="384" cy="151.33" r="4.5" data-mark-table="trend_teams" data-row="19" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Memphis Grizzlies: #5 on Dec 13, 2026</title></circle></g><text class="chart__label s1" x="396" y="18"><a href="/proof-sports/nba/rosters/sas/"><tspan data-cell-table="trend_teams" data-cell-row="3" data-cell-col="Team">San Antonio Spurs</tspan></a></text><text class="chart__label s2" x="396" y="52.33"><a href="/proof-sports/nba/rosters/hou/"><tspan data-cell-table="trend_teams" data-cell-row="7" data-cell-col="Team">Houston Rockets</tspan></a></text><text class="chart__label s3" x="396" y="86.67"><a href="/proof-sports/nba/rosters/min/"><tspan data-cell-table="trend_teams" data-cell-row="11" data-cell-col="Team">Minnesota Timberwolves</tspan></a></text><text class="chart__label s4" x="396" y="121"><a href="/proof-sports/nba/rosters/bos/"><tspan data-cell-table="trend_teams" data-cell-row="15" data-cell-col="Team">Boston Celtics</tspan></a></text><text class="chart__label s5" x="396" y="155.33"><a href="/proof-sports/nba/rosters/mem/"><tspan data-cell-table="trend_teams" data-cell-row="19" data-cell-col="Team">Memphis Grizzlies</tspan></a></text></svg>
+        <svg class="chart chart--trend chart--narrow" data-chart viewBox="0 0 340 230" role="img" aria-label="Today&#39;s top five teams by power rank at each snapshot" xmlns="http://www.w3.org/2000/svg"><line class="chart__grid" x1="34" x2="172" y1="14" y2="14"/><text class="chart__tick" x="26" y="18" text-anchor="end">#1</text><line class="chart__grid" x1="34" x2="172" y1="45" y2="45"/><text class="chart__tick" x="26" y="49" text-anchor="end">#2</text><line class="chart__grid" x1="34" x2="172" y1="76" y2="76"/><text class="chart__tick" x="26" y="80" text-anchor="end">#3</text><line class="chart__grid" x1="34" x2="172" y1="107" y2="107"/><text class="chart__tick" x="26" y="111" text-anchor="end">#4</text><line class="chart__grid" x1="34" x2="172" y1="138" y2="138"/><text class="chart__tick" x="26" y="142" text-anchor="end">#5</text><line class="chart__grid" x1="34" x2="172" y1="169" y2="169"/><text class="chart__tick" x="26" y="173" text-anchor="end">#6</text><line class="chart__grid" x1="34" x2="172" y1="200" y2="200"/><text class="chart__tick" x="26" y="204" text-anchor="end">#7</text><text class="chart__tick" x="34" y="222" text-anchor="start">Dec 8</text><text class="chart__tick" x="61.6" y="222" text-anchor="middle">Dec 9</text><text class="chart__tick" x="89.2" y="222" text-anchor="middle">Dec 10</text><text class="chart__tick" x="172" y="222" text-anchor="end">Dec 13</text><g class="chart__series s1"><path class="chart__line" d="M34 14 L61.6 14 L89.2 14 L172 14"/><circle class="chart__dot" cx="34" cy="14" r="4.5" data-mark-table="trend_teams" data-row="0" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="14" r="4.5" data-mark-table="trend_teams" data-row="1" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="14" r="4.5" data-mark-table="trend_teams" data-row="2" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="14" r="4.5" data-mark-table="trend_teams" data-row="3" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;1&#34;}"><title>San Antonio Spurs: #1 on Dec 13, 2026</title></circle></g><g class="chart__series s2"><path class="chart__line" d="M34 45 L61.6 45 L89.2 45 L172 45"/><circle class="chart__dot" cx="34" cy="45" r="4.5" data-mark-table="trend_teams" data-row="4" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="45" r="4.5" data-mark-table="trend_teams" data-row="5" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="45" r="4.5" data-mark-table="trend_teams" data-row="6" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="45" r="4.5" data-mark-table="trend_teams" data-row="7" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;2&#34;}"><title>Houston Rockets: #2 on Dec 13, 2026</title></circle></g><g class="chart__series s3"><path class="chart__line" d="M34 76 L61.6 76 L89.2 76 L172 76"/><circle class="chart__dot" cx="34" cy="76" r="4.5" data-mark-table="trend_teams" data-row="8" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="76" r="4.5" data-mark-table="trend_teams" data-row="9" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="76" r="4.5" data-mark-table="trend_teams" data-row="10" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="76" r="4.5" data-mark-table="trend_teams" data-row="11" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;3&#34;}"><title>Minnesota Timberwolves: #3 on Dec 13, 2026</title></circle></g><g class="chart__series s4"><path class="chart__line" d="M34 200 L61.6 107 L89.2 107 L172 107"/><circle class="chart__dot" cx="34" cy="200" r="4.5" data-mark-table="trend_teams" data-row="12" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Boston Celtics: #7 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="107" r="4.5" data-mark-table="trend_teams" data-row="13" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="107" r="4.5" data-mark-table="trend_teams" data-row="14" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="107" r="4.5" data-mark-table="trend_teams" data-row="15" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Boston Celtics: #4 on Dec 13, 2026</title></circle></g><g class="chart__series s5"><path class="chart__line" d="M34 107 L61.6 200 L89.2 200 L172 138"/><circle class="chart__dot" cx="34" cy="107" r="4.5" data-mark-table="trend_teams" data-row="16" data-values="{&#34;Date&#34;:&#34;2026-12-08&#34;,&#34;Rank&#34;:&#34;4&#34;}"><title>Memphis Grizzlies: #4 on Dec 8, 2026</title></circle><circle class="chart__dot" cx="61.6" cy="200" r="4.5" data-mark-table="trend_teams" data-row="17" data-values="{&#34;Date&#34;:&#34;2026-12-09&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Memphis Grizzlies: #7 on Dec 9, 2026</title></circle><circle class="chart__dot" cx="89.2" cy="200" r="4.5" data-mark-table="trend_teams" data-row="18" data-values="{&#34;Date&#34;:&#34;2026-12-10&#34;,&#34;Rank&#34;:&#34;7&#34;}"><title>Memphis Grizzlies: #7 on Dec 10, 2026</title></circle><circle class="chart__dot" cx="172" cy="138" r="4.5" data-mark-table="trend_teams" data-row="19" data-values="{&#34;Date&#34;:&#34;2026-12-13&#34;,&#34;Rank&#34;:&#34;5&#34;}"><title>Memphis Grizzlies: #5 on Dec 13, 2026</title></circle></g><text class="chart__label s1" x="184" y="18"><a href="/proof-sports/nba/rosters/sas/"><tspan data-cell-table="trend_teams" data-cell-row="3" data-cell-col="Team">San Antonio Spurs</tspan></a></text><text class="chart__label s2" x="184" y="49"><a href="/proof-sports/nba/rosters/hou/"><tspan data-cell-table="trend_teams" data-cell-row="7" data-cell-col="Team">Houston Rockets</tspan></a></text><text class="chart__label s3" x="184" y="80"><a href="/proof-sports/nba/rosters/min/"><tspan data-cell-table="trend_teams" data-cell-row="11" data-cell-col="Team">Minnesota Timberwolves</tspan></a></text><text class="chart__label s4" x="184" y="111"><a href="/proof-sports/nba/rosters/bos/"><tspan data-cell-table="trend_teams" data-cell-row="15" data-cell-col="Team">Boston Celtics</tspan></a></text><text class="chart__label s5" x="184" y="142"><a href="/proof-sports/nba/rosters/mem/"><tspan data-cell-table="trend_teams" data-cell-row="19" data-cell-col="Team">Memphis Grizzlies</tspan></a></text></svg>
+        <figcaption>Today's top five teams: power rank at each nightly snapshot since Dec 8, 2026.</figcaption>
+      </figure>
+      <details class="as-table">
+        <summary>Show as a table</summary>
+        <div class="list"><table id="trend-teams" data-bundle-table="trend_teams">
+<caption id="trend-teams-caption">Rank trend, teams</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Date" data-format="date">Date</th>
+<th scope="col" data-col="Team" data-format="text" class="c-name">Team</th>
+<th scope="col" data-col="Rank" data-format="int" class="n c-score">Rank</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="1">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="2">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="3">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="San Antonio Spurs" class="c-name"><a href="/proof-sports/nba/rosters/sas/">San Antonio Spurs</a></td>
+<td data-value="1" class="n c-score">1</td>
+</tr>
+<tr data-row="4">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="5">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="6">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="7">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Houston Rockets" class="c-name"><a href="/proof-sports/nba/rosters/hou/">Houston Rockets</a></td>
+<td data-value="2" class="n c-score">2</td>
+</tr>
+<tr data-row="8">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="9">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="10">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="11">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Minnesota Timberwolves" class="c-name"><a href="/proof-sports/nba/rosters/min/">Minnesota Timberwolves</a></td>
+<td data-value="3" class="n c-score">3</td>
+</tr>
+<tr data-row="12">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="7" class="n c-score">7</td>
+</tr>
+<tr data-row="13">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="14">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="15">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Boston Celtics" class="c-name"><a href="/proof-sports/nba/rosters/bos/">Boston Celtics</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="16">
+<td data-value="2026-12-08">Dec 8, 2026</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="4" class="n c-score">4</td>
+</tr>
+<tr data-row="17">
+<td data-value="2026-12-09">Dec 9, 2026</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="7" class="n c-score">7</td>
+</tr>
+<tr data-row="18">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="7" class="n c-score">7</td>
+</tr>
+<tr data-row="19">
+<td data-value="2026-12-13">Dec 13, 2026</td>
+<td data-value="Memphis Grizzlies" class="c-name"><a href="/proof-sports/nba/rosters/mem/">Memphis Grizzlies</a></td>
+<td data-value="5" class="n c-score">5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+      </details>
+
+</div>
+  </div>
+</section>
+
+  </div>
+  <div class="split__rail">
+    <section class="panel" aria-labelledby="races-heading">
+  <div class="panel__head"><h2 id="races-heading">Award races</h2><a class="more" href="/proof-sports/nba/awards/">More <span aria-hidden="true">→</span></a></div>
+  <ul class="races">
+    <li class="race">
+      <a class="race__name" href="/proof-sports/nba/awards/#award-mvp"><abbr title="Most Valuable Player">MVP</abbr><span class="sr"> race</span></a>
+      <span class="race__leader"><span class="num" data-cell-table="award_mvp" data-cell-row="0" data-cell-col="Player"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></span></span>
+      <span class="race__score"><span class="num" data-cell-table="award_mvp" data-cell-row="0" data-cell-col="MVP Score">94.1</span></span>
+    </li>
+    <li class="race">
+      <a class="race__name" href="/proof-sports/nba/awards/#award-dpoy"><abbr title="Defensive Player of the Year">DPOY</abbr><span class="sr"> race</span></a>
+      <span class="race__leader"><span class="num" data-cell-table="award_dpoy" data-cell-row="0" data-cell-col="Player"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></span></span>
+      <span class="race__score"><span class="num" data-cell-table="award_dpoy" data-cell-row="0" data-cell-col="DPOY Score">92.1</span></span>
+    </li>
+    <li class="race">
+      <a class="race__name" href="/proof-sports/nba/awards/#award-roy"><abbr title="Rookie of the Year">ROY</abbr><span class="sr"> race</span></a>
+      <span class="race__leader"><span class="num" data-cell-table="award_roy" data-cell-row="0" data-cell-col="Player"><a href="/proof-sports/nba/player/yaxel-lendeborg/">Yaxel Lendeborg</a></span></span>
+      <span class="race__score"><span class="num" data-cell-table="award_roy" data-cell-row="0" data-cell-col="ROY Score">71.9</span></span>
+    </li>
+    <li class="race">
+      <a class="race__name" href="/proof-sports/nba/awards/#award-sixth-man"><abbr title="Sixth Man of the Year">6MOY</abbr><span class="sr"> race</span></a>
+      <span class="race__leader"><span class="num" data-cell-table="award_sixth_man" data-cell-row="0" data-cell-col="Player"><a href="/proof-sports/nba/player/cam-spencer/">Cam Spencer</a></span></span>
+      <span class="race__score"><span class="num" data-cell-table="award_sixth_man" data-cell-row="0" data-cell-col="Sixth Man Score">65.1</span></span>
+    </li>
+  </ul>
+</section>
+
+    <section class="panel" aria-labelledby="movers-heading">
+  <div class="panel__head"><h2 id="movers-heading">Biggest movers</h2><a class="more" href="/proof-sports/nba/players/?sort=BP%20Move">More <span aria-hidden="true">→</span></a></div>
+  <figure class="chart-box">
+    <svg class="chart chart--movers" data-chart viewBox="0 0 360 276" role="img" aria-label="Biggest moves in best-player rank since Dec 8, 2026" xmlns="http://www.w3.org/2000/svg"><text class="chart__group" x="0" y="15">Rising</text><text class="chart__name" x="142" y="37" text-anchor="end"><a href="/proof-sports/nba/player/yaxel-lendeborg/"><tspan data-cell-table="dashboard_risers" data-cell-row="0" data-cell-col="Player">Yaxel Lendeborg</tspan></a></text><rect class="chart__bar chart__bar--up" x="150" y="27" width="168" height="12" rx="2" data-mark-table="dashboard_risers" data-row="0" data-values="{&#34;Move&#34;:&#34;▲73&#34;}"><title>Yaxel Lendeborg: up 73 (now #52)</title></rect><text class="chart__value chart__value--up" x="324" y="37"><tspan data-cell-table="dashboard_risers" data-cell-row="0" data-cell-col="Move">▲73</tspan></text><text class="chart__name" x="142" y="59" text-anchor="end"><a href="/proof-sports/nba/player/darius-acuff/"><tspan data-cell-table="dashboard_risers" data-cell-row="1" data-cell-col="Player">Darius Acuff Jr.</tspan></a></text><rect class="chart__bar chart__bar--up" x="150" y="49" width="103.56" height="12" rx="2" data-mark-table="dashboard_risers" data-row="1" data-values="{&#34;Move&#34;:&#34;▲45&#34;}"><title>Darius Acuff Jr.: up 45 (now #93)</title></rect><text class="chart__value chart__value--up" x="259.56" y="59"><tspan data-cell-table="dashboard_risers" data-cell-row="1" data-cell-col="Move">▲45</tspan></text><text class="chart__name" x="142" y="81" text-anchor="end"><a href="/proof-sports/nba/player/onyeka-okongwu/"><tspan data-cell-table="dashboard_risers" data-cell-row="2" data-cell-col="Player">Onyeka Okongwu</tspan></a></text><rect class="chart__bar chart__bar--up" x="150" y="71" width="101.26" height="12" rx="2" data-mark-table="dashboard_risers" data-row="2" data-values="{&#34;Move&#34;:&#34;▲44&#34;}"><title>Onyeka Okongwu: up 44 (now #70)</title></rect><text class="chart__value chart__value--up" x="257.26" y="81"><tspan data-cell-table="dashboard_risers" data-cell-row="2" data-cell-col="Move">▲44</tspan></text><text class="chart__name" x="142" y="103" text-anchor="end"><a href="/proof-sports/nba/player/payton-pritchard/"><tspan data-cell-table="dashboard_risers" data-cell-row="3" data-cell-col="Player">Payton Pritchard</tspan></a></text><rect class="chart__bar chart__bar--up" x="150" y="93" width="98.96" height="12" rx="2" data-mark-table="dashboard_risers" data-row="3" data-values="{&#34;Move&#34;:&#34;▲43&#34;}"><title>Payton Pritchard: up 43 (now #88)</title></rect><text class="chart__value chart__value--up" x="254.96" y="103"><tspan data-cell-table="dashboard_risers" data-cell-row="3" data-cell-col="Move">▲43</tspan></text><text class="chart__name" x="142" y="125" text-anchor="end"><a href="/proof-sports/nba/player/keyonte-george/"><tspan data-cell-table="dashboard_risers" data-cell-row="4" data-cell-col="Player">Keyonte George</tspan></a></text><rect class="chart__bar chart__bar--up" x="150" y="115" width="92.05" height="12" rx="2" data-mark-table="dashboard_risers" data-row="4" data-values="{&#34;Move&#34;:&#34;▲40&#34;}"><title>Keyonte George: up 40 (now #46)</title></rect><text class="chart__value chart__value--up" x="248.05" y="125"><tspan data-cell-table="dashboard_risers" data-cell-row="4" data-cell-col="Move">▲40</tspan></text><text class="chart__group" x="0" y="153">Falling</text><text class="chart__name" x="142" y="175" text-anchor="end"><a href="/proof-sports/nba/player/evan-mobley/"><tspan data-cell-table="dashboard_fallers" data-cell-row="0" data-cell-col="Player">Evan Mobley</tspan></a></text><rect class="chart__bar chart__bar--down" x="150" y="165" width="133.48" height="12" rx="2" data-mark-table="dashboard_fallers" data-row="0" data-values="{&#34;Move&#34;:&#34;▼58&#34;}"><title>Evan Mobley: down 58 (now #92)</title></rect><text class="chart__value chart__value--down" x="289.48" y="175"><tspan data-cell-table="dashboard_fallers" data-cell-row="0" data-cell-col="Move">▼58</tspan></text><text class="chart__name" x="142" y="197" text-anchor="end"><a href="/proof-sports/nba/player/alex-caruso/"><tspan data-cell-table="dashboard_fallers" data-cell-row="1" data-cell-col="Player">Alex Caruso</tspan></a></text><rect class="chart__bar chart__bar--down" x="150" y="187" width="131.18" height="12" rx="2" data-mark-table="dashboard_fallers" data-row="1" data-values="{&#34;Move&#34;:&#34;▼57&#34;}"><title>Alex Caruso: down 57 (now #100)</title></rect><text class="chart__value chart__value--down" x="287.18" y="197"><tspan data-cell-table="dashboard_fallers" data-cell-row="1" data-cell-col="Move">▼57</tspan></text><text class="chart__name" x="142" y="219" text-anchor="end"><a href="/proof-sports/nba/player/bones-hyland/"><tspan data-cell-table="dashboard_fallers" data-cell-row="2" data-cell-col="Player">Bones Hyland</tspan></a></text><rect class="chart__bar chart__bar--down" x="150" y="209" width="80.55" height="12" rx="2" data-mark-table="dashboard_fallers" data-row="2" data-values="{&#34;Move&#34;:&#34;▼35&#34;}"><title>Bones Hyland: down 35 (now #57)</title></rect><text class="chart__value chart__value--down" x="236.55" y="219"><tspan data-cell-table="dashboard_fallers" data-cell-row="2" data-cell-col="Move">▼35</tspan></text><text class="chart__name" x="142" y="241" text-anchor="end"><a href="/proof-sports/nba/player/jarrett-allen/"><tspan data-cell-table="dashboard_fallers" data-cell-row="3" data-cell-col="Player">Jarrett Allen</tspan></a></text><rect class="chart__bar chart__bar--down" x="150" y="231" width="75.95" height="12" rx="2" data-mark-table="dashboard_fallers" data-row="3" data-values="{&#34;Move&#34;:&#34;▼33&#34;}"><title>Jarrett Allen: down 33 (now #87)</title></rect><text class="chart__value chart__value--down" x="231.95" y="241"><tspan data-cell-table="dashboard_fallers" data-cell-row="3" data-cell-col="Move">▼33</tspan></text><text class="chart__name" x="142" y="263" text-anchor="end"><a href="/proof-sports/nba/player/dayron-sharpe/"><tspan data-cell-table="dashboard_fallers" data-cell-row="4" data-cell-col="Player">Day&#39;Ron Sharpe</tspan></a></text><rect class="chart__bar chart__bar--down" x="150" y="253" width="66.74" height="12" rx="2" data-mark-table="dashboard_fallers" data-row="4" data-values="{&#34;Move&#34;:&#34;▼29&#34;}"><title>Day&#39;Ron Sharpe: down 29 (now #77)</title></rect><text class="chart__value chart__value--down" x="222.74" y="263"><tspan data-cell-table="dashboard_fallers" data-cell-row="4" data-cell-col="Move">▼29</tspan></text></svg>
+    <figcaption>Places moved in best-player rank since Dec 8, 2026, among today's top 100.</figcaption>
+  </figure>
+  <details class="as-table">
+    <summary>Show as a table</summary>
+    <div class="list"><table id="risers" data-bundle-table="dashboard_risers">
+<caption id="risers-caption">Rising</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Move" data-format="move">Move</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Now" data-format="int" class="n">Now</th>
+<th scope="col" data-col="Was" data-format="int" class="n">Was</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="▲73" data-sort="73"><span class="move up"><span aria-hidden="true">▲</span><span class="sr">up </span>73</span></td>
+<td data-value="Yaxel Lendeborg" class="c-name"><a href="/proof-sports/nba/player/yaxel-lendeborg/">Yaxel Lendeborg</a></td>
+<td data-value="52" class="n">52</td>
+<td data-value="125" class="n">125</td>
+</tr>
+<tr data-row="1">
+<td data-value="▲45" data-sort="45"><span class="move up"><span aria-hidden="true">▲</span><span class="sr">up </span>45</span></td>
+<td data-value="Darius Acuff Jr." class="c-name"><a href="/proof-sports/nba/player/darius-acuff/">Darius Acuff Jr.</a></td>
+<td data-value="93" class="n">93</td>
+<td data-value="138" class="n">138</td>
+</tr>
+<tr data-row="2">
+<td data-value="▲44" data-sort="44"><span class="move up"><span aria-hidden="true">▲</span><span class="sr">up </span>44</span></td>
+<td data-value="Onyeka Okongwu" class="c-name"><a href="/proof-sports/nba/player/onyeka-okongwu/">Onyeka Okongwu</a></td>
+<td data-value="70" class="n">70</td>
+<td data-value="114" class="n">114</td>
+</tr>
+<tr data-row="3">
+<td data-value="▲43" data-sort="43"><span class="move up"><span aria-hidden="true">▲</span><span class="sr">up </span>43</span></td>
+<td data-value="Payton Pritchard" class="c-name"><a href="/proof-sports/nba/player/payton-pritchard/">Payton Pritchard</a></td>
+<td data-value="88" class="n">88</td>
+<td data-value="131" class="n">131</td>
+</tr>
+<tr data-row="4">
+<td data-value="▲40" data-sort="40"><span class="move up"><span aria-hidden="true">▲</span><span class="sr">up </span>40</span></td>
+<td data-value="Keyonte George" class="c-name"><a href="/proof-sports/nba/player/keyonte-george/">Keyonte George</a></td>
+<td data-value="46" class="n">46</td>
+<td data-value="86" class="n">86</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    <div class="list"><table id="fallers" data-bundle-table="dashboard_fallers">
+<caption id="fallers-caption">Falling</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Move" data-format="move">Move</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Now" data-format="int" class="n">Now</th>
+<th scope="col" data-col="Was" data-format="int" class="n">Was</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="▼58" data-sort="-58"><span class="move down"><span aria-hidden="true">▼</span><span class="sr">down </span>58</span></td>
+<td data-value="Evan Mobley" class="c-name"><a href="/proof-sports/nba/player/evan-mobley/">Evan Mobley</a></td>
+<td data-value="92" class="n">92</td>
+<td data-value="34" class="n">34</td>
+</tr>
+<tr data-row="1">
+<td data-value="▼57" data-sort="-57"><span class="move down"><span aria-hidden="true">▼</span><span class="sr">down </span>57</span></td>
+<td data-value="Alex Caruso" class="c-name"><a href="/proof-sports/nba/player/alex-caruso/">Alex Caruso</a></td>
+<td data-value="100" class="n">100</td>
+<td data-value="43" class="n">43</td>
+</tr>
+<tr data-row="2">
+<td data-value="▼35" data-sort="-35"><span class="move down"><span aria-hidden="true">▼</span><span class="sr">down </span>35</span></td>
+<td data-value="Bones Hyland" class="c-name"><a href="/proof-sports/nba/player/bones-hyland/">Bones Hyland</a></td>
+<td data-value="57" class="n">57</td>
+<td data-value="22" class="n">22</td>
+</tr>
+<tr data-row="3">
+<td data-value="▼33" data-sort="-33"><span class="move down"><span aria-hidden="true">▼</span><span class="sr">down </span>33</span></td>
+<td data-value="Jarrett Allen" class="c-name"><a href="/proof-sports/nba/player/jarrett-allen/">Jarrett Allen</a></td>
+<td data-value="87" class="n">87</td>
+<td data-value="54" class="n">54</td>
+</tr>
+<tr data-row="4">
+<td data-value="▼29" data-sort="-29"><span class="move down"><span aria-hidden="true">▼</span><span class="sr">down </span>29</span></td>
+<td data-value="Day&#39;Ron Sharpe" class="c-name"><a href="/proof-sports/nba/player/dayron-sharpe/">Day&#39;Ron Sharpe</a></td>
+<td data-value="77" class="n">77</td>
+<td data-value="48" class="n">48</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+  </details>
+</section>
+
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 13, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

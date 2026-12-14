@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Award Races · NBA · Proof Sports</title>
+<meta name="description" content="The top 10 in each award race, by this model.">
+<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/awards/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Award Races">
+<meta property="og:description" content="The top 10 in each award race, by this model.">
+<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/awards/">
+<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/awards.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Award Races · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Award Races">
+<meta name="twitter:description" content="The top 10 in each award race, by this model.">
+<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/awards.png">
+<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
+<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
+<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
+<script src="/proof-sports/assets/js/tables.js" defer></script>
+<script src="/proof-sports/assets/js/ui.js" defer></script>
+<script src="/proof-sports/assets/js/picker.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
+          data-search data-src="/proof-sports/nba/data/players.json"
+          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/proof-sports/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/proof-sports/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/" aria-current="page">Awards</a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>Award Races</h1>
+  <p class="lede">The top 10 in each race, by this model's award scores.</p>
+  <p class="meta"><span>4 races</span><span>Data through Dec 13, 2026</span></p>
+</div>
+
+<details class="expander expander--small">
+  <summary><span class="expander__title">Who's eligible</span></summary>
+  <div class="expander__body">
+    <p class="note">MVP candidates played at least 75% of their team's games;
+    Defensive Player of the Year candidates played at least 400 minutes;
+    Sixth Man candidates started fewer than 50% of their games;
+    and everyone played at least 13 games.</p>
+  </div>
+</details>
+
+<section class="panel" aria-labelledby="races-heading">
+  <h2 id="races-heading" class="sr">Races</h2>
+  <div class="tabs" data-tabs>
+    <div class="tabs__list" role="tablist" aria-label="Award races" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-races-mvp" aria-controls="panel-races-mvp" aria-selected="true">MVP</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-races-dpoy" aria-controls="panel-races-dpoy" aria-selected="false" tabindex="-1">Defense</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-races-roy" aria-controls="panel-races-roy" aria-selected="false" tabindex="-1">Rookie</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-races-sixth-man" aria-controls="panel-races-sixth-man" aria-selected="false" tabindex="-1">Sixth Man</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-races-mvp" aria-labelledby="tab-races-mvp">
+      <div class="list"><table id="award-mvp" data-bundle-table="award_mvp">
+<caption id="award-mvp-caption">Most Valuable Player</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="MVP Score" data-format="score" class="n c-score">Score</th>
+<th scope="col" data-col="Record" data-format="record" class="c-sub">Record</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="94.10957066251629" class="n c-score">94.1</td>
+<td data-value="20-5" class="c-sub">20-5</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/proof-sports/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="LAL" class="c-sub"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="88.06785724363407" class="n c-score">88.1</td>
+<td data-value="18-6" class="c-sub">18-6</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Nikola Jokić" class="c-name"><a href="/proof-sports/nba/player/nikola-jokic/">Nikola Jokić</a></td>
+<td data-value="DEN" class="c-sub"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="79.13741496743182" class="n c-score">79.1</td>
+<td data-value="13-10" class="c-sub">13-10</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="DAL" class="c-sub"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="76.97087463347712" class="n c-score">77.0</td>
+<td data-value="13-10" class="c-sub">13-10</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Alperen Şengün" class="c-name"><a href="/proof-sports/nba/player/alperen-sengun/">Alperen Şengün</a></td>
+<td data-value="HOU" class="c-sub"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
+<td data-value="76.39089715837729" class="n c-score">76.4</td>
+<td data-value="19-5" class="c-sub">19-5</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Giannis Antetokounmpo" class="c-name"><a href="/proof-sports/nba/player/giannis-antetokounmpo/">Giannis Antetokounmpo</a></td>
+<td data-value="MIA" class="c-sub"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="76.11085547344851" class="n c-score">76.1</td>
+<td data-value="16-8" class="c-sub">16-8</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Jayson Tatum" class="c-name"><a href="/proof-sports/nba/player/jayson-tatum/">Jayson Tatum</a></td>
+<td data-value="BOS" class="c-sub"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="75.53448015988243" class="n c-score">75.5</td>
+<td data-value="16-8" class="c-sub">16-8</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Shai Gilgeous-Alexander" class="c-name"><a href="/proof-sports/nba/player/shai-gilgeous-alexander/">Shai Gilgeous-Alexander</a></td>
+<td data-value="OKC" class="c-sub"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="75.18844925114026" class="n c-score">75.2</td>
+<td data-value="12-12" class="c-sub">12-12</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Jamal Murray" class="c-name"><a href="/proof-sports/nba/player/jamal-murray/">Jamal Murray</a></td>
+<td data-value="DEN" class="c-sub"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="74.94997524675485" class="n c-score">74.9</td>
+<td data-value="13-10" class="c-sub">13-10</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Karl-Anthony Towns" class="c-name"><a href="/proof-sports/nba/player/karl-anthony-towns/">Karl-Anthony Towns</a></td>
+<td data-value="NYK" class="c-sub"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="72.32174729026968" class="n c-score">72.3</td>
+<td data-value="13-12" class="c-sub">13-12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-races-dpoy" aria-labelledby="tab-races-dpoy">
+      <div class="list"><table id="award-dpoy" data-bundle-table="award_dpoy">
+<caption id="award-dpoy-caption">Defensive Player of the Year</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="DPOY Score" data-format="score" class="n c-score">Score</th>
+<th scope="col" data-col="Def Impact" data-format="dec1" class="n c-sub">Def Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Victor Wembanyama" class="c-name"><a href="/proof-sports/nba/player/victor-wembanyama/">Victor Wembanyama</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="92.13363970588236" class="n c-score">92.1</td>
+<td data-value="4.7" class="n c-sub">4.7</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Dyson Daniels" class="c-name"><a href="/proof-sports/nba/player/dyson-daniels/">Dyson Daniels</a></td>
+<td data-value="ATL" class="c-sub"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="88.0785474529925" class="n c-score">88.1</td>
+<td data-value="3.9" class="n c-sub">3.9</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Ausar Thompson" class="c-name"><a href="/proof-sports/nba/player/ausar-thompson/">Ausar Thompson</a></td>
+<td data-value="DET" class="c-sub"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="84.51433043761008" class="n c-score">84.5</td>
+<td data-value="3.8" class="n c-sub">3.8</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Devin Vassell" class="c-name"><a href="/proof-sports/nba/player/devin-vassell/">Devin Vassell</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="76.28260350174907" class="n c-score">76.3</td>
+<td data-value="2.4" class="n c-sub">2.4</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Jaden McDaniels" class="c-name"><a href="/proof-sports/nba/player/jaden-mcdaniels/">Jaden McDaniels</a></td>
+<td data-value="MIN" class="c-sub"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="75.46142108066036" class="n c-score">75.5</td>
+<td data-value="2.3" class="n c-sub">2.3</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Josh Hart" class="c-name"><a href="/proof-sports/nba/player/josh-hart/">Josh Hart</a></td>
+<td data-value="NYK" class="c-sub"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="71.46362353293597" class="n c-score">71.5</td>
+<td data-value="2.4" class="n c-sub">2.4</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Cooper Flagg" class="c-name"><a href="/proof-sports/nba/player/cooper-flagg/">Cooper Flagg</a></td>
+<td data-value="DAL" class="c-sub"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="70.44320874810536" class="n c-score">70.4</td>
+<td data-value="2.0" class="n c-sub">2.0</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Cedric Coward" class="c-name"><a href="/proof-sports/nba/player/cedric-coward/">Cedric Coward</a></td>
+<td data-value="MEM" class="c-sub"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="68.90994956994481" class="n c-score">68.9</td>
+<td data-value="1.6" class="n c-sub">1.6</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Matisse Thybulle" class="c-name"><a href="/proof-sports/nba/player/matisse-thybulle/">Matisse Thybulle</a></td>
+<td data-value="LAL" class="c-sub"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="68.74687540357061" class="n c-score">68.7</td>
+<td data-value="3.4" class="n c-sub">3.4</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Paul George" class="c-name"><a href="/proof-sports/nba/player/paul-george/">Paul George</a></td>
+<td data-value="BOS" class="c-sub"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="68.43283253451312" class="n c-score">68.4</td>
+<td data-value="2.0" class="n c-sub">2.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-races-roy" aria-labelledby="tab-races-roy">
+      <div class="list"><table id="award-roy" data-bundle-table="award_roy">
+<caption id="award-roy-caption">Rookie of the Year</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="ROY Score" data-format="score" class="n c-score">Score</th>
+<th scope="col" data-col="PPG" data-format="dec1" class="n c-sub">PPG</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Yaxel Lendeborg" class="c-name"><a href="/proof-sports/nba/player/yaxel-lendeborg/">Yaxel Lendeborg</a></td>
+<td data-value="GSW" class="c-sub"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
+<td data-value="71.8947406131151" class="n c-score">71.9</td>
+<td data-value="19.5" class="n c-sub">19.5</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Darryn Peterson" class="c-name"><a href="/proof-sports/nba/player/darryn-peterson/">Darryn Peterson</a></td>
+<td data-value="UTA" class="c-sub"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
+<td data-value="67.03186068440118" class="n c-score">67.0</td>
+<td data-value="16.2" class="n c-sub">16.2</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Darius Acuff Jr." class="c-name"><a href="/proof-sports/nba/player/darius-acuff/">Darius Acuff Jr.</a></td>
+<td data-value="SAC" class="c-sub"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
+<td data-value="66.55103426236641" class="n c-score">66.6</td>
+<td data-value="25.1" class="n c-sub">25.1</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Cameron Boozer" class="c-name"><a href="/proof-sports/nba/player/cameron-boozer/">Cameron Boozer</a></td>
+<td data-value="MEM" class="c-sub"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="62.60723273889774" class="n c-score">62.6</td>
+<td data-value="16.6" class="n c-sub">16.6</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="AJ Dybantsa" class="c-name"><a href="/proof-sports/nba/player/aj-dybantsa/">AJ Dybantsa</a></td>
+<td data-value="WAS" class="c-sub"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="61.26451666723982" class="n c-score">61.3</td>
+<td data-value="17.1" class="n c-sub">17.1</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Brayden Burries" class="c-name"><a href="/proof-sports/nba/player/brayden-burries/">Brayden Burries</a></td>
+<td data-value="MIL" class="c-sub"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
+<td data-value="55.80124009152281" class="n c-score">55.8</td>
+<td data-value="11.7" class="n c-sub">11.7</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Aday Mara" class="c-name"><a href="/proof-sports/nba/player/aday-mara/">Aday Mara</a></td>
+<td data-value="OKC" class="c-sub"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="52.568377321925624" class="n c-score">52.6</td>
+<td data-value="10.3" class="n c-sub">10.3</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Meleek Thomas" class="c-name"><a href="/proof-sports/nba/player/meleek-thomas/">Meleek Thomas</a></td>
+<td data-value="CLE" class="c-sub"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="49.69715723382778" class="n c-score">49.7</td>
+<td data-value="12.0" class="n c-sub">12.0</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Mikel Brown Jr." class="c-name"><a href="/proof-sports/nba/player/mikel-brown/">Mikel Brown Jr.</a></td>
+<td data-value="BRK" class="c-sub"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="49.06395425165706" class="n c-score">49.1</td>
+<td data-value="13.6" class="n c-sub">13.6</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Keaton Wagler" class="c-name"><a href="/proof-sports/nba/player/keaton-wagler/">Keaton Wagler</a></td>
+<td data-value="LAC" class="c-sub"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="48.80734369127316" class="n c-score">48.8</td>
+<td data-value="11.2" class="n c-sub">11.2</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-races-sixth-man" aria-labelledby="tab-races-sixth-man">
+      <div class="list"><table id="award-sixth-man" data-bundle-table="award_sixth_man">
+<caption id="award-sixth-man-caption">Sixth Man of the Year</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub">Team</th>
+<th scope="col" data-col="Sixth Man Score" data-format="score" class="n c-score">Score</th>
+<th scope="col" data-col="PPG" data-format="dec1" class="n c-sub">PPG</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Cam Spencer" class="c-name"><a href="/proof-sports/nba/player/cam-spencer/">Cam Spencer</a></td>
+<td data-value="MEM" class="c-sub"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="65.08009764872138" class="n c-score">65.1</td>
+<td data-value="13.3" class="n c-sub">13.3</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Bones Hyland" class="c-name"><a href="/proof-sports/nba/player/bones-hyland/">Bones Hyland</a></td>
+<td data-value="MIN" class="c-sub"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="55.54823548669901" class="n c-score">55.5</td>
+<td data-value="12.7" class="n c-sub">12.7</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Jrue Holiday" class="c-name"><a href="/proof-sports/nba/player/jrue-holiday/">Jrue Holiday</a></td>
+<td data-value="POR" class="c-sub"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
+<td data-value="55.18077501363232" class="n c-score">55.2</td>
+<td data-value="13.8" class="n c-sub">13.8</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Paul Reed" class="c-name"><a href="/proof-sports/nba/player/paul-reed/">Paul Reed</a></td>
+<td data-value="DET" class="c-sub"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="51.35148005798216" class="n c-score">51.4</td>
+<td data-value="11.3" class="n c-sub">11.3</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Julian Champagnie" class="c-name"><a href="/proof-sports/nba/player/julian-champagnie/">Julian Champagnie</a></td>
+<td data-value="SAS" class="c-sub"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="51.05600800358223" class="n c-score">51.1</td>
+<td data-value="10.8" class="n c-sub">10.8</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Payton Pritchard" class="c-name"><a href="/proof-sports/nba/player/payton-pritchard/">Payton Pritchard</a></td>
+<td data-value="BOS" class="c-sub"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="49.70152269274525" class="n c-score">49.7</td>
+<td data-value="13.7" class="n c-sub">13.7</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Terrence Shannon Jr." class="c-name"><a href="/proof-sports/nba/player/terrence-shannon/">Terrence Shannon Jr.</a></td>
+<td data-value="MIN" class="c-sub"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="49.62158611361002" class="n c-score">49.6</td>
+<td data-value="13.6" class="n c-sub">13.6</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Tre Jones" class="c-name"><a href="/proof-sports/nba/player/tre-jones/">Tre Jones</a></td>
+<td data-value="CHI" class="c-sub"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
+<td data-value="48.83904311883514" class="n c-score">48.8</td>
+<td data-value="11.9" class="n c-sub">11.9</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Grayson Allen" class="c-name"><a href="/proof-sports/nba/player/grayson-allen/">Grayson Allen</a></td>
+<td data-value="CHO" class="c-sub"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="48.81683373239889" class="n c-score">48.8</td>
+<td data-value="14.2" class="n c-sub">14.2</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Isaiah Joe" class="c-name"><a href="/proof-sports/nba/player/isaiah-joe/">Isaiah Joe</a></td>
+<td data-value="DET" class="c-sub"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="48.6822933471292" class="n c-score">48.7</td>
+<td data-value="14.8" class="n c-sub">14.8</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+
+</div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 13, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

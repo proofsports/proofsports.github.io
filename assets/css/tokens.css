@@ -1,0 +1,77 @@
+/* Design tokens: the only place colours, type and spacing are set.
+
+   The house style (chosen from the S4 mockups, direction B): a dark scoreboard look
+   with bold numerals, uppercase labels and one electric-lime highlight. Sport-neutral: nothing
+   here is specific to basketball.
+
+   `python -m proof check` tests every --*-fg / --*-bg pair below (and text, muted and link against
+   bg and surface) for WCAG AA contrast, so a colour change that hurts readability fails the check. */
+:root {
+  /* surfaces and text */
+  --color-bg: #0e1114;
+  --color-surface: #161a1f;
+  --color-surface-2: #1d232a;
+  --color-stripe: #13171b;
+  --color-text: #eef1f5;
+  --color-muted: #a3adb9;
+  --color-link: #9dd6ff;
+  --color-border: #2b323b;
+  --color-accent: #c8f53b;
+  --color-focus: #c8f53b;
+
+  /* text on the accent, and the accent as text */
+  --on-accent-fg: #0e1114; --on-accent-bg: #c8f53b;
+  --accent-fg: #c8f53b;    --accent-bg: #0e1114;
+  --accent-card-fg: #c8f53b; --accent-card-bg: #161a1f;
+
+  /* rank moves (always shown with ▲ / ▼, never colour alone) */
+  --up-fg: #5be38a;   --up-bg: #161a1f;
+  --down-fg: #ff8a80; --down-bg: #161a1f;
+  --up-page-fg: #5be38a;   --up-page-bg: #0e1114;
+  --down-page-fg: #ff8a80; --down-page-bg: #0e1114;
+
+  /* tier labels, best (1) to lowest (7): one lime hue fading to gray; the name is always written */
+  --tier1-fg: #0e1114; --tier1-bg: #c8f53b;
+  --tier2-fg: #e6fbb0; --tier2-bg: #3a4712;
+  --tier3-fg: #c8f53b; --tier3-bg: #232c0e;
+  --tier4-fg: #eef1f5; --tier4-bg: #2b323b;
+  --tier5-fg: #c9d1db; --tier5-bg: #222830;
+  --tier6-fg: #a3adb9; --tier6-bg: #1b2026;
+  --tier7-fg: #a3adb9; --tier7-bg: #161a1f;
+
+  /* score bars: one hue, length = score (0-100), always beside the number */
+  /* chart series, in this order: five hues stepped for the dark card, checked colour-blind safe as
+     neighbours (CVD ΔE ≥ 10) and 3:1 against --color-surface by proof check. Lines always carry
+     a written name too. */
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+  --chart-grid: #232930;
+  --meter-track: #2b323b;
+  --meter-fill: #c8f53b;
+
+  /* type */
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.7rem;
+  --text-sm: 0.8125rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.6rem;
+  --text-hero: clamp(2rem, 6vw, 3rem);
+  --text-number: 2.6rem;
+  --tracking-label: 0.08em;
+
+  /* space and shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1.25rem;
+  --space-5: 2rem;
+  --gutter: 1.25rem;
+  --radius: 12px;
+  --radius-sm: 6px;
+  --width-max: 80rem;
+}
+
+@media (max-width: 520px) {
+  :root { --gutter: 0.75rem; }
+}
