@@ -5,37 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Predictor · NBA · Proof Sports</title>
 <meta name="description" content="The model's pick, win chance and spread for every game, its result once it's final, and the running record.">
-<link rel="canonical" href="https://zachminetola-blip.github.io/proof-sports/nba/games/">
+<link rel="canonical" href="https://proofsports.github.io/nba/games/">
 <meta property="og:site_name" content="Proof Sports">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Game Predictor">
 <meta property="og:description" content="The model's pick, win chance and spread for every game, its result once it's final, and the running record.">
-<meta property="og:url" content="https://zachminetola-blip.github.io/proof-sports/nba/games/">
-<meta property="og:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/games.png">
+<meta property="og:url" content="https://proofsports.github.io/nba/games/">
+<meta property="og:image" content="https://proofsports.github.io/share/nba/games.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Game Predictor · NBA · Proof Sports">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Game Predictor">
 <meta name="twitter:description" content="The model's pick, win chance and spread for every game, its result once it's final, and the running record.">
-<meta name="twitter:image" content="https://zachminetola-blip.github.io/proof-sports/share/nba/games.png">
-<link rel="icon" href="/proof-sports/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/proof-sports/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/proof-sports/apple-touch-icon.png">
-<link rel="stylesheet" href="/proof-sports/assets/css/tokens.css">
-<link rel="stylesheet" href="/proof-sports/assets/css/site.css">
-<script src="/proof-sports/assets/js/tables.js" defer></script>
-<script src="/proof-sports/assets/js/ui.js" defer></script>
-<script src="/proof-sports/assets/js/picker.js" defer></script>
+<meta name="twitter:image" content="https://proofsports.github.io/share/nba/games.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/tables.js" defer></script>
+<script src="/assets/js/ui.js" defer></script>
+<script src="/assets/js/picker.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap site-header__inner">
-    <a class="brand" href="/proof-sports/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
-    <form class="header-search" role="search" action="/proof-sports/nba/search/" method="get"
-          data-search data-src="/proof-sports/nba/data/players.json"
-          data-base="/proof-sports/nba/player/" data-name="Player" data-slug="Slug"
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/nba/search/" method="get"
+          data-search data-src="/nba/data/players.json"
+          data-base="/nba/player/" data-name="Player" data-slug="Slug"
           data-sub="Team|Pos">
       <label for="search-nba" class="sr">Search players</label>
       <div class="picker">
@@ -46,8 +46,8 @@
     </form>
     <nav class="site-nav" aria-label="Sections">
       <ul>
-        <li><a href="/proof-sports/nba/" aria-current="true">NBA</a></li>
-        <li><a href="/proof-sports/about/">About</a></li>
+        <li><a href="/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/about/">About</a></li>
       </ul>
     </nav>
     <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
@@ -60,19 +60,19 @@
         <details class="menu" data-menu>
           <summary class="menu__label">Players</summary>
           <ul class="menu__list">
-<li>  <a href="/proof-sports/nba/players/">Rankings</a></li><li>  <a href="/proof-sports/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/proof-sports/nba/role-players/">Role Players</a></li><li>  <a href="/proof-sports/nba/worst-players/">Worst Players</a></li><li>  <a href="/proof-sports/nba/compare/">Head-to-Head</a></li>          </ul>
+<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
         </details>
       </li>
       <li class="section-nav__item">
         <details class="menu" data-menu>
           <summary class="menu__label">Teams</summary>
           <ul class="menu__list">
-<li>  <a href="/proof-sports/nba/teams/">Rankings</a></li><li>  <a href="/proof-sports/nba/outlook/">Outlook</a></li><li>  <a href="/proof-sports/nba/rosters/">Rosters</a></li>          </ul>
+<li>  <a href="/nba/teams/">Rankings</a></li><li>  <a href="/nba/outlook/">Outlook</a></li><li>  <a href="/nba/rosters/">Rosters</a></li>          </ul>
         </details>
       </li>
-      <li class="section-nav__item">  <a href="/proof-sports/nba/awards/">Awards</a></li>
-      <li class="section-nav__item">  <a href="/proof-sports/nba/games/" aria-current="page">Games <span class="badge badge--nav">Beta</span></a></li>
-      <li class="section-nav__item">  <a href="/proof-sports/nba/methodology/">Methodology</a></li>
+      <li class="section-nav__item">  <a href="/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/nba/games/" aria-current="page">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/nba/methodology/">Methodology</a></li>
     </ul>
   </nav>
 </header>
@@ -85,7 +85,7 @@
     its last 10 games, plus 2.5 points for the home team. Win chance assumes the margin is off by
     12 points (one standard deviation) on a typical night.</p>
   <p class="lede">Each pick is locked when the game tips off. For a finished game: did the picked team win, did it win by more
-    than the model spread, and how far off the spread was. <a class="how" href="/proof-sports/nba/methodology/#predictor">How is this calculated?<span class="sr"> (Game Predictor)</span></a></p>
+    than the model spread, and how far off the spread was. <a class="how" href="/nba/methodology/#predictor">How is this calculated?<span class="sr"> (Game Predictor)</span></a></p>
   <section class="records" aria-labelledby="record-heading">
     <h2 class="records__title" id="record-heading">Record since Dec 14, 2026</h2>
     <p class="record__since">No finished games with a pick since launch yet. Earlier picks still show in each day's games but don't count.</p>
@@ -123,8 +123,8 @@
 </thead>
 <tbody>
 <tr data-row="0">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -137,8 +137,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="1">
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -151,8 +151,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="2">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -165,8 +165,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="3">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -179,8 +179,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="4">
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -193,8 +193,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="5">
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -207,8 +207,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="6">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -221,8 +221,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="7">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -235,8 +235,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="8">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -249,8 +249,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="9">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -263,8 +263,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="10">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -277,8 +277,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="11">
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -291,8 +291,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="12">
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -334,8 +334,8 @@
 </thead>
 <tbody>
 <tr data-row="13">
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -348,8 +348,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="14">
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -362,8 +362,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="15">
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -376,8 +376,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="16">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -390,8 +390,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="17">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -404,8 +404,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="18">
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -418,8 +418,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="19">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -432,8 +432,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="20">
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -475,8 +475,8 @@
 </thead>
 <tbody>
 <tr data-row="21">
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -489,8 +489,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="22">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -503,8 +503,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="23">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -517,8 +517,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="24">
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -531,8 +531,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="25">
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -545,8 +545,8 @@
 <td data-value="" class="p3"></td>
 </tr>
 <tr data-row="26">
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value=""></td>
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
@@ -588,8 +588,8 @@
 </thead>
 <tbody>
 <tr data-row="27">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="TOR" class="c-name">TOR</td>
 <td data-value="0.6886697830502304">69%</td>
@@ -602,8 +602,8 @@
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="28">
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.8739817012366885">87%</td>
@@ -616,8 +616,8 @@
 <td data-value="15-8" class="p3">15-8</td>
 </tr>
 <tr data-row="29">
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.608581947021553">61%</td>
@@ -630,8 +630,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="30">
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.8954117982818914">90%</td>
@@ -644,8 +644,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="31">
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.6727429560643737">67%</td>
@@ -658,8 +658,8 @@
 <td data-value="9-14" class="p3">9-14</td>
 </tr>
 <tr data-row="32">
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.8646060670731293">86%</td>
@@ -672,8 +672,8 @@
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 <tr data-row="33">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.7260244999766517">73%</td>
@@ -686,8 +686,8 @@
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="34">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="8:30 PM ET">8:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.8348579189109132">83%</td>
@@ -700,8 +700,8 @@
 <td data-value="19-5" class="p3">19-5</td>
 </tr>
 <tr data-row="35">
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.5893344747681387">59%</td>
@@ -714,8 +714,8 @@
 <td data-value="10-14" class="p3">10-14</td>
 </tr>
 <tr data-row="36">
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.7574504876083965">76%</td>
@@ -728,8 +728,8 @@
 <td data-value="7-19" class="p3">7-19</td>
 </tr>
 <tr data-row="37">
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.8528054421517213">85%</td>
@@ -770,8 +770,8 @@
 </thead>
 <tbody>
 <tr data-row="38">
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.8757413741023043">88%</td>
@@ -784,8 +784,8 @@
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="39">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value="11:00 PM ET">11:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
 <td data-value="0.7244263040774848">72%</td>
@@ -826,8 +826,8 @@
 </thead>
 <tbody>
 <tr data-row="40">
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.8954117982818914">90%</td>
@@ -840,8 +840,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="41">
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="LAC" class="c-name">LAC</td>
 <td data-value="0.5097232552450941">51%</td>
@@ -854,8 +854,8 @@
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="42">
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.796612798437725">80%</td>
@@ -868,8 +868,8 @@
 <td data-value="15-8" class="p3">15-8</td>
 </tr>
 <tr data-row="43">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
 <td data-value="0.5015791424028148">50%</td>
@@ -882,8 +882,8 @@
 <td data-value="9-15" class="p3">9-15</td>
 </tr>
 <tr data-row="44">
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.7387782396404032">74%</td>
@@ -896,8 +896,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="45">
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.6996288458391217">70%</td>
@@ -910,8 +910,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="46">
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.7158730658860422">72%</td>
@@ -924,8 +924,8 @@
 <td data-value="10-13" class="p3">10-13</td>
 </tr>
 <tr data-row="47">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="CHI" class="c-name">CHI</td>
 <td data-value="0.5015791424028148">50%</td>
@@ -938,8 +938,8 @@
 <td data-value="9-14" class="p3">9-14</td>
 </tr>
 <tr data-row="48">
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.6648094397805541">66%</td>
@@ -952,8 +952,8 @@
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="49">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
 <td data-value="0.624804939656068">62%</td>
@@ -966,8 +966,8 @@
 <td data-value="7-18" class="p3">7-18</td>
 </tr>
 <tr data-row="50">
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
 <td data-value="0.8622351782815498">86%</td>
@@ -980,8 +980,8 @@
 <td data-value="12-12" class="p3">12-12</td>
 </tr>
 <tr data-row="51">
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="8:30 PM ET">8:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.9549227545192341">95%</td>
@@ -994,8 +994,8 @@
 <td data-value="19-5" class="p3">19-5</td>
 </tr>
 <tr data-row="52">
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="9:30 PM ET">9:30 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.7091974440165073">71%</td>
@@ -1036,8 +1036,8 @@
 </thead>
 <tbody>
 <tr data-row="53">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
 <td data-value="0.5920060511061284">59%</td>
@@ -1050,8 +1050,8 @@
 <td data-value="9-15" class="p3">9-15</td>
 </tr>
 <tr data-row="54">
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.5467680779778562">55%</td>
@@ -1064,8 +1064,8 @@
 <td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="55">
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.5456123046190734">55%</td>
@@ -1106,8 +1106,8 @@
 </thead>
 <tbody>
 <tr data-row="56">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
 <td data-value="0.6861618272430887">69%</td>
@@ -1120,8 +1120,8 @@
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="57">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="TOR" class="c-name">TOR</td>
 <td data-value="0.5977393542509256">60%</td>
@@ -1134,8 +1134,8 @@
 <td data-value="10-13" class="p3">10-13</td>
 </tr>
 <tr data-row="58">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
 <td data-value="0.628276352643478">63%</td>
@@ -1148,8 +1148,8 @@
 <td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="59">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.8340286711177202">83%</td>
@@ -1162,8 +1162,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="60">
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.6044150215671921">60%</td>
@@ -1176,8 +1176,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="61">
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.8651039962546316">87%</td>
@@ -1190,8 +1190,8 @@
 <td data-value="15-8" class="p3">15-8</td>
 </tr>
 <tr data-row="62">
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.5549291859976719">55%</td>
@@ -1204,8 +1204,8 @@
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="63">
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.7916280920413232">79%</td>
@@ -1218,8 +1218,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="64">
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="PHO" class="c-name">PHO</td>
 <td data-value="0.6059389638477544">61%</td>
@@ -1232,8 +1232,8 @@
 <td data-value="5-21" class="p3">5-21</td>
 </tr>
 <tr data-row="65">
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.7091974440165073">71%</td>
@@ -1246,8 +1246,8 @@
 <td data-value="19-7" class="p3">19-7</td>
 </tr>
 <tr data-row="66">
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="NOP" class="c-name">NOP</td>
 <td data-value="0.6934400360330282">69%</td>
@@ -1260,8 +1260,8 @@
 <td data-value="7-18" class="p3">7-18</td>
 </tr>
 <tr data-row="67">
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.9341053508644483">93%</td>
@@ -1302,8 +1302,8 @@
 </thead>
 <tbody>
 <tr data-row="68">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
 <td data-value="0.7522751252570496">75%</td>
@@ -1316,8 +1316,8 @@
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="69">
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.6862357143096712">69%</td>
@@ -1330,8 +1330,8 @@
 <td data-value="15-9" class="p3">15-9</td>
 </tr>
 <tr data-row="70">
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.7980238253162575">80%</td>
@@ -1344,8 +1344,8 @@
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 <tr data-row="71">
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.5941079274201372">59%</td>
@@ -1386,8 +1386,8 @@
 </thead>
 <tbody>
 <tr data-row="72">
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="3:00 PM ET">3:00 PM ET</td>
 <td data-value="BRK" class="c-name">BRK</td>
 <td data-value="0.5730586458402829">57%</td>
@@ -1400,8 +1400,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="73">
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.6884488424633048">69%</td>
@@ -1414,8 +1414,8 @@
 <td data-value="10-13" class="p3">10-13</td>
 </tr>
 <tr data-row="74">
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="4:00 PM ET">4:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.8081342985265141">81%</td>
@@ -1428,8 +1428,8 @@
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="75">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="UTA" class="c-name">UTA</td>
 <td data-value="0.5237562535722217">52%</td>
@@ -1442,8 +1442,8 @@
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="76">
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.8913131293568446">89%</td>
@@ -1456,8 +1456,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="77">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.6331501784993058">63%</td>
@@ -1470,8 +1470,8 @@
 <td data-value="15-9" class="p3">15-9</td>
 </tr>
 <tr data-row="78">
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.8774837876569506">88%</td>
@@ -1484,8 +1484,8 @@
 <td data-value="7-18" class="p3">7-18</td>
 </tr>
 <tr data-row="79">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.6341694235080007">63%</td>
@@ -1498,8 +1498,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="80">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
 <td data-value="0.7050421973912773">71%</td>
@@ -1512,8 +1512,8 @@
 <td data-value="5-21" class="p3">5-21</td>
 </tr>
 <tr data-row="81">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="IND" class="c-name">IND</td>
 <td data-value="0.5031582600632164">50%</td>
@@ -1554,8 +1554,8 @@
 </thead>
 <tbody>
 <tr data-row="82">
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="PHI" class="c-name">PHI</td>
 <td data-value="0.6074612858194561">61%</td>
@@ -1568,8 +1568,8 @@
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="83">
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
 <td data-value="0.6215610839465646">62%</td>
@@ -1582,8 +1582,8 @@
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="84">
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.8277769016790484">83%</td>
@@ -1596,8 +1596,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="85">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
 <td data-value="0.7278947786274191">73%</td>
@@ -1610,8 +1610,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="86">
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.8062518296859871">81%</td>
@@ -1624,8 +1624,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="87">
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.8662309771961798">87%</td>
@@ -1638,8 +1638,8 @@
 <td data-value="19-7" class="p3">19-7</td>
 </tr>
 <tr data-row="88">
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.7694008157929548">77%</td>
@@ -1652,8 +1652,8 @@
 <td data-value="7-18" class="p3">7-18</td>
 </tr>
 <tr data-row="89">
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.9619477440363742">96%</td>
@@ -1666,8 +1666,8 @@
 <td data-value="20-5" class="p3">20-5</td>
 </tr>
 <tr data-row="90">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.7605661820753886">76%</td>
@@ -1680,8 +1680,8 @@
 <td data-value="18-6" class="p3">18-6</td>
 </tr>
 <tr data-row="91">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="DEN" class="c-name">DEN</td>
 <td data-value="0.5244199448959059">52%</td>
@@ -1722,8 +1722,8 @@
 </thead>
 <tbody>
 <tr data-row="92">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="TOR" class="c-name">TOR</td>
 <td data-value="0.65273254247432">65%</td>
@@ -1736,8 +1736,8 @@
 <td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="93">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.5440431389858289">54%</td>
@@ -1750,8 +1750,8 @@
 <td data-value="12-12" class="p3">12-12</td>
 </tr>
 <tr data-row="94">
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
 <td data-value="0.5250006192920816">53%</td>
@@ -1792,8 +1792,8 @@
 </thead>
 <tbody>
 <tr data-row="95">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.5084768854797963">51%</td>
@@ -1806,8 +1806,8 @@
 <td data-value="15-9" class="p3">15-9</td>
 </tr>
 <tr data-row="96">
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.7753752050862134">78%</td>
@@ -1820,8 +1820,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="97">
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="WAS" class="c-name">WAS</td>
 <td data-value="0.5755902989117438">58%</td>
@@ -1834,8 +1834,8 @@
 <td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="98">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.6791088641967284">68%</td>
@@ -1848,8 +1848,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="99">
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.8841191974189131">88%</td>
@@ -1862,8 +1862,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="100">
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.8062518296859871">81%</td>
@@ -1876,8 +1876,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="101">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
 <td data-value="0.6766435101920499">68%</td>
@@ -1890,8 +1890,8 @@
 <td data-value="13-12" class="p3">13-12</td>
 </tr>
 <tr data-row="102">
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.7614062390274157">76%</td>
@@ -1904,8 +1904,8 @@
 <td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="103">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.7128284253603916">71%</td>
@@ -1918,8 +1918,8 @@
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="104">
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.8788317558765492">88%</td>
@@ -1932,8 +1932,8 @@
 <td data-value="5-21" class="p3">5-21</td>
 </tr>
 <tr data-row="105">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
 <td data-value="0.6467119069041116">65%</td>
@@ -1946,8 +1946,8 @@
 <td data-value="7-18" class="p3">7-18</td>
 </tr>
 <tr data-row="106">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="PHO" class="c-name">PHO</td>
 <td data-value="0.5597820536170225">56%</td>
@@ -1960,8 +1960,8 @@
 <td data-value="10-14" class="p3">10-14</td>
 </tr>
 <tr data-row="107">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.7436990516490649">74%</td>
@@ -1974,8 +1974,8 @@
 <td data-value="18-6" class="p3">18-6</td>
 </tr>
 <tr data-row="108">
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.7844444265935991">78%</td>
@@ -1988,8 +1988,8 @@
 <td data-value="3-20" class="p3">3-20</td>
 </tr>
 <tr data-row="109">
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
 <td data-value="0.587145546571614">59%</td>
@@ -2030,8 +2030,8 @@
 </thead>
 <tbody>
 <tr data-row="110">
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="12:00 PM ET">12:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.737625367675046">74%</td>
@@ -2044,8 +2044,8 @@
 <td data-value="13-12" class="p3">13-12</td>
 </tr>
 <tr data-row="111">
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
-<td data-value="BOS"><a href="/proof-sports/nba/rosters/bos/">BOS</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
+<td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="2:30 PM ET">2:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.6980324553198191">70%</td>
@@ -2058,8 +2058,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="112">
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="5:00 PM ET">5:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.7504929044798871">75%</td>
@@ -2072,8 +2072,8 @@
 <td data-value="18-6" class="p3">18-6</td>
 </tr>
 <tr data-row="113">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.7900106881637259">79%</td>
@@ -2086,8 +2086,8 @@
 <td data-value="19-7" class="p3">19-7</td>
 </tr>
 <tr data-row="114">
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
 <td data-value="0.6432992652909516">64%</td>
@@ -2128,8 +2128,8 @@
 </thead>
 <tbody>
 <tr data-row="115">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="1:00 PM ET">1:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
 <td data-value="0.7198148811649165">72%</td>
@@ -2142,8 +2142,8 @@
 <td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="116">
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.8493247590180854">85%</td>
@@ -2156,8 +2156,8 @@
 <td data-value="15-9" class="p3">15-9</td>
 </tr>
 <tr data-row="117">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="5:00 PM ET">5:00 PM ET</td>
 <td data-value="UTA" class="c-name">UTA</td>
 <td data-value="0.5573978214614295">56%</td>
@@ -2170,8 +2170,8 @@
 <td data-value="7-19" class="p3">7-19</td>
 </tr>
 <tr data-row="118">
-<td data-value="NOP"><a href="/proof-sports/nba/rosters/nop/">NOP</a></td>
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
+<td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="BRK" class="c-name">BRK</td>
 <td data-value="0.5694601832076737">57%</td>
@@ -2184,8 +2184,8 @@
 <td data-value="8-15" class="p3">8-15</td>
 </tr>
 <tr data-row="119">
-<td data-value="TOR"><a href="/proof-sports/nba/rosters/tor/">TOR</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.5224286750277785">52%</td>
@@ -2198,8 +2198,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="120">
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
-<td data-value="CHI"><a href="/proof-sports/nba/rosters/chi/">CHI</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.7334672512962359">73%</td>
@@ -2212,8 +2212,8 @@
 <td data-value="9-14" class="p3">9-14</td>
 </tr>
 <tr data-row="121">
-<td data-value="PHO"><a href="/proof-sports/nba/rosters/pho/">PHO</a></td>
-<td data-value="DAL"><a href="/proof-sports/nba/rosters/dal/">DAL</a></td>
+<td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.7337409322813178">73%</td>
@@ -2226,8 +2226,8 @@
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 <tr data-row="122">
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.7299653942962373">73%</td>
@@ -2268,8 +2268,8 @@
 </thead>
 <tbody>
 <tr data-row="123">
-<td data-value="OKC"><a href="/proof-sports/nba/rosters/okc/">OKC</a></td>
-<td data-value="HOU"><a href="/proof-sports/nba/rosters/hou/">HOU</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.8199588646630027">82%</td>
@@ -2282,8 +2282,8 @@
 <td data-value="19-5" class="p3">19-5</td>
 </tr>
 <tr data-row="124">
-<td data-value="WAS"><a href="/proof-sports/nba/rosters/was/">WAS</a></td>
-<td data-value="CLE"><a href="/proof-sports/nba/rosters/cle/">CLE</a></td>
+<td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
+<td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="CLE" class="c-name">CLE</td>
 <td data-value="0.5894154932215967">59%</td>
@@ -2296,8 +2296,8 @@
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="125">
-<td data-value="CHO"><a href="/proof-sports/nba/rosters/cho/">CHO</a></td>
-<td data-value="MIA"><a href="/proof-sports/nba/rosters/mia/">MIA</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.851940366392365">85%</td>
@@ -2310,8 +2310,8 @@
 <td data-value="16-8" class="p3">16-8</td>
 </tr>
 <tr data-row="126">
-<td data-value="BRK"><a href="/proof-sports/nba/rosters/brk/">BRK</a></td>
-<td data-value="NYK"><a href="/proof-sports/nba/rosters/nyk/">NYK</a></td>
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
+<td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
 <td data-value="0.778793537179038">78%</td>
@@ -2324,8 +2324,8 @@
 <td data-value="13-12" class="p3">13-12</td>
 </tr>
 <tr data-row="127">
-<td data-value="MIL"><a href="/proof-sports/nba/rosters/mil/">MIL</a></td>
-<td data-value="ORL"><a href="/proof-sports/nba/rosters/orl/">ORL</a></td>
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.8003042072918323">80%</td>
@@ -2338,8 +2338,8 @@
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="128">
-<td data-value="UTA"><a href="/proof-sports/nba/rosters/uta/">UTA</a></td>
-<td data-value="SAC"><a href="/proof-sports/nba/rosters/sac/">SAC</a></td>
+<td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="UTA" class="c-name">UTA</td>
 <td data-value="0.6425997990084499">64%</td>
@@ -2352,8 +2352,8 @@
 <td data-value="3-20" class="p3">3-20</td>
 </tr>
 <tr data-row="129">
-<td data-value="POR"><a href="/proof-sports/nba/rosters/por/">POR</a></td>
-<td data-value="DET"><a href="/proof-sports/nba/rosters/det/">DET</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.6295361199993548">63%</td>
@@ -2366,8 +2366,8 @@
 <td data-value="15-8" class="p3">15-8</td>
 </tr>
 <tr data-row="130">
-<td data-value="ATL"><a href="/proof-sports/nba/rosters/atl/">ATL</a></td>
-<td data-value="SAS"><a href="/proof-sports/nba/rosters/sas/">SAS</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
 <td data-value="0.8057937834560043">81%</td>
@@ -2380,8 +2380,8 @@
 <td data-value="20-5" class="p3">20-5</td>
 </tr>
 <tr data-row="131">
-<td data-value="IND"><a href="/proof-sports/nba/rosters/ind/">IND</a></td>
-<td data-value="DEN"><a href="/proof-sports/nba/rosters/den/">DEN</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DEN" class="c-name">DEN</td>
 <td data-value="0.6032107792651471">60%</td>
@@ -2394,8 +2394,8 @@
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 <tr data-row="132">
-<td data-value="MIN"><a href="/proof-sports/nba/rosters/min/">MIN</a></td>
-<td data-value="GSW"><a href="/proof-sports/nba/rosters/gsw/">GSW</a></td>
+<td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="8:30 PM ET">8:30 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.6634418706660556">66%</td>
@@ -2408,8 +2408,8 @@
 <td data-value="14-10" class="p3">14-10</td>
 </tr>
 <tr data-row="133">
-<td data-value="PHI"><a href="/proof-sports/nba/rosters/phi/">PHI</a></td>
-<td data-value="LAC"><a href="/proof-sports/nba/rosters/lac/">LAC</a></td>
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="PHI" class="c-name">PHI</td>
 <td data-value="0.5159534368528308">52%</td>
@@ -2422,8 +2422,8 @@
 <td data-value="5-18" class="p3">5-18</td>
 </tr>
 <tr data-row="134">
-<td data-value="MEM"><a href="/proof-sports/nba/rosters/mem/">MEM</a></td>
-<td data-value="LAL"><a href="/proof-sports/nba/rosters/lal/">LAL</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
 <td data-value="0.541150789480886">54%</td>
@@ -2448,7 +2448,7 @@
     <p>Data through Dec 13, 2026.</p>
     <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
     <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
-    <p><a href="/proof-sports/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+    <p><a href="/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
   </div>
 </footer>
 </body>
