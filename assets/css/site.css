@@ -211,6 +211,8 @@ th button { font: inherit; color: inherit; background: none; border: 0; padding:
 th[aria-sort="descending"] button::after { content: " \2193"; }
 th[aria-sort="ascending"] button::after { content: " \2191"; }
 .extra { display: none; }
+.line { display: block; }                        /* a stacked cell: one part per line, the separator for screen readers */
+.line-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); align-items: center; padding-bottom: .6rem; }
 .filter { display: flex; gap: .4rem; align-items: center; }
@@ -493,6 +495,10 @@ th[aria-sort="ascending"] button::after { content: " \2191"; }
   .data-table .p2 { display: none; }
   .data-table th, .data-table td { padding-left: .25rem; padding-right: .25rem; }
   .data-table th { font-size: .625rem; letter-spacing: .04em; }
+  .data-table .c-wrap, .data-table .c-final { white-space: normal; }
+  .data-table .c-final { min-width: 4rem; }        /* "BOS" over "117-103", the score unbroken */
+  .days .data-table .c-name { white-space: normal; }   /* "No pick" */
+  .data-table .c-wrap .line { white-space: nowrap; }
   .data-table .c-name { max-width: 11.5rem; overflow: hidden; text-overflow: ellipsis; }
   .data-table .extra { display: block; color: var(--color-muted); font-size: .75rem; font-weight: 400; }
   .data-table .meter { display: none; }
