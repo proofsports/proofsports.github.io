@@ -79,25 +79,78 @@
 <main id="main" class="wrap">
 <div class="page-head">
   <p class="eyebrow">NBA</p>
-  <h1>Game Predictor <span class="badge">Beta</span></h1>  <p class="badge-note">Beta: a simple v1 model (team strength, recent form, home court). A more advanced version is in development. Records are straight-up winners and spreads vs our own model, not sportsbook lines.</p>
+  <h1>Game Predictor <span class="badge">Beta</span></h1>  <p class="badge-note">Beta: the model is new and still being tuned (team strength, who&#39;s in and out, rest and travel). Records are scored against our own lines, not sportsbook lines.</p>
   <p class="badge-note badge-note--strong">For entertainment and analysis only; not betting advice.</p>
-  <p class="lede">The model's pick for every game: each team's schedule-adjusted margin (SRS), 25% weighted to
-    its last 10 games, plus 2.5 points for the home team. Win chance assumes the margin is off by
-    12 points (one standard deviation) on a typical night.</p>
-  <p class="lede">Each pick is locked when the game tips off. For a finished game: did the picked team win, did it win by more
-    than the model spread, and how far off the spread was. <a class="how" href="/nba/methodology/#predictor">How is this calculated?<span class="sr"> (Game Predictor)</span></a></p>
+  <p class="lede">For every game: the model's pick, its win chance, and what it thinks the spread and moneyline should be. Each pick
+    locks at tip-off and is scored against the final. <a class="how" href="/nba/methodology/#predictor">How is this calculated?<span class="sr"> (Game Predictor)</span></a></p>
+  <section class="panel lines-guide" aria-labelledby="lines-guide-heading">
+    <h2 class="records__title" id="lines-guide-heading">How to read the lines</h2>
+    <dl class="lines-guide__list">
+      <div>
+        <dt>Model spread</dt>
+        <dd>How many points the model expects the favorite to win by. "BOS −5.5" means Boston by 5.5; "PK" is a toss-up.</dd>
+      </div>
+      <div>
+        <dt>Model moneyline</dt>
+        <dd>Fair odds for the model's win chance, with no bookmaker's cut. At 70%, the favorite is −233 (bet $233 to win $100) and the
+          underdog +233 (bet $100 to win $233). "EVEN" is 50/50.</dd>
+      </div>
+      <div>
+        <dt>Compare with your sportsbook</dt>
+        <dd>Put these next to a book's lines for the same game. If the book has Boston −3.5 and the model has −5.5, the model rates
+          Boston higher than the book does. Books build in their cut, so their odds on both sides look a little worse than fair odds.</dd>
+      </div>
+    </dl>
+  </section>
+  <details class="expander expander--small">
+    <summary><span class="expander__title">What goes into the projection</span></summary>
+    <div class="expander__body">
+      <ul class="lines-guide__parts">
+        <li><strong>Team strength:</strong> each team's schedule-adjusted margin (SRS), 25% weighted to its
+          last 10 games, plus 1.5 points for the home team.</li>
+        <li><strong>Who's in and who's out:</strong> the morning's injury report and recent games, priced by how much each missing (or
+          returning) player is worth over his replacement. The lineup columns show the points for each team and name the biggest changes.</li>
+        <li><strong>Rest and travel:</strong> 1 points off on the second night of a
+          back-to-back, and 0.5 per 1,000 miles from the previous game.</li>
+        <li><strong>Win chance:</strong> the projected margin is off by about 15 points on a typical night.</li>
+        <li><strong>Scoring:</strong> for a finished game, did the picked team win, did it win by more than the model spread, and how
+          far off the spread was.</li>
+      </ul>
+    </div>
+  </details>
   <section class="records" aria-labelledby="record-heading">
     <h2 class="records__title" id="record-heading">Record since Dec 14, 2026</h2>
-    <p class="record__since">No finished games with a pick since launch yet. Earlier picks still show in each day's games but don't count.</p>
+    <ul class="records__list">
+      <li class="record">
+        <p class="record__label">Pick won</p>
+        <p class="record__value"><span class="record__wl">7-4</span>
+          <span class="record__pct">63.6%</span></p>
+        <p class="record__since">The picked team won</p>
+      </li>
+      <li class="record">
+        <p class="record__label">Spread right</p>
+        <p class="record__value"><span class="record__wl">4-7</span>
+          <span class="record__pct">36.4%</span></p>
+        <p class="record__since">Won by more than the model spread</p>
+      </li>
+      <li class="record">
+        <p class="record__label">Average off by</p>
+        <p class="record__value"><span class="record__wl">11.2</span>
+          <span class="record__pct">points</span></p>
+        <p class="record__since">Either way; on average the picked team did -2.3 against the model spread</p>
+      </li>
+    </ul>
+    <p class="record__since">11 finished games with a pick since launch.
+      Earlier picks still show in each day's games but don't count.</p>
   </section>
-  <p class="meta"><span>139 games on 17 days</span></p>
+  <p class="meta"><span>148 games on 18 days</span></p>
 </div>
-<div class="days" data-days data-start="2026-12-14">
+<div class="days" data-days data-start="2026-12-15">
   <div class="days__picker" hidden>
     <button type="button" class="days__step" data-day-step="-1" aria-label="Previous day">‹</button>
     <label for="day-pick" class="sr">Day</label>
     <select id="day-pick">
-<option value="2026-12-10">Dec 10, 2026</option><option value="2026-12-12">Dec 12, 2026</option><option value="2026-12-13">Dec 13, 2026</option><option value="2026-12-14" selected>Dec 14, 2026</option><option value="2026-12-15">Dec 15, 2026</option><option value="2026-12-16">Dec 16, 2026</option><option value="2026-12-17">Dec 17, 2026</option><option value="2026-12-18">Dec 18, 2026</option><option value="2026-12-19">Dec 19, 2026</option><option value="2026-12-20">Dec 20, 2026</option><option value="2026-12-21">Dec 21, 2026</option><option value="2026-12-22">Dec 22, 2026</option><option value="2026-12-23">Dec 23, 2026</option><option value="2026-12-25">Dec 25, 2026</option><option value="2026-12-26">Dec 26, 2026</option><option value="2026-12-27">Dec 27, 2026</option><option value="2026-12-28">Dec 28, 2026</option>    </select>
+<option value="2026-12-10">Dec 10, 2026</option><option value="2026-12-12">Dec 12, 2026</option><option value="2026-12-13">Dec 13, 2026</option><option value="2026-12-14">Dec 14, 2026</option><option value="2026-12-15" selected>Dec 15, 2026</option><option value="2026-12-16">Dec 16, 2026</option><option value="2026-12-17">Dec 17, 2026</option><option value="2026-12-18">Dec 18, 2026</option><option value="2026-12-19">Dec 19, 2026</option><option value="2026-12-20">Dec 20, 2026</option><option value="2026-12-21">Dec 21, 2026</option><option value="2026-12-22">Dec 22, 2026</option><option value="2026-12-23">Dec 23, 2026</option><option value="2026-12-25">Dec 25, 2026</option><option value="2026-12-26">Dec 26, 2026</option><option value="2026-12-27">Dec 27, 2026</option><option value="2026-12-28">Dec 28, 2026</option><option value="2026-12-29">Dec 29, 2026</option>    </select>
     <button type="button" class="days__step" data-day-step="1" aria-label="Next day">›</button>
   </div>
   <section class="day" data-day="2026-12-10" aria-labelledby="day-2026-12-10">
@@ -113,10 +166,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -129,10 +190,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="NYK 114-103">NYK 114-103</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -143,10 +212,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="CHI 106-101">CHI 106-101</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -157,10 +234,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="DET 110-93">DET 110-93</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -171,10 +256,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="WAS 106-105">WAS 106-105</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -185,10 +278,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="BRK 121-116">BRK 121-116</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -199,10 +300,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="MIA 139-89">MIA 139-89</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -213,10 +322,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="DAL 129-95">DAL 129-95</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -227,10 +344,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="TOR 130-119">TOR 130-119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -241,10 +366,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="OKC 123-104">OKC 123-104</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -255,10 +388,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="GSW 142-117">GSW 142-117</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -269,10 +410,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="UTA 120-119">UTA 120-119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -283,10 +432,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="SAC 109-106">SAC 109-106</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -297,10 +454,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="HOU 127-113">HOU 127-113</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -324,10 +489,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -340,10 +513,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="MEM 136-103">MEM 136-103</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -354,10 +535,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="CHO 96-90">CHO 96-90</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -368,10 +557,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="ORL 118-100">ORL 118-100</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -382,10 +579,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="GSW 116-106">GSW 116-106</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -396,10 +601,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="MIA 104-98">MIA 104-98</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -410,10 +623,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="MIN 131-119">MIN 131-119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -424,10 +645,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="DEN 137-123">DEN 137-123</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -438,10 +667,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="ATL 121-114">ATL 121-114</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -465,10 +702,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -481,10 +726,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="BOS 115-105">BOS 115-105</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -495,10 +748,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="OKC 116-110">OKC 116-110</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -509,10 +770,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="IND 122-108">IND 122-108</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -523,10 +792,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="CHI 115-107">CHI 115-107</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -537,10 +814,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="SAS 111-106">SAS 111-106</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -551,10 +836,18 @@
 <td data-value="No pick" class="c-name">No pick</td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
+<td data-value="" class="p2"></td>
 <td data-value="NOP 122-110">NOP 122-110</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 <td data-value="" class="p3"></td>
 </tr>
@@ -567,7 +860,8 @@
   </section>
   <section class="day" data-day="2026-12-14" aria-labelledby="day-2026-12-14">
     <h2 id="day-2026-12-14">Dec 14, 2026</h2>
-    <div class="table-card">
+<p class="meta"><span>Picks won: 7-4</span>
+      <span>Spread right: 4-7</span></p>    <div class="table-card">
     <div class="table-scroll" role="region" aria-labelledby="games-2026-12-14-caption" tabindex="0"><table id="games-2026-12-14" data-bundle-table="games" data-where="{&#34;Date&#34;: &#34;2026-12-14&#34;}" class="data-table">
 <caption id="games-2026-12-14-caption">Games on Dec 14, 2026</caption>
 <thead>
@@ -578,10 +872,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -590,154 +892,242 @@
 <tr data-row="27">
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
-<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="TOR" class="c-name">TOR</td>
 <td data-value="0.685348577291546">69%</td>
 <td data-value="TOR −5.8" class="p2">TOR −5.8</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="−218" class="p2">−218</td>
+<td data-value="+218" class="p2">+218</td>
+<td data-value="CHO 110-99">CHO 110-99</td>
+<td data-value="✗">✗</td>
+<td data-value="✗">✗</td>
+<td data-value="-16.7925" class="p2">-16.8</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="10-14" class="p3">10-14</td>
 <td data-value="6-17" class="p3">6-17</td>
 </tr>
 <tr data-row="28">
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
-<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="DET" class="c-name">DET</td>
 <td data-value="0.8344436308163319">83%</td>
 <td data-value="DET −11.7" class="p2">DET −11.7</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+504" class="p2">+504</td>
+<td data-value="−504" class="p2">−504</td>
+<td data-value="BRK 108-106">BRK 108-106</td>
+<td data-value="✗">✗</td>
+<td data-value="✗">✗</td>
+<td data-value="-13.662500000000001" class="p2">-13.7</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="8-16" class="p3">8-16</td>
 <td data-value="15-9" class="p3">15-9</td>
 </tr>
 <tr data-row="29">
 <td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
-<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="ORL" class="c-name">ORL</td>
 <td data-value="0.6052172970729277">61%</td>
 <td data-value="ORL −3.2" class="p2">ORL −3.2</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+153" class="p2">+153</td>
+<td data-value="−153" class="p2">−153</td>
+<td data-value="ORL 133-101">ORL 133-101</td>
+<td data-value="✓">✓</td>
+<td data-value="✓">✓</td>
+<td data-value="28.7975" class="p2">+28.8</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="18-8" class="p3">18-8</td>
 <td data-value="12-11" class="p3">12-11</td>
 </tr>
 <tr data-row="30">
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
-<td data-value="7:30 PM ET">7:30 PM ET</td>
+<td data-value=""></td>
 <td data-value="BOS" class="c-name">BOS</td>
 <td data-value="0.8977348783784354">90%</td>
 <td data-value="BOS −15.2" class="p2">BOS −15.2</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+878" class="p2">+878</td>
+<td data-value="−878" class="p2">−878</td>
+<td data-value="BOS 134-103">BOS 134-103</td>
+<td data-value="✓">✓</td>
+<td data-value="✓">✓</td>
+<td data-value="15.774999999999999" class="p2">+15.8</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="9-16" class="p3">9-16</td>
 <td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="31">
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
-<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="MIA" class="c-name">MIA</td>
 <td data-value="0.664885352037899">66%</td>
 <td data-value="MIA −5.1" class="p2">MIA −5.1</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="−198" class="p2">−198</td>
+<td data-value="+198" class="p2">+198</td>
+<td data-value="MIA 125-120">MIA 125-120</td>
+<td data-value="✓">✓</td>
+<td data-value="✗">✗</td>
+<td data-value="-0.11000000000000032" class="p2">-0.1</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="16-8" class="p3">16-8</td>
 <td data-value="10-14" class="p3">10-14</td>
 </tr>
 <tr data-row="32">
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
-<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="DAL" class="c-name">DAL</td>
 <td data-value="0.8636519806649389">86%</td>
 <td data-value="DAL −13.2" class="p2">DAL −13.2</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+633" class="p2">+633</td>
+<td data-value="−633" class="p2">−633</td>
+<td data-value="DAL 119-104">DAL 119-104</td>
+<td data-value="✓">✓</td>
+<td data-value="✓">✓</td>
+<td data-value="1.8375000000000021" class="p2">+1.8</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="5-21" class="p3">5-21</td>
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 <tr data-row="33">
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
-<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="MEM" class="c-name">MEM</td>
 <td data-value="0.7270643277747901">73%</td>
 <td data-value="MEM −7.2" class="p2">MEM −7.2</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+266" class="p2">+266</td>
+<td data-value="−266" class="p2">−266</td>
+<td data-value="MEM 135-129">MEM 135-129</td>
+<td data-value="✓">✓</td>
+<td data-value="✗">✗</td>
+<td data-value="-1.2475000000000005" class="p2">-1.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="14-10" class="p3">14-10</td>
 <td data-value="17-9" class="p3">17-9</td>
 </tr>
 <tr data-row="34">
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
-<td data-value="8:30 PM ET">8:30 PM ET</td>
+<td data-value=""></td>
 <td data-value="HOU" class="c-name">HOU</td>
 <td data-value="0.8218660848369639">82%</td>
 <td data-value="HOU −11.1" class="p2">HOU −11.1</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="+461" class="p2">+461</td>
+<td data-value="−461" class="p2">−461</td>
+<td data-value="NYK 113-107">NYK 113-107</td>
+<td data-value="✗">✗</td>
+<td data-value="✗">✗</td>
+<td data-value="-17.07" class="p2">-17.1</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="13-12" class="p3">13-12</td>
 <td data-value="19-6" class="p3">19-6</td>
 </tr>
 <tr data-row="35">
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
-<td data-value="9:00 PM ET">9:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="ATL" class="c-name">ATL</td>
 <td data-value="0.5941887150823298">59%</td>
 <td data-value="ATL −2.9" class="p2">ATL −2.9</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="−146" class="p2">−146</td>
+<td data-value="+146" class="p2">+146</td>
+<td data-value="PHO 124-106">PHO 124-106</td>
+<td data-value="✗">✗</td>
+<td data-value="✗">✗</td>
+<td data-value="-20.86" class="p2">-20.9</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="15-9" class="p3">15-9</td>
 <td data-value="10-14" class="p3">10-14</td>
 </tr>
 <tr data-row="36">
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
-<td data-value="9:00 PM ET">9:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="MIN" class="c-name">MIN</td>
 <td data-value="0.7595948819184355">76%</td>
 <td data-value="MIN −8.5" class="p2">MIN −8.5</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="−316" class="p2">−316</td>
+<td data-value="+316" class="p2">+316</td>
+<td data-value="MIN 119-115">MIN 119-115</td>
+<td data-value="✓">✓</td>
+<td data-value="✗">✗</td>
+<td data-value="-4.460000000000001" class="p2">-4.5</td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
+<td data-value="" class="p3"></td>
 <td data-value="19-7" class="p3">19-7</td>
 <td data-value="7-19" class="p3">7-19</td>
 </tr>
 <tr data-row="37">
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
-<td data-value="10:00 PM ET">10:00 PM ET</td>
+<td data-value=""></td>
 <td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.8337170106430507">83%</td>
-<td data-value="LAL −11.6" class="p2">LAL −11.6</td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value=""></td>
-<td data-value="" class="p2"></td>
+<td data-value="0.6543670383488671">65%</td>
+<td data-value="LAL −6.0" class="p2">LAL −6.0</td>
+<td data-value="+189" class="p2">+189</td>
+<td data-value="−189" class="p2">−189</td>
+<td data-value="LAL 111-103">LAL 111-103</td>
+<td data-value="✓">✓</td>
+<td data-value="✓">✓</td>
+<td data-value="2.04293455773964" class="p2">+2.0</td>
+<td data-value="1.495576691555939" class="p3">+1.5</td>
+<td data-value="-4.355567042551771" class="p3">-4.4</td>
+<td data-value="LAL: Luka Dončić out −5.2" class="p3">LAL: Luka Dončić out −5.2</td>
+<td data-value="-1.1807091763680704" class="p3">-1.2</td>
+<td data-value="0" class="p3">0.0</td>
+<td data-value="NOP: back-to-back, 361 mi −1.2" class="p3">NOP: back-to-back, 361 mi −1.2</td>
 <td data-value="8-18" class="p3">8-18</td>
 <td data-value="18-6" class="p3">18-6</td>
 </tr>
@@ -760,10 +1150,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -774,12 +1172,20 @@
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.8628305395932112">86%</td>
-<td data-value="SAS −13.1" class="p2">SAS −13.1</td>
+<td data-value="0.7840384495008346">78%</td>
+<td data-value="SAS −11.8" class="p2">SAS −11.8</td>
+<td data-value="−363" class="p2">−363</td>
+<td data-value="+363" class="p2">+363</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-0.6271992536389468" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="SAS: 1,254 mi −0.6" class="p3">SAS: 1,254 mi −0.6</td>
 <td data-value="21-5" class="p3">21-5</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
@@ -788,12 +1194,20 @@
 <td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value="11:00 PM ET">11:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
-<td data-value="0.7242175062427265">72%</td>
-<td data-value="POR −7.1" class="p2">POR −7.1</td>
+<td data-value="0.6169487939180439">62%</td>
+<td data-value="POR −4.5" class="p2">POR −4.5</td>
+<td data-value="+161" class="p2">+161</td>
+<td data-value="−161" class="p2">−161</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="DEN: Jamal Murray missed recent games −0.6 · POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5" class="p3">DEN: Jamal Murray missed recent games −0.6 · POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5</td>
+<td data-value="-0.31695789470903557" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="13-10" class="p3">13-10</td>
 <td data-value="15-10" class="p3">15-10</td>
 </tr>
@@ -816,10 +1230,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -830,55 +1252,87 @@
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.8977348783784354">90%</td>
-<td data-value="BOS −15.2" class="p2">BOS −15.2</td>
+<td data-value="0.7722195862608743">77%</td>
+<td data-value="BOS −11.2" class="p2">BOS −11.2</td>
+<td data-value="+339" class="p2">+339</td>
+<td data-value="−339" class="p2">−339</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="9-16" class="p3">9-16</td>
-<td data-value="17-8" class="p3">17-8</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="9-17" class="p3">9-17</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="41">
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="LAC" class="c-name">LAC</td>
-<td data-value="0.5212668390867531">52%</td>
-<td data-value="LAC −0.6" class="p2">LAC −0.6</td>
+<td data-value="CHO" class="c-name">CHO</td>
+<td data-value="0.5013516495778465">50%</td>
+<td data-value="CHO −0.1" class="p2">CHO −0.1</td>
+<td data-value="+101" class="p2">+101</td>
+<td data-value="−101" class="p2">−101</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.5504395097693362" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="LAC: 1,101 mi −0.6" class="p3">LAC: 1,101 mi −0.6</td>
 <td data-value="5-19" class="p3">5-19</td>
-<td data-value="6-17" class="p3">6-17</td>
+<td data-value="7-17" class="p3">7-17</td>
 </tr>
 <tr data-row="42">
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
-<td data-value="0.7669864247967324">77%</td>
-<td data-value="DET −8.7" class="p2">DET −8.7</td>
+<td data-value="0.6353881854973873">64%</td>
+<td data-value="DET −5.2" class="p2">DET −5.2</td>
+<td data-value="+174" class="p2">+174</td>
+<td data-value="−174" class="p2">−174</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6</td>
+<td data-value="-0.8435330789084349" class="p3">-0.8</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="PHO: 1,687 mi −0.8" class="p3">PHO: 1,687 mi −0.8</td>
+<td data-value="11-14" class="p3">11-14</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="43">
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="IND" class="c-name">IND</td>
-<td data-value="0.5468506181785728">55%</td>
-<td data-value="IND −1.4" class="p2">IND −1.4</td>
+<td data-value="GSW" class="c-name">GSW</td>
+<td data-value="0.5252648762487505">53%</td>
+<td data-value="GSW −1.0" class="p2">GSW −1.0</td>
+<td data-value="−111" class="p2">−111</td>
+<td data-value="+111" class="p2">+111</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="14-10" class="p3">14-10</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="GSW: Stephen Curry back +1.5 · IND: Tyrese Haliburton questionable +0.6" class="p3">GSW: Stephen Curry back +1.5 · IND: Tyrese Haliburton questionable +0.6</td>
+<td data-value="-0.19218062848559503" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="14-11" class="p3">14-11</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="44">
@@ -886,96 +1340,152 @@
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.7322339288333084">73%</td>
-<td data-value="ORL −7.4" class="p2">ORL −7.4</td>
+<td data-value="0.7060001552567123">71%</td>
+<td data-value="ORL −8.1" class="p2">ORL −8.1</td>
+<td data-value="+240" class="p2">+240</td>
+<td data-value="−240" class="p2">−240</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-1.4477078454034555" class="p3">-1.4</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="CLE: back-to-back, 895 mi −1.4" class="p3">CLE: back-to-back, 895 mi −1.4</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="12-11" class="p3">12-11</td>
+<td data-value="13-11" class="p3">13-11</td>
 </tr>
 <tr data-row="45">
 <td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
-<td data-value="0.6753704369905844">68%</td>
-<td data-value="DAL −5.5" class="p2">DAL −5.5</td>
+<td data-value="0.6522180173214087">65%</td>
+<td data-value="DAL −5.9" class="p2">DAL −5.9</td>
+<td data-value="−188" class="p2">−188</td>
+<td data-value="+188" class="p2">+188</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-10" class="p3">13-10</td>
-<td data-value="8-16" class="p3">8-16</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="DAL: Kyrie Irving out −1.8" class="p3">DAL: Kyrie Irving out −1.8</td>
+<td data-value="-0.6858845493455641" class="p3">-0.7</td>
+<td data-value="-0.24164545894571887" class="p3">-0.2</td>
+<td data-value="DAL: 1,372 mi −0.7" class="p3">DAL: 1,372 mi −0.7</td>
+<td data-value="14-10" class="p3">14-10</td>
+<td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="46">
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.7033868855325354">70%</td>
-<td data-value="SAS −6.4" class="p2">SAS −6.4</td>
+<td data-value="0.6615497855066106">66%</td>
+<td data-value="SAS −6.3" class="p2">SAS −6.3</td>
+<td data-value="−195" class="p2">−195</td>
+<td data-value="+195" class="p2">+195</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-1.0946101455094526" class="p3">-1.1</td>
+<td data-value="-0.29340051317101223" class="p3">-0.3</td>
+<td data-value="SAS: back-to-back, 189 mi −1.1" class="p3">SAS: back-to-back, 189 mi −1.1</td>
 <td data-value="21-5" class="p3">21-5</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="47">
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
-<td data-value="CHI" class="c-name">CHI</td>
-<td data-value="0.5132125467152336">51%</td>
-<td data-value="CHI −0.4" class="p2">CHI −0.4</td>
+<td data-value="UTA" class="c-name">UTA</td>
+<td data-value="0.5377367902574093">54%</td>
+<td data-value="UTA −1.4" class="p2">UTA −1.4</td>
+<td data-value="−116" class="p2">−116</td>
+<td data-value="+116" class="p2">+116</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="7-19" class="p3">7-19</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="UTA: Jusuf Nurkić back +0.8" class="p3">UTA: Jusuf Nurkić back +0.8</td>
+<td data-value="-0.6276358473256479" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="UTA: 1,255 mi −0.6" class="p3">UTA: 1,255 mi −0.6</td>
+<td data-value="7-20" class="p3">7-20</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="48">
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
-<td data-value="0.6643538249677668">66%</td>
-<td data-value="MEM −5.1" class="p2">MEM −5.1</td>
+<td data-value="0.584613465034115">58%</td>
+<td data-value="MEM −3.2" class="p2">MEM −3.2</td>
+<td data-value="+141" class="p2">+141</td>
+<td data-value="−141" class="p2">−141</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="16-8" class="p3">16-8</td>
-<td data-value="17-9" class="p3">17-9</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-0.24162176636030888" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="17-8" class="p3">17-8</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="49">
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
-<td data-value="0.6022466756101538">60%</td>
-<td data-value="NYK −3.1" class="p2">NYK −3.1</td>
+<td data-value="0.583600855987156">58%</td>
+<td data-value="NYK −3.2" class="p2">NYK −3.2</td>
+<td data-value="−140" class="p2">−140</td>
+<td data-value="+140" class="p2">+140</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-12" class="p3">13-12</td>
-<td data-value="8-18" class="p3">8-18</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-0.1583423313791051" class="p3">-0.2</td>
+<td data-value="-0.8350911363987831" class="p3">-0.8</td>
+<td data-value="NOP: 1,670 mi −0.8" class="p3">NOP: 1,670 mi −0.8</td>
+<td data-value="14-12" class="p3">14-12</td>
+<td data-value="8-19" class="p3">8-19</td>
 </tr>
 <tr data-row="50">
 <td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
-<td data-value="0.8717250302050796">87%</td>
-<td data-value="OKC −13.6" class="p2">OKC −13.6</td>
+<td data-value="0.8162668275225666">82%</td>
+<td data-value="OKC −13.5" class="p2">OKC −13.5</td>
+<td data-value="+444" class="p2">+444</td>
+<td data-value="−444" class="p2">−444</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="SAC: Zach LaVine missed recent games −0.6 · OKC: Isaiah Hartenstein questionable −0.5" class="p3">SAC: Zach LaVine missed recent games −0.6 · OKC: Isaiah Hartenstein questionable −0.5</td>
+<td data-value="-0.6683120104895218" class="p3">-0.7</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="SAC: 1,337 mi −0.7" class="p3">SAC: 1,337 mi −0.7</td>
 <td data-value="3-21" class="p3">3-21</td>
 <td data-value="13-12" class="p3">13-12</td>
 </tr>
@@ -984,28 +1494,44 @@
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="8:30 PM ET">8:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
-<td data-value="0.9512065571188297">95%</td>
-<td data-value="HOU −19.9" class="p2">HOU −19.9</td>
+<td data-value="0.79710637836681">80%</td>
+<td data-value="HOU −12.5" class="p2">HOU −12.5</td>
+<td data-value="+393" class="p2">+393</td>
+<td data-value="−393" class="p2">−393</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="5-21" class="p3">5-21</td>
-<td data-value="19-6" class="p3">19-6</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5" class="p3">HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5</td>
+<td data-value="-0.11335698509058997" class="p3">-0.1</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="5-22" class="p3">5-22</td>
+<td data-value="19-7" class="p3">19-7</td>
 </tr>
 <tr data-row="52">
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="9:30 PM ET">9:30 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.7119760100352442">71%</td>
-<td data-value="MIN −6.7" class="p2">MIN −6.7</td>
+<td data-value="0.6778302818833166">68%</td>
+<td data-value="MIN −6.9" class="p2">MIN −6.9</td>
+<td data-value="+210" class="p2">+210</td>
+<td data-value="−210" class="p2">−210</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-6" class="p3">18-6</td>
-<td data-value="19-7" class="p3">19-7</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="LAL: Luka Dončić out −4.9 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8" class="p3">LAL: Luka Dončić out −4.9 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8</td>
+<td data-value="-0.7612051686368739" class="p3">-0.8</td>
+<td data-value="-0.49219230054469726" class="p3">-0.5</td>
+<td data-value="LAL: 1,522 mi −0.8" class="p3">LAL: 1,522 mi −0.8</td>
+<td data-value="19-6" class="p3">19-6</td>
+<td data-value="20-7" class="p3">20-7</td>
 </tr>
 </tbody>
 </table>
@@ -1026,10 +1552,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1039,13 +1573,21 @@
 <td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="POR" class="c-name">POR</td>
-<td data-value="0.543960532070412">54%</td>
-<td data-value="POR −1.3" class="p2">POR −1.3</td>
+<td data-value="IND" class="c-name">IND</td>
+<td data-value="0.5137934680961762">51%</td>
+<td data-value="IND −0.5" class="p2">IND −0.5</td>
+<td data-value="+106" class="p2">+106</td>
+<td data-value="−106" class="p2">−106</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · IND: Tyrese Haliburton questionable +0.6" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · IND: Tyrese Haliburton questionable +0.6</td>
+<td data-value="-0.9403661358663266" class="p3">-0.9</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="POR: 1,881 mi −0.9 · IND: back-to-back −1.0" class="p3">POR: 1,881 mi −0.9 · IND: back-to-back −1.0</td>
 <td data-value="15-10" class="p3">15-10</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
@@ -1054,27 +1596,43 @@
 <td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
-<td data-value="0.542555926658236">54%</td>
-<td data-value="DAL −1.3" class="p2">DAL −1.3</td>
+<td data-value="0.5958707590933989">60%</td>
+<td data-value="DAL −3.6" class="p2">DAL −3.6</td>
+<td data-value="−147" class="p2">−147</td>
+<td data-value="+147" class="p2">+147</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-10" class="p3">13-10</td>
-<td data-value="18-8" class="p3">18-8</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="DAL: Kyrie Irving out −1.8 · PHI: Jaylen Brown out −0.6" class="p3">DAL: Kyrie Irving out −1.8 · PHI: Jaylen Brown out −0.6</td>
+<td data-value="-1.0415295139241818" class="p3">-1.0</td>
+<td data-value="-0.4304743058958678" class="p3">-0.4</td>
+<td data-value="DAL: back-to-back, 83 mi −1.0" class="p3">DAL: back-to-back, 83 mi −1.0</td>
+<td data-value="14-10" class="p3">14-10</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="55">
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
-<td data-value="0.5483359922528661">55%</td>
-<td data-value="ATL −1.5" class="p2">ATL −1.5</td>
+<td data-value="0.5030872212835431">50%</td>
+<td data-value="ATL −0.1" class="p2">ATL −0.1</td>
+<td data-value="−101" class="p2">−101</td>
+<td data-value="+101" class="p2">+101</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="ATL: Jalen Johnson out −1.8 · DEN: Jamal Murray missed recent games −0.6" class="p3">ATL: Jalen Johnson out −1.8 · DEN: Jamal Murray missed recent games −0.6</td>
+<td data-value="-0.2926964078346756" class="p3">-0.3</td>
+<td data-value="-0.4898712287385821" class="p3">-0.5</td>
+<td data-value="" class="p3"></td>
+<td data-value="15-10" class="p3">15-10</td>
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 </tbody>
@@ -1096,10 +1654,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1110,167 +1676,263 @@
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
-<td data-value="0.6981777391280088">70%</td>
-<td data-value="OKC −6.2" class="p2">OKC −6.2</td>
+<td data-value="0.6479994383209051">65%</td>
+<td data-value="OKC −5.7" class="p2">OKC −5.7</td>
+<td data-value="−184" class="p2">−184</td>
+<td data-value="+184" class="p2">+184</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5" class="p3">OKC: Isaiah Hartenstein questionable −0.5</td>
+<td data-value="-0.4694395832919996" class="p3">-0.5</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="13-12" class="p3">13-12</td>
-<td data-value="6-17" class="p3">6-17</td>
+<td data-value="7-17" class="p3">7-17</td>
 </tr>
 <tr data-row="57">
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="TOR" class="c-name">TOR</td>
-<td data-value="0.5962877766931827">60%</td>
-<td data-value="TOR −2.9" class="p2">TOR −2.9</td>
+<td data-value="GSW" class="c-name">GSW</td>
+<td data-value="0.5422780317425829">54%</td>
+<td data-value="GSW −1.6" class="p2">GSW −1.6</td>
+<td data-value="−118" class="p2">−118</td>
+<td data-value="+118" class="p2">+118</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="14-10" class="p3">14-10</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="GSW: Stephen Curry back +1.5" class="p3">GSW: Stephen Curry back +1.5</td>
+<td data-value="-0.22012955214258947" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="14-11" class="p3">14-11</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="58">
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
-<td data-value="0.6315802769280199">63%</td>
-<td data-value="NYK −4.0" class="p2">NYK −4.0</td>
+<td data-value="0.6409866395452292">64%</td>
+<td data-value="NYK −5.4" class="p2">NYK −5.4</td>
+<td data-value="−179" class="p2">−179</td>
+<td data-value="+179" class="p2">+179</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-12" class="p3">13-12</td>
-<td data-value="9-16" class="p3">9-16</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-0.48295273834051783" class="p3">-0.5</td>
+<td data-value="-0.1967988583991926" class="p3">-0.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="14-12" class="p3">14-12</td>
+<td data-value="9-17" class="p3">9-17</td>
 </tr>
 <tr data-row="59">
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.8398277030803916">84%</td>
-<td data-value="BOS −11.9" class="p2">BOS −11.9</td>
+<td data-value="0.644607179783848">64%</td>
+<td data-value="BOS −5.6" class="p2">BOS −5.6</td>
+<td data-value="+181" class="p2">+181</td>
+<td data-value="−181" class="p2">−181</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="7-19" class="p3">7-19</td>
-<td data-value="17-8" class="p3">17-8</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="UTA: Jusuf Nurkić back +0.8 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">UTA: Jusuf Nurkić back +0.8 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-0.425311045023425" class="p3">-0.4</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="7-20" class="p3">7-20</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="60">
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.5785263673244988">58%</td>
-<td data-value="ORL −2.4" class="p2">ORL −2.4</td>
+<td data-value="0.5758434478090705">58%</td>
+<td data-value="ORL −2.9" class="p2">ORL −2.9</td>
+<td data-value="−136" class="p2">−136</td>
+<td data-value="+136" class="p2">+136</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="12-11" class="p3">12-11</td>
-<td data-value="8-16" class="p3">8-16</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-0.46900625070013363" class="p3">-0.5</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="13-11" class="p3">13-11</td>
+<td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="61">
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
-<td data-value="0.8356328986927282">84%</td>
-<td data-value="DET −11.7" class="p2">DET −11.7</td>
+<td data-value="0.7240265207722163">72%</td>
+<td data-value="DET −8.9" class="p2">DET −8.9</td>
+<td data-value="+262" class="p2">+262</td>
+<td data-value="−262" class="p2">−262</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6</td>
+<td data-value="-0.47910404983844557" class="p3">-0.5</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="62">
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
-<td data-value="HOU" class="c-name">HOU</td>
-<td data-value="0.5399105348623856">54%</td>
-<td data-value="HOU −1.2" class="p2">HOU −1.2</td>
+<td data-value="MEM" class="c-name">MEM</td>
+<td data-value="0.596537705467316">60%</td>
+<td data-value="MEM −3.7" class="p2">MEM −3.7</td>
+<td data-value="+148" class="p2">+148</td>
+<td data-value="−148" class="p2">−148</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-6" class="p3">19-6</td>
-<td data-value="17-9" class="p3">17-9</td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-0.24200525359268962" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="19-7" class="p3">19-7</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="63">
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
-<td data-value="0.7828559806989985">78%</td>
-<td data-value="MIA −9.4" class="p2">MIA −9.4</td>
+<td data-value="0.6976535648446196">70%</td>
+<td data-value="MIA −7.8" class="p2">MIA −7.8</td>
+<td data-value="+231" class="p2">+231</td>
+<td data-value="−231" class="p2">−231</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.3268345885934115" class="p3">-0.3</td>
+<td data-value="-0.4362512595676454" class="p3">-0.4</td>
+<td data-value="" class="p3"></td>
 <td data-value="5-19" class="p3">5-19</td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="64">
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="PHO" class="c-name">PHO</td>
-<td data-value="0.6025681132017604">60%</td>
-<td data-value="PHO −3.1" class="p2">PHO −3.1</td>
+<td data-value="0.6475975555096541">65%</td>
+<td data-value="PHO −5.7" class="p2">PHO −5.7</td>
+<td data-value="−184" class="p2">−184</td>
+<td data-value="+184" class="p2">+184</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="5-21" class="p3">5-21</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.1258092968594971" class="p3">-0.1</td>
+<td data-value="-0.5032481289769899" class="p3">-0.5</td>
+<td data-value="MIL: 1,006 mi −0.5" class="p3">MIL: 1,006 mi −0.5</td>
+<td data-value="11-14" class="p3">11-14</td>
+<td data-value="5-22" class="p3">5-22</td>
 </tr>
 <tr data-row="65">
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.7119760100352442">71%</td>
+<td data-value="0.6713723869486896">67%</td>
 <td data-value="MIN −6.7" class="p2">MIN −6.7</td>
+<td data-value="+204" class="p2">+204</td>
+<td data-value="−204" class="p2">−204</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-6" class="p3">18-6</td>
-<td data-value="19-7" class="p3">19-7</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="LAL: Luka Dončić out −4.9 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8" class="p3">LAL: Luka Dončić out −4.9 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="19-6" class="p3">19-6</td>
+<td data-value="20-7" class="p3">20-7</td>
 </tr>
 <tr data-row="66">
 <td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="NOP" class="c-name">NOP</td>
-<td data-value="0.7207961788778487">72%</td>
-<td data-value="NOP −7.0" class="p2">NOP −7.0</td>
+<td data-value="0.6879814934717423">69%</td>
+<td data-value="NOP −7.4" class="p2">NOP −7.4</td>
+<td data-value="+220" class="p2">+220</td>
+<td data-value="−220" class="p2">−220</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="SAC: Zach LaVine missed recent games −0.6" class="p3">SAC: Zach LaVine missed recent games −0.6</td>
+<td data-value="-0.287882238343333" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="3-21" class="p3">3-21</td>
-<td data-value="8-18" class="p3">8-18</td>
+<td data-value="8-19" class="p3">8-19</td>
 </tr>
 <tr data-row="67">
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.9251841130546963">93%</td>
-<td data-value="SAS −17.3" class="p2">SAS −17.3</td>
+<td data-value="0.8214392192768545">82%</td>
+<td data-value="SAS −13.8" class="p2">SAS −13.8</td>
+<td data-value="+460" class="p2">+460</td>
+<td data-value="−460" class="p2">−460</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-0.5247910507319203" class="p3">-0.5</td>
+<td data-value="-0.7185762661095164" class="p3">-0.7</td>
+<td data-value="CHI: 1,050 mi −0.5 · SAS: 1,437 mi −0.7" class="p3">CHI: 1,050 mi −0.5 · SAS: 1,437 mi −0.7</td>
+<td data-value="10-15" class="p3">10-15</td>
 <td data-value="21-5" class="p3">21-5</td>
 </tr>
 </tbody>
@@ -1292,10 +1954,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1306,55 +1976,87 @@
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
-<td data-value="0.7502944602397918">75%</td>
-<td data-value="POR −8.1" class="p2">POR −8.1</td>
+<td data-value="0.6556603308271092">66%</td>
+<td data-value="POR −6.0" class="p2">POR −6.0</td>
+<td data-value="−190" class="p2">−190</td>
+<td data-value="+190" class="p2">+190</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5</td>
+<td data-value="-0.2139920387801093" class="p3">-0.2</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="CHO: back-to-back −1.0" class="p3">CHO: back-to-back −1.0</td>
 <td data-value="15-10" class="p3">15-10</td>
-<td data-value="6-17" class="p3">6-17</td>
+<td data-value="7-17" class="p3">7-17</td>
 </tr>
 <tr data-row="69">
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
-<td data-value="0.6884488424633048">69%</td>
-<td data-value="ATL −5.9" class="p2">ATL −5.9</td>
+<td data-value="0.5745305574831854">57%</td>
+<td data-value="ATL −2.8" class="p2">ATL −2.8</td>
+<td data-value="+135" class="p2">+135</td>
+<td data-value="−135" class="p2">−135</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="12-11" class="p3">12-11</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="ORL: Franz Wagner out −2.6 · ATL: Jalen Johnson out −1.8" class="p3">ORL: Franz Wagner out −2.6 · ATL: Jalen Johnson out −1.8</td>
+<td data-value="-1.3729397017103968" class="p3">-1.4</td>
+<td data-value="-0.6052310734882914" class="p3">-0.6</td>
+<td data-value="ORL: back-to-back, 746 mi −1.4 · ATL: 1,210 mi −0.6" class="p3">ORL: back-to-back, 746 mi −1.4 · ATL: 1,210 mi −0.6</td>
+<td data-value="13-11" class="p3">13-11</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="70">
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
-<td data-value="0.7902507680064595">79%</td>
-<td data-value="DAL −9.7" class="p2">DAL −9.7</td>
+<td data-value="0.7195549219485748">72%</td>
+<td data-value="DAL −8.7" class="p2">DAL −8.7</td>
+<td data-value="+257" class="p2">+257</td>
+<td data-value="−257" class="p2">−257</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="13-10" class="p3">13-10</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="DAL: Kyrie Irving out −1.8" class="p3">DAL: Kyrie Irving out −1.8</td>
+<td data-value="-1.1257600911383607" class="p3">-1.1</td>
+<td data-value="-0.6481747078767267" class="p3">-0.6</td>
+<td data-value="CHI: back-to-back, 252 mi −1.1 · DAL: 1,296 mi −0.6" class="p3">CHI: back-to-back, 252 mi −1.1 · DAL: 1,296 mi −0.6</td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="14-10" class="p3">14-10</td>
 </tr>
 <tr data-row="71">
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
-<td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.5924104657813861">59%</td>
-<td data-value="LAL −2.8" class="p2">LAL −2.8</td>
+<td data-value="DEN" class="c-name">DEN</td>
+<td data-value="0.5308537670596793">53%</td>
+<td data-value="DEN −1.2" class="p2">DEN −1.2</td>
+<td data-value="+113" class="p2">+113</td>
+<td data-value="−113" class="p2">−113</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-6" class="p3">18-6</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="LAL: Luka Dončić out −4.9 · DEN: Jamal Murray missed recent games −0.6" class="p3">LAL: Luka Dončić out −4.9 · DEN: Jamal Murray missed recent games −0.6</td>
+<td data-value="-1.349240431846279" class="p3">-1.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="LAL: back-to-back, 698 mi −1.3" class="p3">LAL: back-to-back, 698 mi −1.3</td>
+<td data-value="19-6" class="p3">19-6</td>
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
 </tbody>
@@ -1376,10 +2078,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1390,55 +2100,87 @@
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="3:00 PM ET">3:00 PM ET</td>
 <td data-value="BRK" class="c-name">BRK</td>
-<td data-value="0.5963684548928911">60%</td>
-<td data-value="BRK −2.9" class="p2">BRK −2.9</td>
+<td data-value="0.5803078867138133">58%</td>
+<td data-value="BRK −3.0" class="p2">BRK −3.0</td>
+<td data-value="+138" class="p2">+138</td>
+<td data-value="−138" class="p2">−138</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.1016783696455378" class="p3">-0.1</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="9-17" class="p3">9-17</td>
 <td data-value="9-16" class="p3">9-16</td>
-<td data-value="8-16" class="p3">8-16</td>
 </tr>
 <tr data-row="73">
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
-<td data-value="0.6773914130368168">68%</td>
-<td data-value="HOU −5.5" class="p2">HOU −5.5</td>
+<td data-value="0.5232154969193925">52%</td>
+<td data-value="HOU −0.9" class="p2">HOU −0.9</td>
+<td data-value="−110" class="p2">−110</td>
+<td data-value="+110" class="p2">+110</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-6" class="p3">19-6</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5" class="p3">HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5</td>
+<td data-value="-0.40862413707566514" class="p3">-0.4</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="19-7" class="p3">19-7</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="74">
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="4:00 PM ET">4:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
-<td data-value="0.8105139100565059">81%</td>
-<td data-value="MEM −10.6" class="p2">MEM −10.6</td>
+<td data-value="0.697407619185451">70%</td>
+<td data-value="MEM −7.8" class="p2">MEM −7.8</td>
+<td data-value="+230" class="p2">+230</td>
+<td data-value="−230" class="p2">−230</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="17-9" class="p3">17-9</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-0.27906403614768244" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="11-14" class="p3">11-14</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="75">
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="UTA" class="c-name">UTA</td>
-<td data-value="0.5142923730149569">51%</td>
-<td data-value="UTA −0.4" class="p2">UTA −0.4</td>
+<td data-value="0.5852148110886017">59%</td>
+<td data-value="UTA −3.2" class="p2">UTA −3.2</td>
+<td data-value="−141" class="p2">−141</td>
+<td data-value="+141" class="p2">+141</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="7-19" class="p3">7-19</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="UTA: Jusuf Nurkić back +0.8" class="p3">UTA: Jusuf Nurkić back +0.8</td>
+<td data-value="-0.2745677607322153" class="p3">-0.3</td>
+<td data-value="-0.04568306195472977" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="7-20" class="p3">7-20</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="76">
@@ -1446,82 +2188,130 @@
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
-<td data-value="0.89293551555752">89%</td>
-<td data-value="MIA −14.9" class="p2">MIA −14.9</td>
+<td data-value="0.822783112887638">82%</td>
+<td data-value="MIA −13.9" class="p2">MIA −13.9</td>
+<td data-value="+464" class="p2">+464</td>
+<td data-value="−464" class="p2">−464</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="SAC: Zach LaVine missed recent games −0.6" class="p3">SAC: Zach LaVine missed recent games −0.6</td>
+<td data-value="-0.3345451198369211" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="3-21" class="p3">3-21</td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="77">
 <td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="ATL" class="c-name">ATL</td>
-<td data-value="0.6206893109569952">62%</td>
-<td data-value="ATL −3.7" class="p2">ATL −3.7</td>
+<td data-value="OKC" class="c-name">OKC</td>
+<td data-value="0.5413527607796568">54%</td>
+<td data-value="OKC −1.6" class="p2">OKC −1.6</td>
+<td data-value="−118" class="p2">−118</td>
+<td data-value="+118" class="p2">+118</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5 · ATL: Jalen Johnson out −1.8" class="p3">OKC: Isaiah Hartenstein questionable −0.5 · ATL: Jalen Johnson out −1.8</td>
+<td data-value="-0.11325986136349046" class="p3">-0.1</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="ATL: back-to-back −1.0" class="p3">ATL: back-to-back −1.0</td>
 <td data-value="13-12" class="p3">13-12</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="78">
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.8524694272638853">85%</td>
-<td data-value="SAS −12.6" class="p2">SAS −12.6</td>
+<td data-value="0.7485714672603483">75%</td>
+<td data-value="SAS −10.1" class="p2">SAS −10.1</td>
+<td data-value="−298" class="p2">−298</td>
+<td data-value="+298" class="p2">+298</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-0.25137364567340165" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="21-5" class="p3">21-5</td>
-<td data-value="8-18" class="p3">8-18</td>
+<td data-value="8-19" class="p3">8-19</td>
 </tr>
 <tr data-row="79">
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.6806736327609924">68%</td>
-<td data-value="BOS −5.6" class="p2">BOS −5.6</td>
+<td data-value="0.5911286527240245">59%</td>
+<td data-value="BOS −3.5" class="p2">BOS −3.5</td>
+<td data-value="+145" class="p2">+145</td>
+<td data-value="−145" class="p2">−145</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
-<td data-value="17-8" class="p3">17-8</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-0.3059324409271517" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="15-10" class="p3">15-10</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="80">
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
-<td data-value="0.7039631287285728">70%</td>
-<td data-value="GSW −6.4" class="p2">GSW −6.4</td>
+<td data-value="0.7404700051860358">74%</td>
+<td data-value="GSW −9.7" class="p2">GSW −9.7</td>
+<td data-value="−285" class="p2">−285</td>
+<td data-value="+285" class="p2">+285</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="14-10" class="p3">14-10</td>
-<td data-value="5-21" class="p3">5-21</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="GSW: Stephen Curry back +1.5" class="p3">GSW: Stephen Curry back +1.5</td>
+<td data-value="-0.21540619471654665" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="14-11" class="p3">14-11</td>
+<td data-value="5-22" class="p3">5-22</td>
 </tr>
 <tr data-row="81">
 <td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="IND" class="c-name">IND</td>
-<td data-value="0.5378425865391663">54%</td>
-<td data-value="IND −1.1" class="p2">IND −1.1</td>
+<td data-value="0.5679070985772586">57%</td>
+<td data-value="IND −2.6" class="p2">IND −2.6</td>
+<td data-value="−131" class="p2">−131</td>
+<td data-value="+131" class="p2">+131</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6" class="p3">IND: Tyrese Haliburton questionable +0.6</td>
+<td data-value="-0.9069865992916739" class="p3">-0.9</td>
+<td data-value="-1.170254004589768" class="p3">-1.2</td>
+<td data-value="IND: 1,814 mi −0.9 · LAC: 2,341 mi −1.2" class="p3">IND: 1,814 mi −0.9 · LAC: 2,341 mi −1.2</td>
 <td data-value="10-15" class="p3">10-15</td>
 <td data-value="5-19" class="p3">5-19</td>
 </tr>
@@ -1544,10 +2334,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1558,27 +2356,43 @@
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="PHI" class="c-name">PHI</td>
-<td data-value="0.6089019709154342">61%</td>
-<td data-value="PHI −3.3" class="p2">PHI −3.3</td>
+<td data-value="0.5118907870935417">51%</td>
+<td data-value="PHI −0.4" class="p2">PHI −0.4</td>
+<td data-value="−105" class="p2">−105</td>
+<td data-value="+105" class="p2">+105</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-8" class="p3">18-8</td>
-<td data-value="6-17" class="p3">6-17</td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="PHI: Jaylen Brown out −0.6" class="p3">PHI: Jaylen Brown out −0.6</td>
+<td data-value="-0.22390929407399557" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="18-9" class="p3">18-9</td>
+<td data-value="7-17" class="p3">7-17</td>
 </tr>
 <tr data-row="83">
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
-<td data-value="0.6198962570279187">62%</td>
-<td data-value="NYK −3.7" class="p2">NYK −3.7</td>
+<td data-value="0.641871744464942">64%</td>
+<td data-value="NYK −5.5" class="p2">NYK −5.5</td>
+<td data-value="−179" class="p2">−179</td>
+<td data-value="+179" class="p2">+179</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-12" class="p3">13-12</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-0.15235047699949522" class="p3">-0.2</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="CLE: back-to-back −1.0" class="p3">CLE: back-to-back −1.0</td>
+<td data-value="14-12" class="p3">14-12</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="84">
@@ -1586,83 +2400,131 @@
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.829049710680365">83%</td>
-<td data-value="ORL −11.4" class="p2">ORL −11.4</td>
+<td data-value="0.7689160063194309">77%</td>
+<td data-value="ORL −11.0" class="p2">ORL −11.0</td>
+<td data-value="+333" class="p2">+333</td>
+<td data-value="−333" class="p2">−333</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="SAC: Zach LaVine missed recent games −0.6 · ORL: Franz Wagner out −2.6" class="p3">SAC: Zach LaVine missed recent games −0.6 · ORL: Franz Wagner out −2.6</td>
+<td data-value="-1.102124499676586" class="p3">-1.1</td>
+<td data-value="-0.20103411447019576" class="p3">-0.2</td>
+<td data-value="SAC: back-to-back, 204 mi −1.1" class="p3">SAC: back-to-back, 204 mi −1.1</td>
 <td data-value="3-21" class="p3">3-21</td>
-<td data-value="12-11" class="p3">12-11</td>
+<td data-value="13-11" class="p3">13-11</td>
 </tr>
 <tr data-row="85">
 <td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
-<td data-value="0.7048984263242692">70%</td>
-<td data-value="POR −6.5" class="p2">POR −6.5</td>
+<td data-value="0.6517339689460694">65%</td>
+<td data-value="POR −5.9" class="p2">POR −5.9</td>
+<td data-value="−187" class="p2">−187</td>
+<td data-value="+187" class="p2">+187</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5</td>
+<td data-value="-0.2653762837486955" class="p3">-0.3</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="BRK: back-to-back −1.0" class="p3">BRK: back-to-back −1.0</td>
 <td data-value="15-10" class="p3">15-10</td>
-<td data-value="8-16" class="p3">8-16</td>
+<td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="86">
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
-<td data-value="0.8002459301500948">80%</td>
-<td data-value="MIA −10.1" class="p2">MIA −10.1</td>
+<td data-value="0.7088944572891089">71%</td>
+<td data-value="MIA −8.3" class="p2">MIA −8.3</td>
+<td data-value="+244" class="p2">+244</td>
+<td data-value="−244" class="p2">−244</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.5553817860031992" class="p3">-0.6</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="CHI: 1,111 mi −0.6 · MIA: back-to-back −1.0" class="p3">CHI: 1,111 mi −0.6 · MIA: back-to-back −1.0</td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="87">
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.8682431947678456">87%</td>
-<td data-value="MIN −13.4" class="p2">MIN −13.4</td>
+<td data-value="0.7455832736027023">75%</td>
+<td data-value="MIN −9.9" class="p2">MIN −9.9</td>
+<td data-value="+293" class="p2">+293</td>
+<td data-value="−293" class="p2">−293</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="19-7" class="p3">19-7</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8" class="p3">MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8</td>
+<td data-value="-1.3504280837765759" class="p3">-1.4</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="PHO: back-to-back, 701 mi −1.4" class="p3">PHO: back-to-back, 701 mi −1.4</td>
+<td data-value="11-14" class="p3">11-14</td>
+<td data-value="20-7" class="p3">20-7</td>
 </tr>
 <tr data-row="88">
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
-<td data-value="0.746908123284847">75%</td>
-<td data-value="MEM −8.0" class="p2">MEM −8.0</td>
+<td data-value="0.6621823959744468">66%</td>
+<td data-value="MEM −6.3" class="p2">MEM −6.3</td>
+<td data-value="−196" class="p2">−196</td>
+<td data-value="+196" class="p2">+196</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="17-9" class="p3">17-9</td>
-<td data-value="8-18" class="p3">8-18</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-1.179266897834896" class="p3">-1.2</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="MEM: back-to-back, 359 mi −1.2 · NOP: back-to-back −1.0" class="p3">MEM: back-to-back, 359 mi −1.2 · NOP: back-to-back −1.0</td>
+<td data-value="18-9" class="p3">18-9</td>
+<td data-value="8-19" class="p3">8-19</td>
 </tr>
 <tr data-row="89">
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.958222070899602">96%</td>
-<td data-value="SAS −20.8" class="p2">SAS −20.8</td>
+<td data-value="0.8903786746129713">89%</td>
+<td data-value="SAS −18.4" class="p2">SAS −18.4</td>
+<td data-value="+812" class="p2">+812</td>
+<td data-value="−812" class="p2">−812</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="5-21" class="p3">5-21</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-1.5532976717938236" class="p3">-1.6</td>
+<td data-value="-1.2513736456734017" class="p3">-1.3</td>
+<td data-value="MIL: back-to-back, 1,107 mi −1.6 · SAS: back-to-back, 503 mi −1.3" class="p3">MIL: back-to-back, 1,107 mi −1.6 · SAS: back-to-back, 503 mi −1.3</td>
+<td data-value="5-22" class="p3">5-22</td>
 <td data-value="21-5" class="p3">21-5</td>
 </tr>
 <tr data-row="90">
@@ -1670,26 +2532,42 @@
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.7197447245790979">72%</td>
-<td data-value="LAL −7.0" class="p2">LAL −7.0</td>
+<td data-value="0.5544342577169526">55%</td>
+<td data-value="LAL −2.1" class="p2">LAL −2.1</td>
+<td data-value="+124" class="p2">+124</td>
+<td data-value="−124" class="p2">−124</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6 · LAL: Luka Dončić out −4.9" class="p3">IND: Tyrese Haliburton questionable +0.6 · LAL: Luka Dončić out −4.9</td>
+<td data-value="-1.0040250530557508" class="p3">-1.0</td>
+<td data-value="-0.4153736042586365" class="p3">-0.4</td>
+<td data-value="IND: back-to-back, 8 mi −1.0" class="p3">IND: back-to-back, 8 mi −1.0</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="18-6" class="p3">18-6</td>
+<td data-value="19-6" class="p3">19-6</td>
 </tr>
 <tr data-row="91">
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="DEN" class="c-name">DEN</td>
-<td data-value="0.51063720009057">51%</td>
-<td data-value="DEN −0.3" class="p2">DEN −0.3</td>
+<td data-value="0.5308174757646766">53%</td>
+<td data-value="DEN −1.2" class="p2">DEN −1.2</td>
+<td data-value="−113" class="p2">−113</td>
+<td data-value="+113" class="p2">+113</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="DEN: Jamal Murray missed recent games −0.6" class="p3">DEN: Jamal Murray missed recent games −0.6</td>
+<td data-value="-0.41902277511512337" class="p3">-0.4</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="LAC: back-to-back −1.0" class="p3">LAC: back-to-back −1.0</td>
 <td data-value="13-10" class="p3">13-10</td>
 <td data-value="5-19" class="p3">5-19</td>
 </tr>
@@ -1712,10 +2590,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1726,27 +2612,43 @@
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="TOR" class="c-name">TOR</td>
-<td data-value="0.6485684083583454">65%</td>
-<td data-value="TOR −4.6" class="p2">TOR −4.6</td>
+<td data-value="0.6277650676214583">63%</td>
+<td data-value="TOR −4.9" class="p2">TOR −4.9</td>
+<td data-value="−169" class="p2">−169</td>
+<td data-value="+169" class="p2">+169</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="9-16" class="p3">9-16</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.17496593937381852" class="p3">-0.2</td>
+<td data-value="-0.1016783696455378" class="p3">-0.1</td>
+<td data-value="" class="p3"></td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="9-17" class="p3">9-17</td>
 </tr>
 <tr data-row="93">
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
-<td data-value="0.5141262525145821">51%</td>
-<td data-value="OKC −0.4" class="p2">OKC −0.4</td>
+<td data-value="0.5747134537491335">57%</td>
+<td data-value="OKC −2.8" class="p2">OKC −2.8</td>
+<td data-value="+135" class="p2">+135</td>
+<td data-value="−135" class="p2">−135</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · OKC: Isaiah Hartenstein questionable −0.5" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · OKC: Isaiah Hartenstein questionable −0.5</td>
+<td data-value="-0.7463928832529287" class="p3">-0.7</td>
+<td data-value="-0.37735290921211306" class="p3">-0.4</td>
+<td data-value="DET: 1,493 mi −0.7" class="p3">DET: 1,493 mi −0.7</td>
+<td data-value="15-10" class="p3">15-10</td>
 <td data-value="13-12" class="p3">13-12</td>
 </tr>
 <tr data-row="94">
@@ -1754,14 +2656,22 @@
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
-<td data-value="0.5254982979864131">53%</td>
-<td data-value="GSW −0.8" class="p2">GSW −0.8</td>
+<td data-value="0.5489060960371809">55%</td>
+<td data-value="GSW −1.8" class="p2">GSW −1.8</td>
+<td data-value="+122" class="p2">+122</td>
+<td data-value="−122" class="p2">−122</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-10" class="p3">13-10</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="DAL: Kyrie Irving out −1.8 · GSW: Stephen Curry back +1.5" class="p3">DAL: Kyrie Irving out −1.8 · GSW: Stephen Curry back +1.5</td>
+<td data-value="-0.7390559071167817" class="p3">-0.7</td>
+<td data-value="-0.9182038286512468" class="p3">-0.9</td>
+<td data-value="DAL: 1,478 mi −0.7 · GSW: 1,836 mi −0.9" class="p3">DAL: 1,478 mi −0.7 · GSW: 1,836 mi −0.9</td>
 <td data-value="14-10" class="p3">14-10</td>
+<td data-value="14-11" class="p3">14-11</td>
 </tr>
 </tbody>
 </table>
@@ -1782,10 +2692,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -1796,195 +2714,307 @@
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
-<td data-value="0.5534469752814272">55%</td>
-<td data-value="ATL −1.6" class="p2">ATL −1.6</td>
+<td data-value="0.5441449607105031">54%</td>
+<td data-value="ATL −1.7" class="p2">ATL −1.7</td>
+<td data-value="+119" class="p2">+119</td>
+<td data-value="−119" class="p2">−119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · ATL: Jalen Johnson out −1.8" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6 · ATL: Jalen Johnson out −1.8</td>
+<td data-value="-1.377352909212113" class="p3">-1.4</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="DET: back-to-back, 755 mi −1.4" class="p3">DET: back-to-back, 755 mi −1.4</td>
+<td data-value="15-10" class="p3">15-10</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="96">
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.7738742295570845">77%</td>
-<td data-value="ORL −9.0" class="p2">ORL −9.0</td>
+<td data-value="0.6719088090802394">67%</td>
+<td data-value="ORL −6.7" class="p2">ORL −6.7</td>
+<td data-value="+205" class="p2">+205</td>
+<td data-value="−205" class="p2">−205</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="6-17" class="p3">6-17</td>
-<td data-value="12-11" class="p3">12-11</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-0.23153284497747761" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="7-17" class="p3">7-17</td>
+<td data-value="13-11" class="p3">13-11</td>
 </tr>
 <tr data-row="97">
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
-<td data-value="WAS" class="c-name">WAS</td>
-<td data-value="0.5704421673835783">57%</td>
-<td data-value="WAS −2.1" class="p2">WAS −2.1</td>
+<td data-value="CLE" class="c-name">CLE</td>
+<td data-value="0.5118579110969035">51%</td>
+<td data-value="CLE −0.4" class="p2">CLE −0.4</td>
+<td data-value="−105" class="p2">−105</td>
+<td data-value="+105" class="p2">+105</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.15235047699949522" class="p3">-0.2</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="WAS: back-to-back −1.0" class="p3">WAS: back-to-back −1.0</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="9-16" class="p3">9-16</td>
+<td data-value="9-17" class="p3">9-17</td>
 </tr>
 <tr data-row="98">
 <td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.6866050375660442">69%</td>
-<td data-value="BOS −5.8" class="p2">BOS −5.8</td>
+<td data-value="0.5853450032867326">59%</td>
+<td data-value="BOS −3.2" class="p2">BOS −3.2</td>
+<td data-value="+141" class="p2">+141</td>
+<td data-value="−141" class="p2">−141</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-0.09515902754647071" class="p3">-0.1</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="15-10" class="p3">15-10</td>
-<td data-value="17-8" class="p3">17-8</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="99">
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.8617760098898106">86%</td>
-<td data-value="SAS −13.1" class="p2">SAS −13.1</td>
+<td data-value="0.7740913989316807">77%</td>
+<td data-value="SAS −11.3" class="p2">SAS −11.3</td>
+<td data-value="−343" class="p2">−343</td>
+<td data-value="+343" class="p2">+343</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-0.7896687426157945" class="p3">-0.8</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="SAS: 1,579 mi −0.8" class="p3">SAS: 1,579 mi −0.8</td>
 <td data-value="21-5" class="p3">21-5</td>
-<td data-value="8-16" class="p3">8-16</td>
+<td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="100">
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
-<td data-value="0.8002459301500948">80%</td>
-<td data-value="MIA −10.1" class="p2">MIA −10.1</td>
+<td data-value="0.7189749481828145">72%</td>
+<td data-value="MIA −8.7" class="p2">MIA −8.7</td>
+<td data-value="+256" class="p2">+256</td>
+<td data-value="−256" class="p2">−256</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="101">
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
-<td data-value="0.6835710938695451">68%</td>
-<td data-value="NYK −5.7" class="p2">NYK −5.7</td>
+<td data-value="0.5700277604490562">57%</td>
+<td data-value="NYK −2.6" class="p2">NYK −2.6</td>
+<td data-value="+133" class="p2">+133</td>
+<td data-value="−133" class="p2">−133</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="7-19" class="p3">7-19</td>
-<td data-value="13-12" class="p3">13-12</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="UTA: Jusuf Nurkić back +0.8 · NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">UTA: Jusuf Nurkić back +0.8 · NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-0.20180739727918387" class="p3">-0.2</td>
+<td data-value="-0.20180739727918387" class="p3">-0.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="7-20" class="p3">7-20</td>
+<td data-value="14-12" class="p3">14-12</td>
 </tr>
 <tr data-row="102">
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
-<td data-value="0.7475074624530771">75%</td>
-<td data-value="HOU −8.0" class="p2">HOU −8.0</td>
+<td data-value="0.6127725063139545">61%</td>
+<td data-value="HOU −4.3" class="p2">HOU −4.3</td>
+<td data-value="−158" class="p2">−158</td>
+<td data-value="+158" class="p2">+158</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-6" class="p3">19-6</td>
-<td data-value="18-8" class="p3">18-8</td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · PHI: Jaylen Brown out −0.6" class="p3">HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · PHI: Jaylen Brown out −0.6</td>
+<td data-value="-0.16865604545265583" class="p3">-0.2</td>
+<td data-value="-0.22390929407399557" class="p3">-0.2</td>
+<td data-value="" class="p3"></td>
+<td data-value="19-7" class="p3">19-7</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="103">
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
-<td data-value="0.7151663892320697">72%</td>
-<td data-value="MEM −6.8" class="p2">MEM −6.8</td>
+<td data-value="0.6893094415741954">69%</td>
+<td data-value="MEM −7.4" class="p2">MEM −7.4</td>
+<td data-value="+222" class="p2">+222</td>
+<td data-value="−222" class="p2">−222</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="17-9" class="p3">17-9</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-1.3817425829242924" class="p3">-1.4</td>
+<td data-value="-0.17926689783489588" class="p3">-0.2</td>
+<td data-value="TOR: back-to-back, 763 mi −1.4" class="p3">TOR: back-to-back, 763 mi −1.4</td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="18-9" class="p3">18-9</td>
 </tr>
 <tr data-row="104">
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.8789575909818625">88%</td>
-<td data-value="MIN −14.0" class="p2">MIN −14.0</td>
+<td data-value="0.8026887220188962">80%</td>
+<td data-value="MIN −12.8" class="p2">MIN −12.8</td>
+<td data-value="−407" class="p2">−407</td>
+<td data-value="+407" class="p2">+407</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-7" class="p3">19-7</td>
-<td data-value="5-21" class="p3">5-21</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8" class="p3">MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8</td>
+<td data-value="-0.14893076674751043" class="p3">-0.1</td>
+<td data-value="-0.5532976717938236" class="p3">-0.6</td>
+<td data-value="MIL: 1,107 mi −0.6" class="p3">MIL: 1,107 mi −0.6</td>
+<td data-value="20-7" class="p3">20-7</td>
+<td data-value="5-22" class="p3">5-22</td>
 </tr>
 <tr data-row="105">
 <td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="OKC" class="c-name">OKC</td>
-<td data-value="0.633463892726832">63%</td>
-<td data-value="OKC −4.1" class="p2">OKC −4.1</td>
+<td data-value="0.5792095420763173">58%</td>
+<td data-value="OKC −3.0" class="p2">OKC −3.0</td>
+<td data-value="−138" class="p2">−138</td>
+<td data-value="+138" class="p2">+138</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5" class="p3">OKC: Isaiah Hartenstein questionable −0.5</td>
+<td data-value="-1.287882238343333" class="p3">-1.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="OKC: back-to-back, 576 mi −1.3" class="p3">OKC: back-to-back, 576 mi −1.3</td>
 <td data-value="13-12" class="p3">13-12</td>
-<td data-value="8-18" class="p3">8-18</td>
+<td data-value="8-19" class="p3">8-19</td>
 </tr>
 <tr data-row="106">
 <td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
-<td data-value="PHO" class="c-name">PHO</td>
-<td data-value="0.5092247180499374">51%</td>
-<td data-value="PHO −0.3" class="p2">PHO −0.3</td>
+<td data-value="IND" class="c-name">IND</td>
+<td data-value="0.5239024670584466">52%</td>
+<td data-value="IND −0.9" class="p2">IND −0.9</td>
+<td data-value="−110" class="p2">−110</td>
+<td data-value="+110" class="p2">+110</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6" class="p3">IND: Tyrese Haliburton questionable +0.6</td>
+<td data-value="-0.1791528735467077" class="p3">-0.2</td>
+<td data-value="-0.6390365042478608" class="p3">-0.6</td>
+<td data-value="PHO: 1,278 mi −0.6" class="p3">PHO: 1,278 mi −0.6</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="11-14" class="p3">11-14</td>
 </tr>
 <tr data-row="107">
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.7422884427851487">74%</td>
-<td data-value="LAL −7.8" class="p2">LAL −7.8</td>
+<td data-value="0.5842591087132449">58%</td>
+<td data-value="LAL −3.2" class="p2">LAL −3.2</td>
+<td data-value="+141" class="p2">+141</td>
+<td data-value="−141" class="p2">−141</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="DEN: Jamal Murray missed recent games −0.6 · LAL: Luka Dončić out −4.9" class="p3">DEN: Jamal Murray missed recent games −0.6 · LAL: Luka Dončić out −4.9</td>
+<td data-value="-0.00402505305575094" class="p3">0.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="13-10" class="p3">13-10</td>
-<td data-value="18-6" class="p3">18-6</td>
+<td data-value="19-6" class="p3">19-6</td>
 </tr>
 <tr data-row="108">
 <td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="10:00 PM ET">10:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
-<td data-value="0.7853577640519458">79%</td>
-<td data-value="DAL −9.5" class="p2">DAL −9.5</td>
+<td data-value="0.7530634929502437">75%</td>
+<td data-value="DAL −10.3" class="p2">DAL −10.3</td>
+<td data-value="−305" class="p2">−305</td>
+<td data-value="+305" class="p2">+305</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="13-10" class="p3">13-10</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="DAL: Kyrie Irving out −1.8 · SAC: Zach LaVine missed recent games −0.6" class="p3">DAL: Kyrie Irving out −1.8 · SAC: Zach LaVine missed recent games −0.6</td>
+<td data-value="-1.0369935276206341" class="p3">-1.0</td>
+<td data-value="-1.195387450870397" class="p3">-1.2</td>
+<td data-value="DAL: back-to-back, 74 mi −1.0 · SAC: 2,391 mi −1.2" class="p3">DAL: back-to-back, 74 mi −1.0 · SAC: 2,391 mi −1.2</td>
+<td data-value="14-10" class="p3">14-10</td>
 <td data-value="3-21" class="p3">3-21</td>
 </tr>
 <tr data-row="109">
@@ -1992,13 +3022,21 @@
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
-<td data-value="0.5736305764410806">57%</td>
-<td data-value="GSW −2.2" class="p2">GSW −2.2</td>
+<td data-value="0.599254587720657">60%</td>
+<td data-value="GSW −3.8" class="p2">GSW −3.8</td>
+<td data-value="−150" class="p2">−150</td>
+<td data-value="+150" class="p2">+150</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="14-10" class="p3">14-10</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="GSW: Stephen Curry back +1.5" class="p3">GSW: Stephen Curry back +1.5</td>
+<td data-value="-1.1739456144034648" class="p3">-1.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="GSW: back-to-back, 348 mi −1.2" class="p3">GSW: back-to-back, 348 mi −1.2</td>
+<td data-value="14-11" class="p3">14-11</td>
 <td data-value="5-19" class="p3">5-19</td>
 </tr>
 </tbody>
@@ -2020,10 +3058,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -2034,70 +3080,110 @@
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="12:00 PM ET">12:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.718902182484801">72%</td>
-<td data-value="SAS −7.0" class="p2">SAS −7.0</td>
+<td data-value="0.6629770765945571">66%</td>
+<td data-value="SAS −6.3" class="p2">SAS −6.3</td>
+<td data-value="−197" class="p2">−197</td>
+<td data-value="+197" class="p2">+197</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7 · NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7 · NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-0.002401301892130147" class="p3">0.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="21-5" class="p3">21-5</td>
-<td data-value="13-12" class="p3">13-12</td>
+<td data-value="14-12" class="p3">14-12</td>
 </tr>
 <tr data-row="111">
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="2:30 PM ET">2:30 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.7036030369383777">70%</td>
-<td data-value="BOS −6.4" class="p2">BOS −6.4</td>
+<td data-value="0.5561201295448567">56%</td>
+<td data-value="BOS −2.1" class="p2">BOS −2.1</td>
+<td data-value="+125" class="p2">+125</td>
+<td data-value="−125" class="p2">−125</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-0.628732674186489" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="MIA: 1,257 mi −0.6" class="p3">MIA: 1,257 mi −0.6</td>
 <td data-value="17-8" class="p3">17-8</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="112">
 <td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="5:00 PM ET">5:00 PM ET</td>
 <td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.7461078417693077">75%</td>
-<td data-value="LAL −7.9" class="p2">LAL −7.9</td>
+<td data-value="0.6625199748627741">66%</td>
+<td data-value="LAL −6.3" class="p2">LAL −6.3</td>
+<td data-value="+196" class="p2">+196</td>
+<td data-value="−196" class="p2">−196</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-8" class="p3">18-8</td>
-<td data-value="18-6" class="p3">18-6</td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="PHI: Jaylen Brown out −0.6 · LAL: Luka Dončić out −4.9" class="p3">PHI: Jaylen Brown out −0.6 · LAL: Luka Dončić out −4.9</td>
+<td data-value="-1.194805864622813" class="p3">-1.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="PHI: 2,390 mi −1.2" class="p3">PHI: 2,390 mi −1.2</td>
+<td data-value="18-9" class="p3">18-9</td>
+<td data-value="19-6" class="p3">19-6</td>
 </tr>
 <tr data-row="113">
 <td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.7794736149793335">78%</td>
-<td data-value="MIN −9.2" class="p2">MIN −9.2</td>
+<td data-value="0.6338575912620468">63%</td>
+<td data-value="MIN −5.1" class="p2">MIN −5.1</td>
+<td data-value="+173" class="p2">+173</td>
+<td data-value="−173" class="p2">−173</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8" class="p3">OKC: Isaiah Hartenstein questionable −0.5 · MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8</td>
+<td data-value="-0.5264603575409783" class="p3">-0.5</td>
+<td data-value="-0.14893076674751043" class="p3">-0.1</td>
+<td data-value="OKC: 1,053 mi −0.5" class="p3">OKC: 1,053 mi −0.5</td>
 <td data-value="13-12" class="p3">13-12</td>
-<td data-value="19-7" class="p3">19-7</td>
+<td data-value="20-7" class="p3">20-7</td>
 </tr>
 <tr data-row="114">
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
-<td data-value="0.6432992652909516">64%</td>
-<td data-value="GSW −4.4" class="p2">GSW −4.4</td>
+<td data-value="0.6521046040098091">65%</td>
+<td data-value="GSW −5.9" class="p2">GSW −5.9</td>
+<td data-value="+187" class="p2">+187</td>
+<td data-value="−187" class="p2">−187</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="DEN: Jamal Murray missed recent games −0.6 · GSW: Stephen Curry back +1.5" class="p3">DEN: Jamal Murray missed recent games −0.6 · GSW: Stephen Curry back +1.5</td>
+<td data-value="-0.17275520652541637" class="p3">-0.2</td>
+<td data-value="-0.1739456144034647" class="p3">-0.2</td>
+<td data-value="" class="p3"></td>
 <td data-value="13-10" class="p3">13-10</td>
-<td data-value="14-10" class="p3">14-10</td>
+<td data-value="14-11" class="p3">14-11</td>
 </tr>
 </tbody>
 </table>
@@ -2118,10 +3204,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -2132,111 +3226,175 @@
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="1:00 PM ET">1:00 PM ET</td>
 <td data-value="POR" class="c-name">POR</td>
-<td data-value="0.7170724882128072">72%</td>
-<td data-value="POR −6.9" class="p2">POR −6.9</td>
+<td data-value="0.6641492147414694">66%</td>
+<td data-value="POR −6.4" class="p2">POR −6.4</td>
+<td data-value="−198" class="p2">−198</td>
+<td data-value="+198" class="p2">+198</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5</td>
+<td data-value="-0.1967988583991926" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
 <td data-value="15-10" class="p3">15-10</td>
-<td data-value="9-16" class="p3">9-16</td>
+<td data-value="9-17" class="p3">9-17</td>
 </tr>
 <tr data-row="116">
 <td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="ATL" class="c-name">ATL</td>
-<td data-value="0.8496168922448897">85%</td>
-<td data-value="ATL −12.4" class="p2">ATL −12.4</td>
+<td data-value="0.6843496420788179">68%</td>
+<td data-value="ATL −7.2" class="p2">ATL −7.2</td>
+<td data-value="+217" class="p2">+217</td>
+<td data-value="−217" class="p2">−217</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="6-17" class="p3">6-17</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="ATL: Jalen Johnson out −1.8" class="p3">ATL: Jalen Johnson out −1.8</td>
+<td data-value="-0.20103411447019576" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="7-17" class="p3">7-17</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="117">
 <td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="5:00 PM ET">5:00 PM ET</td>
-<td data-value="UTA" class="c-name">UTA</td>
-<td data-value="0.5078121203209377">51%</td>
-<td data-value="UTA −0.2" class="p2">UTA −0.2</td>
+<td data-value="IND" class="c-name">IND</td>
+<td data-value="0.5081774739163943">51%</td>
+<td data-value="IND −0.3" class="p2">IND −0.3</td>
+<td data-value="−103" class="p2">−103</td>
+<td data-value="+103" class="p2">+103</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6 · UTA: Jusuf Nurkić back +0.8" class="p3">IND: Tyrese Haliburton questionable +0.6 · UTA: Jusuf Nurkić back +0.8</td>
+<td data-value="-0.252996678741799" class="p3">-0.3</td>
+<td data-value="-0.9840566700976563" class="p3">-1.0</td>
+<td data-value="UTA: 1,968 mi −1.0" class="p3">UTA: 1,968 mi −1.0</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="7-19" class="p3">7-19</td>
+<td data-value="7-20" class="p3">7-20</td>
 </tr>
 <tr data-row="118">
 <td data-value="NOP"><a href="/nba/rosters/nop/">NOP</a></td>
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="BRK" class="c-name">BRK</td>
-<td data-value="0.5663477601292092">57%</td>
-<td data-value="BRK −2.0" class="p2">BRK −2.0</td>
+<td data-value="0.5082559749618353">51%</td>
+<td data-value="BRK −0.3" class="p2">BRK −0.3</td>
+<td data-value="+103" class="p2">+103</td>
+<td data-value="−103" class="p2">−103</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="8-18" class="p3">8-18</td>
-<td data-value="8-16" class="p3">8-16</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.584554050446805" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="NOP: 1,169 mi −0.6" class="p3">NOP: 1,169 mi −0.6</td>
+<td data-value="8-19" class="p3">8-19</td>
+<td data-value="9-16" class="p3">9-16</td>
 </tr>
 <tr data-row="119">
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.5241710684901368">52%</td>
-<td data-value="ORL −0.7" class="p2">ORL −0.7</td>
+<td data-value="0.543941532908573">54%</td>
+<td data-value="ORL −1.7" class="p2">ORL −1.7</td>
+<td data-value="+119" class="p2">+119</td>
+<td data-value="−119" class="p2">−119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="12-11" class="p3">12-11</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-0.34130250204703877" class="p3">-0.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="13-11" class="p3">13-11</td>
 </tr>
 <tr data-row="120">
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
-<td data-value="0.6883015110263934">69%</td>
-<td data-value="DET −5.9" class="p2">DET −5.9</td>
+<td data-value="0.6137263774120053">61%</td>
+<td data-value="DET −4.3" class="p2">DET −4.3</td>
+<td data-value="−159" class="p2">−159</td>
+<td data-value="+159" class="p2">+159</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6" class="p3">DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6</td>
+<td data-value="-0.2945070884413435" class="p3">-0.3</td>
+<td data-value="-0.5956361304528742" class="p3">-0.6</td>
+<td data-value="CHI: 1,191 mi −0.6" class="p3">CHI: 1,191 mi −0.6</td>
+<td data-value="15-10" class="p3">15-10</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="121">
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DAL" class="c-name">DAL</td>
-<td data-value="0.7351754199080545">74%</td>
-<td data-value="DAL −7.5" class="p2">DAL −7.5</td>
+<td data-value="0.6376474565155348">64%</td>
+<td data-value="DAL −5.3" class="p2">DAL −5.3</td>
+<td data-value="+176" class="p2">+176</td>
+<td data-value="−176" class="p2">−176</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="10-14" class="p3">10-14</td>
-<td data-value="13-10" class="p3">13-10</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="DAL: Kyrie Irving out −1.8" class="p3">DAL: Kyrie Irving out −1.8</td>
+<td data-value="-0.4417583766865707" class="p3">-0.4</td>
+<td data-value="-0.7186105747427389" class="p3">-0.7</td>
+<td data-value="DAL: 1,437 mi −0.7" class="p3">DAL: 1,437 mi −0.7</td>
+<td data-value="11-14" class="p3">11-14</td>
+<td data-value="14-10" class="p3">14-10</td>
 </tr>
 <tr data-row="122">
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="MEM" class="c-name">MEM</td>
-<td data-value="0.7194640131737684">72%</td>
-<td data-value="MEM −7.0" class="p2">MEM −7.0</td>
+<td data-value="0.6439348757127346">64%</td>
+<td data-value="MEM −5.5" class="p2">MEM −5.5</td>
+<td data-value="−181" class="p2">−181</td>
+<td data-value="+181" class="p2">+181</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="17-9" class="p3">17-9</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-0.8034552057232819" class="p3">-0.8</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="MEM: 1,607 mi −0.8" class="p3">MEM: 1,607 mi −0.8</td>
+<td data-value="18-9" class="p3">18-9</td>
 <td data-value="5-19" class="p3">5-19</td>
 </tr>
 </tbody>
@@ -2258,10 +3416,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -2272,27 +3438,43 @@
 <td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
 <td data-value="3:30 PM ET">3:30 PM ET</td>
 <td data-value="HOU" class="c-name">HOU</td>
-<td data-value="0.7997209756240637">80%</td>
-<td data-value="HOU −10.1" class="p2">HOU −10.1</td>
+<td data-value="0.5426296242711208">54%</td>
+<td data-value="HOU −1.6" class="p2">HOU −1.6</td>
+<td data-value="+119" class="p2">+119</td>
+<td data-value="−119" class="p2">−119</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5 · HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5" class="p3">OKC: Isaiah Hartenstein questionable −0.5 · HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5</td>
+<td data-value="-0.52914067946425" class="p3">-0.5</td>
+<td data-value="-0.6690114500540996" class="p3">-0.7</td>
+<td data-value="OKC: 1,058 mi −0.5 · HOU: 1,338 mi −0.7" class="p3">OKC: 1,058 mi −0.5 · HOU: 1,338 mi −0.7</td>
 <td data-value="13-12" class="p3">13-12</td>
-<td data-value="19-6" class="p3">19-6</td>
+<td data-value="19-7" class="p3">19-7</td>
 </tr>
 <tr data-row="124">
 <td data-value="WAS"><a href="/nba/rosters/was/">WAS</a></td>
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="CLE" class="c-name">CLE</td>
-<td data-value="0.5945118255857117">59%</td>
-<td data-value="CLE −2.9" class="p2">CLE −2.9</td>
+<td data-value="0.5947900826425987">59%</td>
+<td data-value="CLE −3.6" class="p2">CLE −3.6</td>
+<td data-value="+147" class="p2">+147</td>
+<td data-value="−147" class="p2">−147</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="9-16" class="p3">9-16</td>
+<td data-value="0.16550123693123903" class="p3">+0.2</td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="" class="p3"></td>
+<td data-value="-1.1523504769994952" class="p3">-1.2</td>
+<td data-value="-0.15235047699949522" class="p3">-0.2</td>
+<td data-value="WAS: back-to-back, 305 mi −1.2" class="p3">WAS: back-to-back, 305 mi −1.2</td>
+<td data-value="9-17" class="p3">9-17</td>
 <td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="125">
@@ -2300,55 +3482,87 @@
 <td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="MIA" class="c-name">MIA</td>
-<td data-value="0.8516512531975231">85%</td>
-<td data-value="MIA −12.5" class="p2">MIA −12.5</td>
+<td data-value="0.7590394181847676">76%</td>
+<td data-value="MIA −10.5" class="p2">MIA −10.5</td>
+<td data-value="+315" class="p2">+315</td>
+<td data-value="−315" class="p2">−315</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="6-17" class="p3">6-17</td>
-<td data-value="16-8" class="p3">16-8</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-1.3029807311282524" class="p3">-1.3</td>
+<td data-value="-0.628732674186489" class="p3">-0.6</td>
+<td data-value="CHO: back-to-back, 606 mi −1.3 · MIA: 1,257 mi −0.6" class="p3">CHO: back-to-back, 606 mi −1.3 · MIA: 1,257 mi −0.6</td>
+<td data-value="7-17" class="p3">7-17</td>
+<td data-value="17-8" class="p3">17-8</td>
 </tr>
 <tr data-row="126">
 <td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
 <td data-value="NYK"><a href="/nba/rosters/nyk/">NYK</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="NYK" class="c-name">NYK</td>
-<td data-value="0.7633386605313258">76%</td>
-<td data-value="NYK −8.6" class="p2">NYK −8.6</td>
+<td data-value="0.7092168665263578">71%</td>
+<td data-value="NYK −8.3" class="p2">NYK −8.3</td>
+<td data-value="+244" class="p2">+244</td>
+<td data-value="−244" class="p2">−244</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="8-16" class="p3">8-16</td>
-<td data-value="13-12" class="p3">13-12</td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="-0.8468855705442226" class="p3">-0.8</td>
+<td data-value="NYK: Karl-Anthony Towns missed recent games −0.5" class="p3">NYK: Karl-Anthony Towns missed recent games −0.5</td>
+<td data-value="-1.00240130189213" class="p3">-1.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="BRK: back-to-back, 5 mi −1.0" class="p3">BRK: back-to-back, 5 mi −1.0</td>
+<td data-value="9-16" class="p3">9-16</td>
+<td data-value="14-12" class="p3">14-12</td>
 </tr>
 <tr data-row="127">
 <td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
 <td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="ORL" class="c-name">ORL</td>
-<td data-value="0.7996042065895834">80%</td>
-<td data-value="ORL −10.1" class="p2">ORL −10.1</td>
+<td data-value="0.7240092701025589">72%</td>
+<td data-value="ORL −8.9" class="p2">ORL −8.9</td>
+<td data-value="+262" class="p2">+262</td>
+<td data-value="−262" class="p2">−262</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="5-21" class="p3">5-21</td>
-<td data-value="12-11" class="p3">12-11</td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-0.5330889106471727" class="p3">-0.5</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="MIL: 1,066 mi −0.5 · ORL: back-to-back −1.0" class="p3">MIL: 1,066 mi −0.5 · ORL: back-to-back −1.0</td>
+<td data-value="5-22" class="p3">5-22</td>
+<td data-value="13-11" class="p3">13-11</td>
 </tr>
 <tr data-row="128">
 <td data-value="UTA"><a href="/nba/rosters/uta/">UTA</a></td>
 <td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
 <td data-value="6:00 PM ET">6:00 PM ET</td>
 <td data-value="UTA" class="c-name">UTA</td>
-<td data-value="0.6430661632625014">64%</td>
-<td data-value="UTA −4.4" class="p2">UTA −4.4</td>
+<td data-value="0.6465768270074832">65%</td>
+<td data-value="UTA −5.6" class="p2">UTA −5.6</td>
+<td data-value="−183" class="p2">−183</td>
+<td data-value="+183" class="p2">+183</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="7-19" class="p3">7-19</td>
+<td data-value="1.1764418124963165" class="p3">+1.2</td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="UTA: Jusuf Nurkić back +0.8 · SAC: Zach LaVine missed recent games −0.6" class="p3">UTA: Jusuf Nurkić back +0.8 · SAC: Zach LaVine missed recent games −0.6</td>
+<td data-value="-1.2660372059557263" class="p3">-1.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="UTA: back-to-back, 532 mi −1.3" class="p3">UTA: back-to-back, 532 mi −1.3</td>
+<td data-value="7-20" class="p3">7-20</td>
 <td data-value="3-21" class="p3">3-21</td>
 </tr>
 <tr data-row="129">
@@ -2356,27 +3570,43 @@
 <td data-value="DET"><a href="/nba/rosters/det/">DET</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="DET" class="c-name">DET</td>
-<td data-value="0.5890103628687297">59%</td>
-<td data-value="DET −2.7" class="p2">DET −2.7</td>
+<td data-value="0.5415812742033914">54%</td>
+<td data-value="DET −1.6" class="p2">DET −1.6</td>
+<td data-value="+118" class="p2">+118</td>
+<td data-value="−118" class="p2">−118</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="-2.312658209889712" class="p3">-2.3</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5 · DET: Cade Cunningham out −1.7, Paul Reed out −1.1, Isaiah Joe back +0.6</td>
+<td data-value="-1.1978648874191804" class="p3">-1.2</td>
+<td data-value="-1.1194251681515843" class="p3">-1.1</td>
+<td data-value="POR: back-to-back, 396 mi −1.2 · DET: back-to-back, 239 mi −1.1" class="p3">POR: back-to-back, 396 mi −1.2 · DET: back-to-back, 239 mi −1.1</td>
 <td data-value="15-10" class="p3">15-10</td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="15-10" class="p3">15-10</td>
 </tr>
 <tr data-row="130">
 <td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
 <td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
 <td data-value="7:00 PM ET">7:00 PM ET</td>
 <td data-value="SAS" class="c-name">SAS</td>
-<td data-value="0.7925830763049424">79%</td>
-<td data-value="SAS −9.8" class="p2">SAS −9.8</td>
+<td data-value="0.7545933712860984">75%</td>
+<td data-value="SAS −10.3" class="p2">SAS −10.3</td>
+<td data-value="+307" class="p2">+307</td>
+<td data-value="−307" class="p2">−307</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="15-9" class="p3">15-9</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="ATL: Jalen Johnson out −1.8 · SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7" class="p3">ATL: Jalen Johnson out −1.8 · SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7</td>
+<td data-value="-1.438993707882462" class="p3">-1.4</td>
+<td data-value="-0.7900826270791541" class="p3">-0.8</td>
+<td data-value="ATL: back-to-back, 878 mi −1.4 · SAS: 1,580 mi −0.8" class="p3">ATL: back-to-back, 878 mi −1.4 · SAS: 1,580 mi −0.8</td>
+<td data-value="15-10" class="p3">15-10</td>
 <td data-value="21-5" class="p3">21-5</td>
 </tr>
 <tr data-row="131">
@@ -2384,12 +3614,20 @@
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="DEN" class="c-name">DEN</td>
-<td data-value="0.5556700048059064">56%</td>
-<td data-value="DEN −1.7" class="p2">DEN −1.7</td>
+<td data-value="0.5130052801984971">51%</td>
+<td data-value="DEN −0.5" class="p2">DEN −0.5</td>
+<td data-value="+105" class="p2">+105</td>
+<td data-value="−105" class="p2">−105</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6 · DEN: Jamal Murray missed recent games −0.6" class="p3">IND: Tyrese Haliburton questionable +0.6 · DEN: Jamal Murray missed recent games −0.6</td>
+<td data-value="-1.1850537936702696" class="p3">-1.2</td>
+<td data-value="-0.47241623144302713" class="p3">-0.5</td>
+<td data-value="IND: back-to-back, 370 mi −1.2" class="p3">IND: back-to-back, 370 mi −1.2</td>
 <td data-value="10-15" class="p3">10-15</td>
 <td data-value="13-10" class="p3">13-10</td>
 </tr>
@@ -2398,42 +3636,66 @@
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="8:30 PM ET">8:30 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.6648094397805542">66%</td>
-<td data-value="MIN −5.1" class="p2">MIN −5.1</td>
+<td data-value="0.5049863462338835">50%</td>
+<td data-value="MIN −0.2" class="p2">MIN −0.2</td>
+<td data-value="−102" class="p2">−102</td>
+<td data-value="+102" class="p2">+102</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-7" class="p3">19-7</td>
-<td data-value="14-10" class="p3">14-10</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8 · GSW: Stephen Curry back +1.5" class="p3">MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8 · GSW: Stephen Curry back +1.5</td>
+<td data-value="-0.7897764235476995" class="p3">-0.8</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="MIN: 1,580 mi −0.8" class="p3">MIN: 1,580 mi −0.8</td>
+<td data-value="20-7" class="p3">20-7</td>
+<td data-value="14-11" class="p3">14-11</td>
 </tr>
 <tr data-row="133">
 <td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
 <td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
-<td data-value="PHI" class="c-name">PHI</td>
-<td data-value="0.505900806053914">51%</td>
-<td data-value="PHI −0.2" class="p2">PHI −0.2</td>
+<td data-value="LAC" class="c-name">LAC</td>
+<td data-value="0.5088446491122878">51%</td>
+<td data-value="LAC −0.3" class="p2">LAC −0.3</td>
+<td data-value="+104" class="p2">+104</td>
+<td data-value="−104" class="p2">−104</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="18-8" class="p3">18-8</td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="PHI: Jaylen Brown out −0.6" class="p3">PHI: Jaylen Brown out −0.6</td>
+<td data-value="-0.00402505305575094" class="p3">0.0</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="LAC: back-to-back −1.0" class="p3">LAC: back-to-back −1.0</td>
+<td data-value="18-9" class="p3">18-9</td>
 <td data-value="5-19" class="p3">5-19</td>
 </tr>
 <tr data-row="134">
 <td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
 <td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
-<td data-value="LAL" class="c-name">LAL</td>
-<td data-value="0.5381735284917541">54%</td>
-<td data-value="LAL −1.2" class="p2">LAL −1.2</td>
+<td data-value="MEM" class="c-name">MEM</td>
+<td data-value="0.5416133132283248">54%</td>
+<td data-value="MEM −1.6" class="p2">MEM −1.6</td>
+<td data-value="−118" class="p2">−118</td>
+<td data-value="+118" class="p2">+118</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="17-9" class="p3">17-9</td>
-<td data-value="18-6" class="p3">18-6</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8 · LAL: Luka Dončić out −4.9" class="p3">MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8 · LAL: Luka Dončić out −4.9</td>
+<td data-value="-1.0040250530557508" class="p3">-1.0</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="MEM: back-to-back, 8 mi −1.0" class="p3">MEM: back-to-back, 8 mi −1.0</td>
+<td data-value="18-9" class="p3">18-9</td>
+<td data-value="19-6" class="p3">19-6</td>
 </tr>
 </tbody>
 </table>
@@ -2454,10 +3716,18 @@
 <th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
 <th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
 <th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
 <th scope="col" data-col="Final" data-format="text">Final</th>
 <th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
 <th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
 <th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
 <th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
 <th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
 </tr>
@@ -2468,56 +3738,322 @@
 <td data-value="TOR"><a href="/nba/rosters/tor/">TOR</a></td>
 <td data-value="7:30 PM ET">7:30 PM ET</td>
 <td data-value="TOR" class="c-name">TOR</td>
-<td data-value="0.7646221430817959">76%</td>
-<td data-value="TOR −8.7" class="p2">TOR −8.7</td>
+<td data-value="0.6152896781044259">62%</td>
+<td data-value="TOR −4.4" class="p2">TOR −4.4</td>
+<td data-value="+160" class="p2">+160</td>
+<td data-value="−160" class="p2">−160</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="8-18" class="p3">8-18</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="1.0606526966312622" class="p3">+1.1</td>
+<td data-value="-1.0221134451635776" class="p3">-1.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="-0.1720052050455973" class="p3">-0.2</td>
+<td data-value="-0.5247470080462883" class="p3">-0.5</td>
+<td data-value="TOR: 1,049 mi −0.5" class="p3">TOR: 1,049 mi −0.5</td>
+<td data-value="8-19" class="p3">8-19</td>
+<td data-value="10-15" class="p3">10-15</td>
 </tr>
 <tr data-row="136">
 <td data-value="CLE"><a href="/nba/rosters/cle/">CLE</a></td>
 <td data-value="BOS"><a href="/nba/rosters/bos/">BOS</a></td>
 <td data-value="8:00 PM ET">8:00 PM ET</td>
 <td data-value="BOS" class="c-name">BOS</td>
-<td data-value="0.8921265191127503">89%</td>
-<td data-value="BOS −14.9" class="p2">BOS −14.9</td>
+<td data-value="0.7757535123724226">78%</td>
+<td data-value="BOS −11.4" class="p2">BOS −11.4</td>
+<td data-value="+346" class="p2">+346</td>
+<td data-value="−346" class="p2">−346</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
+<td data-value="-0.36373198731081696" class="p3">-0.4</td>
+<td data-value="-5.441851895474975" class="p3">-5.4</td>
+<td data-value="BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9" class="p3">BOS: Jayson Tatum out −4.4, Payton Pritchard out −0.9</td>
+<td data-value="-1.2745677607322152" class="p3">-1.3</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="CLE: back-to-back, 549 mi −1.3" class="p3">CLE: back-to-back, 549 mi −1.3</td>
 <td data-value="10-15" class="p3">10-15</td>
-<td data-value="17-8" class="p3">17-8</td>
+<td data-value="18-8" class="p3">18-8</td>
 </tr>
 <tr data-row="137">
 <td data-value="GSW"><a href="/nba/rosters/gsw/">GSW</a></td>
 <td data-value="PHO"><a href="/nba/rosters/pho/">PHO</a></td>
 <td data-value="9:00 PM ET">9:00 PM ET</td>
 <td data-value="GSW" class="c-name">GSW</td>
-<td data-value="0.5269081689864634">53%</td>
-<td data-value="GSW −0.8" class="p2">GSW −0.8</td>
+<td data-value="0.558254543150573">56%</td>
+<td data-value="GSW −2.2" class="p2">GSW −2.2</td>
+<td data-value="−126" class="p2">−126</td>
+<td data-value="+126" class="p2">+126</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="14-10" class="p3">14-10</td>
-<td data-value="10-14" class="p3">10-14</td>
+<td data-value="1.4881329661329794" class="p3">+1.5</td>
+<td data-value="-0.19900207435580183" class="p3">-0.2</td>
+<td data-value="GSW: Stephen Curry back +1.5" class="p3">GSW: Stephen Curry back +1.5</td>
+<td data-value="-1.3257135758561593" class="p3">-1.3</td>
+<td data-value="-0.4417583766865707" class="p3">-0.4</td>
+<td data-value="GSW: back-to-back, 651 mi −1.3" class="p3">GSW: back-to-back, 651 mi −1.3</td>
+<td data-value="14-11" class="p3">14-11</td>
+<td data-value="11-14" class="p3">11-14</td>
 </tr>
 <tr data-row="138">
 <td data-value="MIN"><a href="/nba/rosters/min/">MIN</a></td>
 <td data-value="DEN"><a href="/nba/rosters/den/">DEN</a></td>
 <td data-value="10:30 PM ET">10:30 PM ET</td>
 <td data-value="MIN" class="c-name">MIN</td>
-<td data-value="0.7205860414914198">72%</td>
-<td data-value="MIN −7.0" class="p2">MIN −7.0</td>
+<td data-value="0.6273128368287747">63%</td>
+<td data-value="MIN −4.9" class="p2">MIN −4.9</td>
+<td data-value="−168" class="p2">−168</td>
+<td data-value="+168" class="p2">+168</td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value=""></td>
 <td data-value="" class="p2"></td>
-<td data-value="19-7" class="p3">19-7</td>
+<td data-value="-2.9221019816552736" class="p3">-2.9</td>
+<td data-value="-0.4806882083696667" class="p3">-0.5</td>
+<td data-value="MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8 · DEN: Jamal Murray missed recent games −0.6" class="p3">MIN: Terrence Shannon Jr. out −0.9, LaMelo Ball missed recent games −0.8 · DEN: Jamal Murray missed recent games −0.6</td>
+<td data-value="-1.4724162314430271" class="p3">-1.5</td>
+<td data-value="-1.0" class="p3">-1.0</td>
+<td data-value="MIN: back-to-back, 945 mi −1.5 · DEN: back-to-back −1.0" class="p3">MIN: back-to-back, 945 mi −1.5 · DEN: back-to-back −1.0</td>
+<td data-value="20-7" class="p3">20-7</td>
 <td data-value="13-10" class="p3">13-10</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </div>
+  </section>
+  <section class="day" data-day="2026-12-29" aria-labelledby="day-2026-12-29">
+    <h2 id="day-2026-12-29">Dec 29, 2026</h2>
+    <div class="table-card">
+    <div class="table-scroll" role="region" aria-labelledby="games-2026-12-29-caption" tabindex="0"><table id="games-2026-12-29" data-bundle-table="games" data-where="{&#34;Date&#34;: &#34;2026-12-29&#34;}" class="data-table">
+<caption id="games-2026-12-29-caption">Games on Dec 29, 2026</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Away" data-format="text">Away</th>
+<th scope="col" data-col="Home" data-format="text">Home</th>
+<th scope="col" data-col="Tip-off" data-format="text">Tip-off</th>
+<th scope="col" data-col="Pick" data-format="text" class="c-name">Pick</th>
+<th scope="col" data-col="Win %" data-format="pct0">Win chance</th>
+<th scope="col" data-col="Model Spread" data-format="text" class="p2">Model spread</th>
+<th scope="col" data-col="Away ML" data-format="text" class="p2">Away moneyline</th>
+<th scope="col" data-col="Home ML" data-format="text" class="p2">Home moneyline</th>
+<th scope="col" data-col="Final" data-format="text">Final</th>
+<th scope="col" data-col="Pick Won?" data-format="text">Pick won?</th>
+<th scope="col" data-col="Spread Right?" data-format="text">Spread right?</th>
+<th scope="col" data-col="Off By" data-format="signed1" class="p2">Off by</th>
+<th scope="col" data-col="Away Lineup" data-format="signed1" class="p3">Away lineup</th>
+<th scope="col" data-col="Home Lineup" data-format="signed1" class="p3">Home lineup</th>
+<th scope="col" data-col="Lineup Notes" data-format="text" class="p3">Who&#39;s in/out</th>
+<th scope="col" data-col="Away Rest" data-format="signed1" class="p3">Away rest</th>
+<th scope="col" data-col="Home Rest" data-format="signed1" class="p3">Home rest</th>
+<th scope="col" data-col="Rest Notes" data-format="text" class="p3">Rest &amp; travel</th>
+<th scope="col" data-col="Away Rec" data-format="record" class="p3">Away W-L</th>
+<th scope="col" data-col="Home Rec" data-format="record" class="p3">Home W-L</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="139">
+<td data-value="CHI"><a href="/nba/rosters/chi/">CHI</a></td>
+<td data-value="ATL"><a href="/nba/rosters/atl/">ATL</a></td>
+<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value="ATL" class="c-name">ATL</td>
+<td data-value="0.6474314701013634">65%</td>
+<td data-value="ATL −5.7" class="p2">ATL −5.7</td>
+<td data-value="+184" class="p2">+184</td>
+<td data-value="−184" class="p2">−184</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="0.1453017846660117" class="p3">+0.1</td>
+<td data-value="-1.791784128313227" class="p3">-1.8</td>
+<td data-value="ATL: Jalen Johnson out −1.8" class="p3">ATL: Jalen Johnson out −1.8</td>
+<td data-value="-0.2945070884413435" class="p3">-0.3</td>
+<td data-value="-0.43899370788246195" class="p3">-0.4</td>
+<td data-value="" class="p3"></td>
+<td data-value="10-15" class="p3">10-15</td>
+<td data-value="15-10" class="p3">15-10</td>
+</tr>
+<tr data-row="140">
+<td data-value="ORL"><a href="/nba/rosters/orl/">ORL</a></td>
+<td data-value="CHO"><a href="/nba/rosters/cho/">CHO</a></td>
+<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value="ORL" class="c-name">ORL</td>
+<td data-value="0.5933255764597871">59%</td>
+<td data-value="ORL −3.5" class="p2">ORL −3.5</td>
+<td data-value="−146" class="p2">−146</td>
+<td data-value="+146" class="p2">+146</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="-1.9753846708199412" class="p3">-2.0</td>
+<td data-value="0.5232967010768461" class="p3">+0.5</td>
+<td data-value="ORL: Franz Wagner out −2.6" class="p3">ORL: Franz Wagner out −2.6</td>
+<td data-value="-0.23153284497747761" class="p3">-0.2</td>
+<td data-value="-0.3268345885934115" class="p3">-0.3</td>
+<td data-value="" class="p3"></td>
+<td data-value="13-11" class="p3">13-11</td>
+<td data-value="7-17" class="p3">7-17</td>
+</tr>
+<tr data-row="141">
+<td data-value="LAC"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="IND"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="7:00 PM ET">7:00 PM ET</td>
+<td data-value="IND" class="c-name">IND</td>
+<td data-value="0.6482669663665305">65%</td>
+<td data-value="IND −5.7" class="p2">IND −5.7</td>
+<td data-value="+184" class="p2">+184</td>
+<td data-value="−184" class="p2">−184</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="0.2154148678770278" class="p3">+0.2</td>
+<td data-value="0.6028716654700446" class="p3">+0.6</td>
+<td data-value="IND: Tyrese Haliburton questionable +0.6" class="p3">IND: Tyrese Haliburton questionable +0.6</td>
+<td data-value="-0.9069865992916739" class="p3">-0.9</td>
+<td data-value="-0.4997559040334101" class="p3">-0.5</td>
+<td data-value="LAC: 1,814 mi −0.9" class="p3">LAC: 1,814 mi −0.9</td>
+<td data-value="5-19" class="p3">5-19</td>
+<td data-value="10-15" class="p3">10-15</td>
+</tr>
+<tr data-row="142">
+<td data-value="MIA"><a href="/nba/rosters/mia/">MIA</a></td>
+<td data-value="DAL"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value="DAL" class="c-name">DAL</td>
+<td data-value="0.5425686825073153">54%</td>
+<td data-value="DAL −1.6" class="p2">DAL −1.6</td>
+<td data-value="+119" class="p2">+119</td>
+<td data-value="−119" class="p2">−119</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="0.0047883059440931314" class="p3">0.0</td>
+<td data-value="-1.779486119682774" class="p3">-1.8</td>
+<td data-value="DAL: Kyrie Irving out −1.8" class="p3">DAL: Kyrie Irving out −1.8</td>
+<td data-value="-0.5553817860031992" class="p3">-0.6</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="MIA: 1,111 mi −0.6" class="p3">MIA: 1,111 mi −0.6</td>
+<td data-value="17-8" class="p3">17-8</td>
+<td data-value="14-10" class="p3">14-10</td>
+</tr>
+<tr data-row="143">
+<td data-value="SAS"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="MEM"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value="SAS" class="c-name">SAS</td>
+<td data-value="0.5748775990192637">57%</td>
+<td data-value="SAS −2.8" class="p2">SAS −2.8</td>
+<td data-value="−135" class="p2">−135</td>
+<td data-value="+135" class="p2">+135</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="-2.1929566049697837" class="p3">-2.2</td>
+<td data-value="-1.7661807157977236" class="p3">-1.8</td>
+<td data-value="SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7 · MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8" class="p3">SAS: Victor Wembanyama missed recent games −0.8, De&#39;Aaron Fox out −0.7 · MEM: Ty Jerome out −1.6, Cameron Boozer out −0.8</td>
+<td data-value="-0.3143110322598552" class="p3">-0.3</td>
+<td data-value="-0.8006782063936915" class="p3">-0.8</td>
+<td data-value="MEM: 1,601 mi −0.8" class="p3">MEM: 1,601 mi −0.8</td>
+<td data-value="21-5" class="p3">21-5</td>
+<td data-value="18-9" class="p3">18-9</td>
+</tr>
+<tr data-row="144">
+<td data-value="MIL"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="OKC"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="8:00 PM ET">8:00 PM ET</td>
+<td data-value="OKC" class="c-name">OKC</td>
+<td data-value="0.7964009560163043">80%</td>
+<td data-value="OKC −12.4" class="p2">OKC −12.4</td>
+<td data-value="+391" class="p2">+391</td>
+<td data-value="−391" class="p2">−391</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="0.015800546383753826" class="p3">0.0</td>
+<td data-value="0.3391105906470911" class="p3">+0.3</td>
+<td data-value="OKC: Isaiah Hartenstein questionable −0.5" class="p3">OKC: Isaiah Hartenstein questionable −0.5</td>
+<td data-value="-0.5287301505851607" class="p3">-0.5</td>
+<td data-value="-0.2070233519616236" class="p3">-0.2</td>
+<td data-value="MIL: 1,057 mi −0.5" class="p3">MIL: 1,057 mi −0.5</td>
+<td data-value="5-22" class="p3">5-22</td>
+<td data-value="13-12" class="p3">13-12</td>
+</tr>
+<tr data-row="145">
+<td data-value="BRK"><a href="/nba/rosters/brk/">BRK</a></td>
+<td data-value="POR"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="10:00 PM ET">10:00 PM ET</td>
+<td data-value="POR" class="c-name">POR</td>
+<td data-value="0.7111900522940979">71%</td>
+<td data-value="POR −8.4" class="p2">POR −8.4</td>
+<td data-value="+246" class="p2">+246</td>
+<td data-value="−246" class="p2">−246</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="-0.630959289182182" class="p3">-0.6</td>
+<td data-value="-2.517992029851913" class="p3">-2.5</td>
+<td data-value="POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5" class="p3">POR: Jrue Holiday out −1.7, Damian Lillard doubtful −0.7, Toumani Camara questionable −0.5</td>
+<td data-value="-1.2190230388829169" class="p3">-1.2</td>
+<td data-value="-0.9815202590340872" class="p3">-1.0</td>
+<td data-value="BRK: 2,438 mi −1.2 · POR: 1,963 mi −1.0" class="p3">BRK: 2,438 mi −1.2 · POR: 1,963 mi −1.0</td>
+<td data-value="9-16" class="p3">9-16</td>
+<td data-value="15-10" class="p3">15-10</td>
+</tr>
+<tr data-row="146">
+<td data-value="PHI"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="SAC"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="10:00 PM ET">10:00 PM ET</td>
+<td data-value="PHI" class="c-name">PHI</td>
+<td data-value="0.6094995773434438">61%</td>
+<td data-value="PHI −4.2" class="p2">PHI −4.2</td>
+<td data-value="−156" class="p2">−156</td>
+<td data-value="+156" class="p2">+156</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="-0.46314103970892534" class="p3">-0.5</td>
+<td data-value="-0.03851888726547976" class="p3">0.0</td>
+<td data-value="PHI: Jaylen Brown out −0.6 · SAC: Zach LaVine missed recent games −0.6" class="p3">PHI: Jaylen Brown out −0.6 · SAC: Zach LaVine missed recent games −0.6</td>
+<td data-value="-0.1826528699954959" class="p3">-0.2</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="" class="p3"></td>
+<td data-value="18-9" class="p3">18-9</td>
+<td data-value="3-21" class="p3">3-21</td>
+</tr>
+<tr data-row="147">
+<td data-value="HOU"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="LAL"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="10:30 PM ET">10:30 PM ET</td>
+<td data-value="LAL" class="c-name">LAL</td>
+<td data-value="0.5010327714818624">50%</td>
+<td data-value="PK" class="p2">PK</td>
+<td data-value="EVEN" class="p2">EVEN</td>
+<td data-value="EVEN" class="p2">EVEN</td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value=""></td>
+<td data-value="" class="p2"></td>
+<td data-value="-6.07260675251854" class="p3">-6.1</td>
+<td data-value="-4.152690547255937" class="p3">-4.2</td>
+<td data-value="HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · LAL: Luka Dončić out −4.9" class="p3">HOU: Alperen Şengün out −4.6, Fred VanVleet out −1.5 · LAL: Luka Dončić out −4.9</td>
+<td data-value="-0.6864154510758386" class="p3">-0.7</td>
+<td data-value="-0.0" class="p3">0.0</td>
+<td data-value="HOU: 1,373 mi −0.7" class="p3">HOU: 1,373 mi −0.7</td>
+<td data-value="19-7" class="p3">19-7</td>
+<td data-value="19-6" class="p3">19-6</td>
 </tr>
 </tbody>
 </table>
@@ -2529,7 +4065,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Data through Dec 14, 2026.</p>
+    <p>Data through Dec 15, 2026.</p>
     <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
     <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
     <p><a href="/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>

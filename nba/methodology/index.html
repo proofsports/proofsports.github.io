@@ -101,7 +101,7 @@
       deviation adds 15 points. There is no ceiling, so the very best can go past 100.</li>
     <li><strong>Small samples are pulled toward replacement level.</strong> Until a player has 800
       minutes, his scores are blended toward 40, so a hot first week doesn't make him a star.</li>
-    <li><strong>Qualified players</strong> have played at least 13 of 26 games
+    <li><strong>Qualified players</strong> have played at least 14 of 27 games
       (50%) and 15 minutes a game.</li>
     <li><strong>Read the tiers, not the decimals.</strong> Ranks are stable; raw ratings drift as everyone's stats change.</li>
   </ul>
@@ -220,12 +220,32 @@
     <dd>The four factors plus points scored or allowed per 100 possessions.</dd>
     <dt id="predictor">Game Predictor</dt>
     <dd>Each team's schedule-adjusted margin, 25% weighted to its last 10 games, plus
-      2.5 points for the home team. The win chance assumes the projected margin is off by
-      12 points on a typical night. The model spread is the projected margin, written like a betting line with the
+      1.5 points for the home team. The win chance assumes the projected margin is off by
+      15 points on a typical night. The model spread is the projected margin, written like a betting line with the
       favored team: "MEM −14.2" means the model has Memphis by 14.2 ("PK" for a projected tie). It is the model's own number, not a
-      sportsbook line. Each pick is locked at tip-off. Once a game is final: <strong>pick won</strong> if the picked
+      sportsbook line. The <strong>model moneylines</strong> are fair American odds for the win chance, with no bookmaker's
+      cut: a favorite at chance p is −100p/(1−p) ("−233" at 70%: bet $233 to win $100), an underdog +100(1−p)/p ("+233" at 30%),
+      "EVEN" at 50%. Sportsbook lines include their cut, so both sides of a real line look a little worse than these.
+      Each pick, its spread and its moneylines are locked at tip-off. Once a game is final: <strong>pick won</strong> if the picked
       team won; <strong>spread right</strong> if it won by more than the model spread; <strong>off by</strong> is the picked team's
       actual margin minus the model spread (+ means it did better than projected).</dd>
+    <dt id="lineups">Who's in and who's out</dt>
+    <dd>A team's rating already holds each player in proportion to the games he has played. For each game, every player moves his
+      team's rating by his <strong>value</strong> times the difference between his chance to play tonight and how much of him the rating
+      already holds. His value is his Box Plus/Minus above replacement level (-2.0),
+      shrunk toward replacement over his first 250 minutes, times his share of 48 minutes.
+      His chance to play comes from Basketball-Reference's injury report that morning: Out 0%, Doubtful
+      25%, Questionable or Day To Day 50%, Probable
+      75%. A player who isn't listed is expected to play as often as he did in his team's last
+      5 games. So a star who has missed half the season and is out again moves the line by about
+      half his value, and a player back from a long absence adds to it. Players whose effect is at least
+      0.5 points are named. Late scratches after the morning report aren't seen.</dd>
+    <dt id="rest">Rest and travel</dt>
+    <dd>From each team's previous game: on the second night of a back-to-back it loses 1 points,
+      and 0.5 points per 1,000 miles from its previous game's arena to tonight's (straight-line
+      distance). Both are known from the schedule before tip-off. This season's games are still too few to measure either
+      precisely, so these are modest values that the model's backtest re-checks as the season goes on. A team is named when its rest
+      and travel cost at least 0.5 points.</dd>
   </dl>
 </section>
 
@@ -268,7 +288,7 @@
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Data through Dec 14, 2026.</p>
+    <p>Data through Dec 15, 2026.</p>
     <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
     <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
     <p><a href="/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
