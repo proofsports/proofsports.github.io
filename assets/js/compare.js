@@ -71,7 +71,34 @@
     return { edges: edges, contract_edges: contractEdges, won: [wonA, wonB], better: better, more_valuable: valuable };
   }
 
-  root.ProofCompare = { compareRows: compareRows, round1: round1 };
+  /* The verdict card (spec.headline): which side is better ("a", "b", "even", or null without both ratings),
+     a short headline, one detail line and the value line. Same margin and rounding as compareRows. */
+  function verdict(a, b, spec, c) {
+    var h = spec.headline, out = { side: null, headline: spec.texts.pick_two, detail: "", value: "", caution: false };
+    var ra = num(a[h.rating]), rb = num(b[h.rating]);
+    out.caution = (a.Status || "") !== "" || (b.Status || "") !== "";
+    if (ra === null || rb === null) return out;
+    var g = ra - rb;
+    if (Math.abs(g) < spec.too_close) {
+      out.side = "even";
+      out.headline = h.even;
+      out.detail = fill(h.even_detail, { margin: String(Number(spec.too_close)), won_a: c.won[0], won_b: c.won[1] });
+    } else {
+      out.side = g > 0 ? "a" : "b";
+      out.headline = fill(h.better, { winner: g > 0 ? a.Player : b.Player });
+      out.detail = fill(h.better_detail, { gap: round1(Math.abs(g)), won: g > 0 ? c.won[0] : c.won[1],
+                                            total: c.won[0] + c.won[1] });
+    }
+    var va = num(a[h.value]), vb = num(b[h.value]);
+    if (va !== null && vb !== null) {
+      var d = va - vb;
+      out.value = Math.abs(d) < spec.too_close ? h.value_even
+        : fill(h.value_better, { winner: d > 0 ? a.Player : b.Player, gap: round1(Math.abs(d)) });
+    }
+    return out;
+  }
+
+  root.ProofCompare = { compareRows: compareRows, round1: round1, verdict: verdict };
 
   if (typeof document === "undefined") return;
 
@@ -120,25 +147,34 @@
         return a;
       }
 
+      var marks = spec.marks;
+      function leadsCount(lines, edges) {
+        var n = [0, 0];
+        lines.forEach(function (l) { if (edges[l.column] === marks.left) n[0]++; if (edges[l.column] === marks.right) n[1]++; });
+        return n;
+      }
+
+      /* One group of lines: label | first player | ◀ ▶ | second player; the leader's number is lit. */
       function table(caption, lines, edges) {
         var t = el("table", "h2h");
-        var cap = el("caption", null, caption); t.appendChild(cap);
+        t.appendChild(el("caption", "sr", caption));
         var head = el("thead"), tr = el("tr");
-        [["", "col"], [pick.a.Player, "col"], ["Edge", "col"], [pick.b.Player, "col"]].forEach(function (h, i) {
-          var th = el("th", i === 1 ? "h2h__a" : i === 3 ? "h2h__b" : i === 2 ? "h2h__edge" : null, h[0]);
+        [["Stat", "sr-col"], [pick.a.Player, "h2h__a"], ["Edge", "h2h__edge sr-col"], [pick.b.Player, "h2h__b"]].forEach(function (h) {
+          var th = el("th", h[1]);
+          if (h[1].indexOf("sr-col") >= 0) th.appendChild(el("span", "sr", h[0])); else th.textContent = h[0];
           th.scope = "col"; tr.appendChild(th);
         });
         head.appendChild(tr); t.appendChild(head);
         var body = el("tbody");
         lines.forEach(function (l) {
-          var r = el("tr"), th = el("th", null, l.label); th.scope = "row"; r.appendChild(th);
-          var e = edges ? (edges[l.column] || "") : "";
-          var ca = el("td", "h2h__a" + (e === spec.marks.left ? " h2h--lead" : ""), show(pick.a, l.column));
-          var ce = el("td", "h2h__edge", e);
-          if (e) ce.appendChild(el("span", "sr", e === spec.marks.left ? " " + pick.a.Player + " leads" :
-                                             e === spec.marks.right ? " " + pick.b.Player + " leads" : " level"));
-          var cb = el("td", "h2h__b" + (e === spec.marks.right ? " h2h--lead" : ""), show(pick.b, l.column));
-          r.appendChild(ca); r.appendChild(ce); r.appendChild(cb);
+          var r = el("tr"), th = el("th", null, l.label); th.scope = "row";
+          var e = edges[l.column] || "";
+          var ca = el("td", "h2h__a" + (e === marks.left ? " h2h--lead" : ""), show(pick.a, l.column));
+          var ce = el("td", "h2h__edge", e === marks.level ? "" : e);
+          if (e) ce.appendChild(el("span", "sr", e === marks.left ? " " + pick.a.Player + " leads" :
+                                             e === marks.right ? " " + pick.b.Player + " leads" : " level"));
+          var cb = el("td", "h2h__b" + (e === marks.right ? " h2h--lead" : ""), show(pick.b, l.column));
+          r.appendChild(th); r.appendChild(ca); r.appendChild(ce); r.appendChild(cb);
           body.appendChild(r);
         });
         t.appendChild(body);
@@ -146,28 +182,108 @@
         return wrap;
       }
 
+      function tierChip(name) {
+        var i = spec.tiers.indexOf(name);
+        return el("span", "tier t" + (i < 0 ? 0 : i + 1), name);
+      }
+
+      /* A player's card: tag, name, team · position · age, tier, big rating and rank, status. */
+      function card(row, side, v) {
+        var h = spec.headline, profile = spec.lines.filter(function (l) { return l.group === "profile"; });
+        var won = v.side === side, even = v.side === "even";
+        var c = el("article", "h2h-card" + (won ? " h2h-card--better" : even ? " h2h-card--even" : ""));
+        c.appendChild(el("p", "h2h-card__tag", won ? h.better_tag : even ? h.even_tag : "\u00a0"));
+        if (!won && !even) c.lastChild.setAttribute("aria-hidden", "true");
+        var name = el("h2", "h2h-card__name"); name.appendChild(nameLink(row)); c.appendChild(name);
+        var meta = profile.filter(function (l) { return ["Tier", "Status"].indexOf(l.column) < 0; })
+          .map(function (l) { return show(row, l.column); }).filter(function (x) { return x; });
+        c.appendChild(el("p", "h2h-card__meta", meta.join(" · ")));
+        if (row.Tier) { var tp = el("p", "h2h-card__tier"); tp.appendChild(tierChip(row.Tier)); c.appendChild(tp); }
+        var score = el("p", "h2h-card__score");
+        score.appendChild(el("span", "h2h-card__num", show(row, h.rating)));
+        score.appendChild(el("span", "h2h-card__label", h.rating_label));
+        c.appendChild(score);
+        if (row["Best Player Rank"] !== null && row["Best Player Rank"] !== undefined)
+          c.appendChild(el("p", "h2h-card__rank", "Rank #" + show(row, "Best Player Rank")));
+        if (row.Status) c.appendChild(el("p", "status", show(row, "Status")));
+        return c;
+      }
+
+      /* Percentiles as mirrored bars: first player's bar grows left, the second's right. */
+      function percentiles() {
+        var box = el("section", "panel");
+        box.appendChild(el("h2", "h2h-head", "Percentiles"));
+        box.appendChild(el("p", "panel__note", "100 = best in the league"));
+        var key = el("p", "h2h-mirror__key");
+        key.appendChild(el("span", null, pick.a.Player)); key.appendChild(el("span", null, pick.b.Player));
+        box.appendChild(key);
+        var ul = el("ul", "h2h-mirror");
+        spec.percentiles.forEach(function (l) {
+          var x = num(pick.a[l.column]), y = num(pick.b[l.column]);
+          var li = el("li", "h2h-mirror__row");
+          function side(v, cls, lead) {
+            var bar = el("span", "h2h-mirror__bar " + cls), fillEl = el("span");
+            fillEl.style.width = (v === null ? 0 : Math.max(0, Math.min(100, v))) + "%";
+            bar.appendChild(fillEl);
+            var val = el("span", "h2h-mirror__val" + (lead ? " h2h--lead" : ""), v === null ? "–" : show(cls === "a" ? pick.a : pick.b, l.column));
+            return [bar, val];
+          }
+          var A = side(x, "a", x !== null && y !== null && x > y), B = side(y, "b", x !== null && y !== null && y > x);
+          li.appendChild(A[1]); li.appendChild(A[0]);
+          li.appendChild(el("span", "h2h-mirror__label", l.label));
+          li.appendChild(B[0]); li.appendChild(B[1]);
+          li.setAttribute("aria-label", l.label + ": " + pick.a.Player + " " + (x === null ? "none" : show(pick.a, l.column)) +
+                          ", " + pick.b.Player + " " + (y === null ? "none" : show(pick.b, l.column)));
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        return box;
+      }
+
       function render() {
         var c = compareRows(pick.a, pick.b, spec);
+        var v = verdict(pick.a, pick.b, spec, c);
         result.innerHTML = "";
-        var verdict = el("section", "panel verdict-panel");
-        verdict.setAttribute("aria-label", "Verdict");
-        var names = el("p", "h2h-names");
-        names.appendChild(nameLink(pick.a)); names.appendChild(el("span", "h2h-vs", " vs ")); names.appendChild(nameLink(pick.b));
-        verdict.appendChild(names);
-        verdict.appendChild(el("p", "verdict__main", c.better));
-        if (c.more_valuable) verdict.appendChild(el("p", "verdict__sub", c.more_valuable));
-        verdict.appendChild(el("p", "meta", "Categories won: " + c.won[0] + " – " + c.won[1]));
-        result.appendChild(verdict);
 
-        var main = el("section", "panel"); main.appendChild(table("Line by line", spec.lines, c.edges)); result.appendChild(main);
-        var pctl = el("section", "panel");
-        pctl.appendChild(table("Percentiles (100 = best in the league)", spec.percentiles, (function () {
-          var e = {}; spec.percentiles.forEach(function (l) {
-            var x = pick.a[l.column], y = pick.b[l.column];
-            e[l.column] = (typeof x === "number" && typeof y === "number") ? (x > y ? spec.marks.left : y > x ? spec.marks.right : spec.marks.level) : "";
-          }); return e; })()));
-        result.appendChild(pctl);
-        var con = el("section", "panel"); con.appendChild(table("Contract", spec.contract, c.contract_edges)); result.appendChild(con);
+        var top = el("section", "panel verdict-panel");
+        top.setAttribute("aria-label", "Verdict");
+        var board = el("div", "h2h-board");
+        board.appendChild(card(pick.a, "a", v));
+        var mid = el("div", "h2h-board__mid");
+        mid.appendChild(el("span", "h2h-board__vs", "vs"));
+        mid.appendChild(el("span", "h2h-board__won", c.won[0] + "–" + c.won[1]));
+        mid.appendChild(el("span", "h2h-board__label", "Categories"));
+        board.appendChild(mid);
+        board.appendChild(card(pick.b, "b", v));
+        top.appendChild(board);
+        var words = el("div", "h2h-verdict");
+        words.appendChild(el("p", "verdict__main", v.headline));
+        if (v.detail) words.appendChild(el("p", "verdict__detail", v.detail));
+        if (v.value) words.appendChild(el("p", "verdict__sub", v.value));
+        if (v.caution) words.appendChild(el("p", "status", spec.texts.caution.replace(/^\W+/, "")));
+        top.appendChild(words);
+        result.appendChild(top);
+
+        var grid = el("div", "h2h-groups");
+        spec.groups.forEach(function (g) {
+          var lines = spec.lines.filter(function (l) { return l.group === g.id; });
+          if (!lines.length) return;
+          var n = leadsCount(lines, c.edges);
+          var box = el("section", "panel");
+          var head = el("div", "h2h-group__head");
+          head.appendChild(el("h2", "h2h-head", g.label));
+          head.appendChild(el("span", "h2h-group__score", n[0] + "–" + n[1]));
+          box.appendChild(head);
+          box.appendChild(table(g.label + ": " + pick.a.Player + " vs " + pick.b.Player, lines, c.edges));
+          grid.appendChild(box);
+        });
+        result.appendChild(grid);
+        result.appendChild(percentiles());
+
+        var con = el("details", "panel h2h-more");
+        con.appendChild(el("summary", null, "Contract"));
+        con.appendChild(table("Contract: " + pick.a.Player + " vs " + pick.b.Player, spec.contract, c.contract_edges));
+        result.appendChild(con);
 
         var q = new URLSearchParams(window.location.search);
         q.set("a", pick.a.Slug); q.set("b", pick.b.Slug);

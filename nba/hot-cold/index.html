@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot &amp; Cold · NBA · Proof Sports</title>
+<meta name="description" content="Who's hot and who's cold: players playing well above or below their own season standard over their last few games.">
+<link rel="canonical" href="https://proofsports.github.io/nba/hot-cold/">
+<meta property="og:site_name" content="Proof Sports">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hot &amp; Cold">
+<meta property="og:description" content="Who's hot and who's cold: players playing well above or below their own season standard over their last few games.">
+<meta property="og:url" content="https://proofsports.github.io/nba/hot-cold/">
+<meta property="og:image" content="https://proofsports.github.io/share/nba/hot-cold.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hot &amp; Cold · NBA · Proof Sports">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hot &amp; Cold">
+<meta name="twitter:description" content="Who's hot and who's cold: players playing well above or below their own season standard over their last few games.">
+<meta name="twitter:image" content="https://proofsports.github.io/share/nba/hot-cold.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/tables.js" defer></script>
+<script src="/assets/js/ui.js" defer></script>
+<script src="/assets/js/picker.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">P</span><span class="brand__name">Proof Sports</span></a>
+    <form class="header-search" role="search" action="/nba/search/" method="get"
+          data-search data-src="/nba/data/players.json"
+          data-base="/nba/player/" data-name="Player" data-slug="Slug"
+          data-sub="Team|Pos">
+      <label for="search-nba" class="sr">Search players</label>
+      <div class="picker">
+        <input type="search" id="search-nba" name="q" class="picker__input header-search__input"
+               placeholder="Search players…" spellcheck="false">
+        <ul class="picker__list" id="search-nba-list" hidden></ul>
+      </div>
+    </form>
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/nba/" aria-current="true">NBA</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="section-nav" hidden>
+      <span class="menu-toggle__bars" aria-hidden="true"></span>Menu
+    </button>
+  </div>
+  <nav class="section-nav" id="section-nav" aria-label="NBA pages">
+    <ul class="wrap section-nav__list">
+      <li class="section-nav__item">
+        <details class="menu menu--current" data-menu>
+          <summary class="menu__label">Players</summary>
+          <ul class="menu__list">
+<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/hot-cold/" aria-current="page">Hot &amp; Cold</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">
+        <details class="menu" data-menu>
+          <summary class="menu__label">Teams</summary>
+          <ul class="menu__list">
+<li>  <a href="/nba/teams/">Rankings</a></li><li>  <a href="/nba/outlook/">Outlook</a></li><li>  <a href="/nba/rosters/">Rosters</a></li>          </ul>
+        </details>
+      </li>
+      <li class="section-nav__item">  <a href="/nba/awards/">Awards</a></li>
+      <li class="section-nav__item">  <a href="/nba/games/">Games <span class="badge badge--nav">Beta</span></a></li>
+      <li class="section-nav__item">  <a href="/nba/methodology/">Methodology</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" class="wrap">
+<div class="page-head">
+  <p class="eyebrow">NBA</p>
+  <h1>Hot &amp; Cold</h1>
+  <p class="lede">Who's playing above or below his own standard. Each player's last few games are compared with the rest of
+    his season, so a role player can be hot too. <a class="how" href="/nba/methodology/#hot-cold">How is this calculated?<span class="sr"> (Hot &amp; Cold)</span></a></p>
+  <p class="meta"><span>Games through Dec 13, 2026</span><span>At least 15 minutes a game in the stretch</span></p>
+</div>
+<div class="tabs" data-tabs>
+  <div class="tabs__list" role="tablist" aria-label="Stretch" hidden>
+  <button type="button" role="tab" class="tabs__tab" id="tab-form-5" aria-controls="panel-form-5" aria-selected="true">Last 5</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-form-10" aria-controls="panel-form-10" aria-selected="false" tabindex="-1">Last 10</button>
+  <button type="button" role="tab" class="tabs__tab" id="tab-form-15" aria-controls="panel-form-15" aria-selected="false" tabindex="-1">Last 15</button>
+</div>
+
+<div class="tabs__panel" role="tabpanel" id="panel-form-5" aria-labelledby="tab-form-5">
+  <div class="hot-cold">
+    <section class="panel hot-cold__list hot-cold__list--hot" aria-labelledby="hot-5-heading">
+      <div class="panel__head"><h2 id="hot-5-heading">Hot</h2><span class="panel__note">Last 5 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="hot-5-caption" tabindex="0"><table id="hot-5" data-bundle-table="hot_5" class="data-table">
+<caption id="hot-5-caption">Hot: last 5 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Jordan Walsh" class="c-name"><a href="/nba/player/jordan-walsh/">Jordan Walsh</a></td>
+<td data-value="BOS" class="c-sub p2"><a href="/nba/rosters/bos/">BOS</a></td>
+<td data-value="3.5671824418204703" class="c-score">+3.6</td>
+<td data-value="18.35235318617243" class="n">18.4</td>
+<td data-value="7.308795040681905" class="n">7.3</td>
+<td data-value="8.6" class="n">8.6</td>
+<td data-value="4.111111111111111" class="n p2">4.1</td>
+<td data-value="0.8307573415765069" class="n p2">83.1%</td>
+<td data-value="0.4899364406779661" class="n p2">49.0%</td>
+<td data-value="16.006666666666668" class="n p2">16.0</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Collin Murray-Boyles" class="c-name"><a href="/nba/player/collin-murray-boyles/">Collin Murray-Boyles</a></td>
+<td data-value="TOR" class="c-sub p2"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="3.047734701049648" class="c-score">+3.0</td>
+<td data-value="18.455696202531644" class="n">18.5</td>
+<td data-value="10.910635887268093" class="n">10.9</td>
+<td data-value="12.8" class="n">12.8</td>
+<td data-value="9.066666666666666" class="n p2">9.1</td>
+<td data-value="0.6430868167202572" class="n p2">64.3%</td>
+<td data-value="0.5286069651741294" class="n p2">52.9%</td>
+<td data-value="23.173333333333336" class="n p2">23.2</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Aday Mara" class="c-name"><a href="/nba/player/aday-mara/">Aday Mara</a></td>
+<td data-value="OKC" class="c-sub p2"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="2.52296342818796" class="c-score">+2.5</td>
+<td data-value="21.825311046876962" class="n">21.8</td>
+<td data-value="14.703403565640196" class="n">14.7</td>
+<td data-value="15.0" class="n">15.0</td>
+<td data-value="9.2" class="n p2">9.2</td>
+<td data-value="0.5881430363864492" class="n p2">58.8%</td>
+<td data-value="0.6422189128816084" class="n p2">64.2%</td>
+<td data-value="26.523333333333333" class="n p2">26.5</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="A.J. Green" class="c-name"><a href="/nba/player/aj-green/">A.J. Green</a></td>
+<td data-value="MIL" class="c-sub p2"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="2.5078029420351826" class="c-score">+2.5</td>
+<td data-value="16.399046396479" class="n">16.4</td>
+<td data-value="7.667907243057544" class="n">7.7</td>
+<td data-value="10.6" class="n">10.6</td>
+<td data-value="5.15" class="n p2">5.2</td>
+<td data-value="0.8199257425742574" class="n p2">82.0%</td>
+<td data-value="0.6044600938967136" class="n p2">60.4%</td>
+<td data-value="18.17666666666667" class="n p2">18.2</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Emanuel Sharp" class="c-name"><a href="/nba/player/emanuel-sharp/">Emanuel Sharp</a></td>
+<td data-value="SAC" class="c-sub p2"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="2.448467758121713" class="c-score">+2.4</td>
+<td data-value="10.853820598006644" class="n">10.9</td>
+<td data-value="4.497072218607678" class="n">4.5</td>
+<td data-value="6.8" class="n">6.8</td>
+<td data-value="4.947368421052632" class="n p2">4.9</td>
+<td data-value="0.7469244288224955" class="n p2">74.7%</td>
+<td data-value="0.48413679439637414" class="n p2">48.4%</td>
+<td data-value="16.053333333333335" class="n p2">16.1</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Svi Mykhailiuk" class="c-name"><a href="/nba/player/svi-mykhailiuk/">Svi Mykhailiuk</a></td>
+<td data-value="UTA" class="c-sub p2"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="2.3503292149423523" class="c-score">+2.4</td>
+<td data-value="14.272517321016165" class="n">14.3</td>
+<td data-value="5.893401015228426" class="n">5.9</td>
+<td data-value="16.2" class="n">16.2</td>
+<td data-value="4.5" class="n p2">4.5</td>
+<td data-value="0.7095304835318851" class="n p2">71.0%</td>
+<td data-value="0.44096031357177856" class="n p2">44.1%</td>
+<td data-value="25.98" class="n p2">26.0</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Pascal Siakam" class="c-name"><a href="/nba/player/pascal-siakam/">Pascal Siakam</a></td>
+<td data-value="IND" class="c-sub p2"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="2.0921831946901315" class="c-score">+2.1</td>
+<td data-value="24.64333185644661" class="n">24.6</td>
+<td data-value="17.869047619047617" class="n">17.9</td>
+<td data-value="24.6" class="n">24.6</td>
+<td data-value="21.842105263157894" class="n p2">21.8</td>
+<td data-value="0.6610060189165949" class="n p2">66.1%</td>
+<td data-value="0.5767734044918835" class="n p2">57.7%</td>
+<td data-value="30.093333333333334" class="n p2">30.1</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Scottie Barnes" class="c-name"><a href="/nba/player/scottie-barnes/">Scottie Barnes</a></td>
+<td data-value="TOR" class="c-sub p2"><a href="/nba/rosters/tor/">TOR</a></td>
+<td data-value="2.0900392960983094" class="c-score">+2.1</td>
+<td data-value="28.279086303439694" class="n">28.3</td>
+<td data-value="20.133551457465792" class="n">20.1</td>
+<td data-value="37.0" class="n">37.0</td>
+<td data-value="25.53846153846154" class="n p2">25.5</td>
+<td data-value="0.5762521804136556" class="n p2">57.6%</td>
+<td data-value="0.555406852248394" class="n p2">55.5%</td>
+<td data-value="37.50333333333333" class="n p2">37.5</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Jaxson Hayes" class="c-name"><a href="/nba/player/jaxson-hayes/">Jaxson Hayes</a></td>
+<td data-value="UTA" class="c-sub p2"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="2.084403253220561" class="c-score">+2.1</td>
+<td data-value="21.626373626373624" class="n">21.6</td>
+<td data-value="13.57295463114239" class="n">13.6</td>
+<td data-value="12.8" class="n">12.8</td>
+<td data-value="8.882352941176471" class="n p2">8.9</td>
+<td data-value="0.8205128205128205" class="n p2">82.1%</td>
+<td data-value="0.664846777034167" class="n p2">66.5%</td>
+<td data-value="24.57" class="n p2">24.6</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Dillon Brooks" class="c-name"><a href="/nba/player/dillon-brooks/">Dillon Brooks</a></td>
+<td data-value="PHO" class="c-sub p2"><a href="/nba/rosters/pho/">PHO</a></td>
+<td data-value="2.016406166757692" class="c-score">+2.0</td>
+<td data-value="19.725518522340312" class="n">19.7</td>
+<td data-value="11.244851258581237" class="n">11.2</td>
+<td data-value="27.6" class="n">27.6</td>
+<td data-value="14.736842105263158" class="n p2">14.7</td>
+<td data-value="0.7397084048027445" class="n p2">74.0%</td>
+<td data-value="0.5418795479176343" class="n p2">54.2%</td>
+<td data-value="32.303333333333335" class="n p2">32.3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+    <section class="panel hot-cold__list hot-cold__list--cold" aria-labelledby="cold-5-heading">
+      <div class="panel__head"><h2 id="cold-5-heading">Cold</h2><span class="panel__note">Last 5 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="cold-5-caption" tabindex="0"><table id="cold-5" data-bundle-table="cold_5" class="data-table">
+<caption id="cold-5-caption">Cold: last 5 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Tyrese Proctor" class="c-name"><a href="/nba/player/tyrese-proctor/">Tyrese Proctor</a></td>
+<td data-value="CLE" class="c-sub p2"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="-3.9347503002383157" class="c-score">-3.9</td>
+<td data-value="-0.8858773181169759" class="n">-0.9</td>
+<td data-value="13.011934426229509" class="n">13.0</td>
+<td data-value="3.6" class="n">3.6</td>
+<td data-value="8.789473684210526" class="n p2">8.8</td>
+<td data-value="0.2862595419847328" class="n p2">28.6%</td>
+<td data-value="0.6220202622169249" class="n p2">62.2%</td>
+<td data-value="18.693333333333335" class="n p2">18.7</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Thomas Bryant" class="c-name"><a href="/nba/player/thomas-bryant/">Thomas Bryant</a></td>
+<td data-value="CLE" class="c-sub p2"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="-2.923005282648216" class="c-score">-2.9</td>
+<td data-value="8.60801393728223" class="n">8.6</td>
+<td data-value="18.44668476153548" class="n">18.4</td>
+<td data-value="4.8" class="n">4.8</td>
+<td data-value="8.583333333333334" class="n p2">8.6</td>
+<td data-value="0.43795620437956206" class="n p2">43.8%</td>
+<td data-value="0.6719728601252609" class="n p2">67.2%</td>
+<td data-value="15.306666666666667" class="n p2">15.3</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Jaden McDaniels" class="c-name"><a href="/nba/player/jaden-mcdaniels/">Jaden McDaniels</a></td>
+<td data-value="MIN" class="c-sub p2"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="-2.735395966154456" class="c-score">-2.7</td>
+<td data-value="7.663885817670118" class="n">7.7</td>
+<td data-value="16.86751736709859" class="n">16.9</td>
+<td data-value="10.4" class="n">10.4</td>
+<td data-value="18.85" class="n p2">18.9</td>
+<td data-value="0.42706964520367935" class="n p2">42.7%</td>
+<td data-value="0.6474993129980764" class="n p2">64.7%</td>
+<td data-value="33.163333333333334" class="n p2">33.2</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Kyrie Irving" class="c-name"><a href="/nba/player/kyrie-irving/">Kyrie Irving</a></td>
+<td data-value="DAL" class="c-sub p2"><a href="/nba/rosters/dal/">DAL</a></td>
+<td data-value="-2.694342824422725" class="c-score">-2.7</td>
+<td data-value="12.033789219629927" class="n">12.0</td>
+<td data-value="19.64169381107492" class="n">19.6</td>
+<td data-value="15.0" class="n">15.0</td>
+<td data-value="22.0" class="n p2">22.0</td>
+<td data-value="0.4255560599182932" class="n p2">42.6%</td>
+<td data-value="0.5882352941176471" class="n p2">58.8%</td>
+<td data-value="33.14666666666666" class="n p2">33.1</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Paul George" class="c-name"><a href="/nba/player/paul-george/">Paul George</a></td>
+<td data-value="BOS" class="c-sub p2"><a href="/nba/rosters/bos/">BOS</a></td>
+<td data-value="-2.6489515107113815" class="c-score">-2.6</td>
+<td data-value="7.377080872086778" class="n">7.4</td>
+<td data-value="18.46586993181318" class="n">18.5</td>
+<td data-value="13.2" class="n">13.2</td>
+<td data-value="20.4" class="n p2">20.4</td>
+<td data-value="0.4545454545454546" class="n p2">45.5%</td>
+<td data-value="0.5886426592797783" class="n p2">58.9%</td>
+<td data-value="31.03666666666667" class="n p2">31.0</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Andrew Nembhard" class="c-name"><a href="/nba/player/andrew-nembhard/">Andrew Nembhard</a></td>
+<td data-value="IND" class="c-sub p2"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="-2.6342992316935603" class="c-score">-2.6</td>
+<td data-value="6.952789699570815" class="n">7.0</td>
+<td data-value="12.95685480041784" class="n">13.0</td>
+<td data-value="7.0" class="n">7.0</td>
+<td data-value="15.5625" class="n p2">15.6</td>
+<td data-value="0.4039704524469067" class="n p2">40.4%</td>
+<td data-value="0.547204641350211" class="n p2">54.7%</td>
+<td data-value="31.06666666666667" class="n p2">31.1</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Max Strus" class="c-name"><a href="/nba/player/max-strus/">Max Strus</a></td>
+<td data-value="LAC" class="c-sub p2"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="-2.52071353933221" class="c-score">-2.5</td>
+<td data-value="3.499934132525359" class="n">3.5</td>
+<td data-value="10.584161590253288" class="n">10.6</td>
+<td data-value="4.8" class="n">4.8</td>
+<td data-value="8.538461538461538" class="n p2">8.5</td>
+<td data-value="0.33557046979865773" class="n p2">33.6%</td>
+<td data-value="0.5373741285824942" class="n p2">53.7%</td>
+<td data-value="25.303333333333335" class="n p2">25.3</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Kris Dunn" class="c-name"><a href="/nba/player/kris-dunn/">Kris Dunn</a></td>
+<td data-value="LAC" class="c-sub p2"><a href="/nba/rosters/lac/">LAC</a></td>
+<td data-value="-2.5037352497553664" class="c-score">-2.5</td>
+<td data-value="4.424913266149018" class="n">4.4</td>
+<td data-value="12.452227514710001" class="n">12.5</td>
+<td data-value="3.2" class="n">3.2</td>
+<td data-value="7.2105263157894735" class="n p2">7.2</td>
+<td data-value="0.3656307129798903" class="n p2">36.6%</td>
+<td data-value="0.5702630702630702" class="n p2">57.0%</td>
+<td data-value="20.176666666666666" class="n p2">20.2</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Domantas Sabonis" class="c-name"><a href="/nba/player/domantas-sabonis/">Domantas Sabonis</a></td>
+<td data-value="SAC" class="c-sub p2"><a href="/nba/rosters/sac/">SAC</a></td>
+<td data-value="-2.305330770538093" class="c-score">-2.3</td>
+<td data-value="10.770083102493077" class="n">10.8</td>
+<td data-value="17.735683553088137" class="n">17.7</td>
+<td data-value="9.2" class="n">9.2</td>
+<td data-value="15.166666666666666" class="n p2">15.2</td>
+<td data-value="0.5289788408463661" class="n p2">52.9%</td>
+<td data-value="0.6761442441054092" class="n p2">67.6%</td>
+<td data-value="25.27" class="n p2">25.3</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Ayo Dosunmu" class="c-name"><a href="/nba/player/ayo-dosunmu/">Ayo Dosunmu</a></td>
+<td data-value="MIN" class="c-sub p2"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="-2.2922063290409467" class="c-score">-2.3</td>
+<td data-value="8.460194365367625" class="n">8.5</td>
+<td data-value="16.458001030649555" class="n">16.5</td>
+<td data-value="14.0" class="n">14.0</td>
+<td data-value="19.238095238095237" class="n p2">19.2</td>
+<td data-value="0.47840349917987973" class="n p2">47.8%</td>
+<td data-value="0.6446259892775082" class="n p2">64.5%</td>
+<td data-value="33.95666666666666" class="n p2">34.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+  </div>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-form-10" aria-labelledby="tab-form-10">
+  <div class="hot-cold">
+    <section class="panel hot-cold__list hot-cold__list--hot" aria-labelledby="hot-10-heading">
+      <div class="panel__head"><h2 id="hot-10-heading">Hot</h2><span class="panel__note">Last 10 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="hot-10-caption" tabindex="0"><table id="hot-10" data-bundle-table="hot_10" class="data-table">
+<caption id="hot-10-caption">Hot: last 10 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Kris Murray" class="c-name"><a href="/nba/player/kris-murray/">Kris Murray</a></td>
+<td data-value="MEM" class="c-sub p2"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="4.277942707839744" class="c-score">+4.3</td>
+<td data-value="11.079248905153278" class="n">11.1</td>
+<td data-value="6.119653417686701" class="n">6.1</td>
+<td data-value="7.7" class="n">7.7</td>
+<td data-value="1.4166666666666667" class="n p2">1.4</td>
+<td data-value="0.6114993646759848" class="n p2">61.1%</td>
+<td data-value="0.3162202380952381" class="n p2">31.6%</td>
+<td data-value="27.781666666666666" class="n p2">27.8</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="LeBron James" class="c-name"><a href="/nba/player/lebron-james/">LeBron James</a></td>
+<td data-value="PHI" class="c-sub p2"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="3.641859043037046" class="c-score">+3.6</td>
+<td data-value="20.28650861851084" class="n">20.3</td>
+<td data-value="14.220129005835977" class="n">14.2</td>
+<td data-value="20.3" class="n">20.3</td>
+<td data-value="15.1" class="n p2">15.1</td>
+<td data-value="0.7001931567328918" class="n p2">70.0%</td>
+<td data-value="0.5046791443850268" class="n p2">50.5%</td>
+<td data-value="32.971666666666664" class="n p2">33.0</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Svi Mykhailiuk" class="c-name"><a href="/nba/player/svi-mykhailiuk/">Svi Mykhailiuk</a></td>
+<td data-value="UTA" class="c-sub p2"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="2.8835373058014167" class="c-score">+2.9</td>
+<td data-value="11.805846363018354" class="n">11.8</td>
+<td data-value="3.8142034548944346" class="n">3.8</td>
+<td data-value="11.3" class="n">11.3</td>
+<td data-value="3.6363636363636362" class="n p2">3.6</td>
+<td data-value="0.6903714565004887" class="n p2">69.0%</td>
+<td data-value="0.35161744022503516" class="n p2">35.2%</td>
+<td data-value="24.51666666666667" class="n p2">24.5</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Dylan Harper" class="c-name"><a href="/nba/player/dylan-harper/">Dylan Harper</a></td>
+<td data-value="SAS" class="c-sub p2"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="2.6119430215324484" class="c-score">+2.6</td>
+<td data-value="20.59156433529098" class="n">20.6</td>
+<td data-value="16.065929480492386" class="n">16.1</td>
+<td data-value="19.7" class="n">19.7</td>
+<td data-value="18.1" class="n p2">18.1</td>
+<td data-value="0.6306017925736236" class="n p2">63.1%</td>
+<td data-value="0.586139896373057" class="n p2">58.6%</td>
+<td data-value="28.095" class="n p2">28.1</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Scoot Henderson" class="c-name"><a href="/nba/player/scoot-henderson/">Scoot Henderson</a></td>
+<td data-value="POR" class="c-sub p2"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="2.379116628886918" class="c-score">+2.4</td>
+<td data-value="12.428212190156867" class="n">12.4</td>
+<td data-value="6.163369927939256" class="n">6.2</td>
+<td data-value="14.8" class="n">14.8</td>
+<td data-value="9.933333333333334" class="n p2">9.9</td>
+<td data-value="0.5573968062669479" class="n p2">55.7%</td>
+<td data-value="0.47719702792723545" class="n p2">47.7%</td>
+<td data-value="27.836666666666666" class="n p2">27.8</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Reed Sheppard" class="c-name"><a href="/nba/player/reed-sheppard/">Reed Sheppard</a></td>
+<td data-value="HOU" class="c-sub p2"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="2.299406919640724" class="c-score">+2.3</td>
+<td data-value="16.78983238165408" class="n">16.8</td>
+<td data-value="11.159214830970555" class="n">11.2</td>
+<td data-value="9.8" class="n">9.8</td>
+<td data-value="8.916666666666666" class="n p2">8.9</td>
+<td data-value="0.6851230425055929" class="n p2">68.5%</td>
+<td data-value="0.48548094373865697" class="n p2">48.5%</td>
+<td data-value="18.096666666666668" class="n p2">18.1</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Kel&#39;el Ware" class="c-name"><a href="/nba/player/kelel-ware/">Kel&#39;el Ware</a></td>
+<td data-value="MIL" class="c-sub p2"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="2.287910325382693" class="c-score">+2.3</td>
+<td data-value="19.648820096422227" class="n">19.6</td>
+<td data-value="13.369064304535515" class="n">13.4</td>
+<td data-value="13.3" class="n">13.3</td>
+<td data-value="8.875" class="n p2">8.9</td>
+<td data-value="0.6161971830985915" class="n p2">61.6%</td>
+<td data-value="0.5121177149451818" class="n p2">51.2%</td>
+<td data-value="26.273333333333333" class="n p2">26.3</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Kelly Oubre Jr." class="c-name"><a href="/nba/player/kelly-oubre/">Kelly Oubre Jr.</a></td>
+<td data-value="IND" class="c-sub p2"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="2.248818568134134" class="c-score">+2.2</td>
+<td data-value="15.67988668555241" class="n">15.7</td>
+<td data-value="11.54128827877508" class="n">11.5</td>
+<td data-value="14.8" class="n">14.8</td>
+<td data-value="11.153846153846153" class="n p2">11.2</td>
+<td data-value="0.6520972858653507" class="n p2">65.2%</td>
+<td data-value="0.5558111008892977" class="n p2">55.6%</td>
+<td data-value="28.24" class="n p2">28.2</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Aday Mara" class="c-name"><a href="/nba/player/aday-mara/">Aday Mara</a></td>
+<td data-value="OKC" class="c-sub p2"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="2.15645511722022" class="c-score">+2.2</td>
+<td data-value="18.85541409302912" class="n">18.9</td>
+<td data-value="13.925475285171101" class="n">13.9</td>
+<td data-value="13.2" class="n">13.2</td>
+<td data-value="8.1" class="n p2">8.1</td>
+<td data-value="0.6126995915336056" class="n p2">61.3%</td>
+<td data-value="0.6379962192816635" class="n p2">63.8%</td>
+<td data-value="26.443333333333335" class="n p2">26.4</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Bennett Stirtz" class="c-name"><a href="/nba/player/bennett-stirtz/">Bennett Stirtz</a></td>
+<td data-value="OKC" class="c-sub p2"><a href="/nba/rosters/okc/">OKC</a></td>
+<td data-value="2.115404936297056" class="c-score">+2.1</td>
+<td data-value="15.561677009232634" class="n">15.6</td>
+<td data-value="10.884031122638016" class="n">10.9</td>
+<td data-value="11.4" class="n">11.4</td>
+<td data-value="7.066666666666666" class="n p2">7.1</td>
+<td data-value="0.6588072122052705" class="n p2">65.9%</td>
+<td data-value="0.6214821763602252" class="n p2">62.1%</td>
+<td data-value="22.023333333333333" class="n p2">22.0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+    <section class="panel hot-cold__list hot-cold__list--cold" aria-labelledby="cold-10-heading">
+      <div class="panel__head"><h2 id="cold-10-heading">Cold</h2><span class="panel__note">Last 10 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="cold-10-caption" tabindex="0"><table id="cold-10" data-bundle-table="cold_10" class="data-table">
+<caption id="cold-10-caption">Cold: last 10 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Tyrese Proctor" class="c-name"><a href="/nba/player/tyrese-proctor/">Tyrese Proctor</a></td>
+<td data-value="CLE" class="c-sub p2"><a href="/nba/rosters/cle/">CLE</a></td>
+<td data-value="-6.95339657782856" class="c-score">-7.0</td>
+<td data-value="2.3408686817373634" class="n">2.3</td>
+<td data-value="15.8968330134357" class="n">15.9</td>
+<td data-value="4.7" class="n">4.7</td>
+<td data-value="9.857142857142858" class="n p2">9.9</td>
+<td data-value="0.3805051813471503" class="n p2">38.1%</td>
+<td data-value="0.663972286374134" class="n p2">66.4%</td>
+<td data-value="19.685" class="n p2">19.7</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Ziaire Williams" class="c-name"><a href="/nba/player/ziaire-williams/">Ziaire Williams</a></td>
+<td data-value="LAL" class="c-sub p2"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="-5.466743083279754" class="c-score">-5.5</td>
+<td data-value="8.28115015974441" class="n">8.3</td>
+<td data-value="15.116404149058777" class="n">15.1</td>
+<td data-value="7.5" class="n">7.5</td>
+<td data-value="10.545454545454545" class="n p2">10.5</td>
+<td data-value="0.6220968812209688" class="n p2">62.2%</td>
+<td data-value="0.7235528942115769" class="n p2">72.4%</td>
+<td data-value="21.388333333333332" class="n p2">21.4</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Taylor Hendricks" class="c-name"><a href="/nba/player/taylor-hendricks/">Taylor Hendricks</a></td>
+<td data-value="MEM" class="c-sub p2"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="-4.19691926971251" class="c-score">-4.2</td>
+<td data-value="8.363088836308885" class="n">8.4</td>
+<td data-value="20.431788079470202" class="n">20.4</td>
+<td data-value="8.3" class="n">8.3</td>
+<td data-value="8.727272727272727" class="n p2">8.7</td>
+<td data-value="0.5164260826281732" class="n p2">51.6%</td>
+<td data-value="0.7551919446192573" class="n p2">75.5%</td>
+<td data-value="23.244999999999997" class="n p2">23.2</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Goga Bitadze" class="c-name"><a href="/nba/player/goga-bitadze/">Goga Bitadze</a></td>
+<td data-value="ORL" class="c-sub p2"><a href="/nba/rosters/orl/">ORL</a></td>
+<td data-value="-4.0062689805232266" class="c-score">-4.0</td>
+<td data-value="8.520516889594196" class="n">8.5</td>
+<td data-value="15.843195266272192" class="n">15.8</td>
+<td data-value="4.8" class="n">4.8</td>
+<td data-value="4.909090909090909" class="n p2">4.9</td>
+<td data-value="0.545950864422202" class="n p2">54.6%</td>
+<td data-value="0.7060669456066945" class="n p2">70.6%</td>
+<td data-value="22.055" class="n p2">22.1</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Andrew Nembhard" class="c-name"><a href="/nba/player/andrew-nembhard/">Andrew Nembhard</a></td>
+<td data-value="IND" class="c-sub p2"><a href="/nba/rosters/ind/">IND</a></td>
+<td data-value="-3.598230740776382" class="c-score">-3.6</td>
+<td data-value="8.590129209913153" class="n">8.6</td>
+<td data-value="14.160076270032235" class="n">14.2</td>
+<td data-value="10.1" class="n">10.1</td>
+<td data-value="16.636363636363637" class="n p2">16.6</td>
+<td data-value="0.4386726893676164" class="n p2">43.9%</td>
+<td data-value="0.5875931158489597" class="n p2">58.8%</td>
+<td data-value="31.473333333333336" class="n p2">31.5</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Jabari Walker" class="c-name"><a href="/nba/player/jabari-walker/">Jabari Walker</a></td>
+<td data-value="PHI" class="c-sub p2"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="-3.390738220420282" class="c-score">-3.4</td>
+<td data-value="9.116883116883118" class="n">9.1</td>
+<td data-value="15.843137254901961" class="n">15.8</td>
+<td data-value="5.1" class="n">5.1</td>
+<td data-value="6.416666666666667" class="n p2">6.4</td>
+<td data-value="0.4632994186046512" class="n p2">46.3%</td>
+<td data-value="0.6353135313531353" class="n p2">63.5%</td>
+<td data-value="16.426666666666666" class="n p2">16.4</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="De&#39;Aaron Fox" class="c-name"><a href="/nba/player/deaaron-fox/">De&#39;Aaron Fox</a></td>
+<td data-value="SAS" class="c-sub p2"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="-3.3549536188776177" class="c-score">-3.4</td>
+<td data-value="9.918120805369128" class="n">9.9</td>
+<td data-value="16.58565980886022" class="n">16.6</td>
+<td data-value="11.0" class="n">11.0</td>
+<td data-value="14.166666666666666" class="n p2">14.2</td>
+<td data-value="0.5218216318785579" class="n p2">52.2%</td>
+<td data-value="0.632817153067302" class="n p2">63.3%</td>
+<td data-value="29.8" class="n p2">29.8</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Saddiq Bey" class="c-name"><a href="/nba/player/saddiq-bey/">Saddiq Bey</a></td>
+<td data-value="NOP" class="c-sub p2"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="-2.801724058767237" class="c-score">-2.8</td>
+<td data-value="9.7110901943414" class="n">9.7</td>
+<td data-value="15.983054437619147" class="n">16.0</td>
+<td data-value="11.5" class="n">11.5</td>
+<td data-value="16.5" class="n p2">16.5</td>
+<td data-value="0.4500626174076393" class="n p2">45.0%</td>
+<td data-value="0.5917159763313609" class="n p2">59.2%</td>
+<td data-value="30.101666666666667" class="n p2">30.1</td>
+</tr>
+<tr data-row="8">
+<td data-value="9" class="n c-rank">9</td>
+<td data-value="Luka Dončić" class="c-name"><a href="/nba/player/luka-doncic/">Luka Dončić</a></td>
+<td data-value="LAL" class="c-sub p2"><a href="/nba/rosters/lal/">LAL</a></td>
+<td data-value="-2.6795696300029364" class="c-score">-2.7</td>
+<td data-value="21.230146959687204" class="n">21.2</td>
+<td data-value="30.030867841781223" class="n">30.0</td>
+<td data-value="32.8" class="n">32.8</td>
+<td data-value="38.63636363636363" class="n p2">38.6</td>
+<td data-value="0.54673956527537" class="n p2">54.7%</td>
+<td data-value="0.6633162691971531" class="n p2">66.3%</td>
+<td data-value="37.085" class="n p2">37.1</td>
+</tr>
+<tr data-row="9">
+<td data-value="10" class="n c-rank">10</td>
+<td data-value="Tyrese Maxey" class="c-name"><a href="/nba/player/tyrese-maxey/">Tyrese Maxey</a></td>
+<td data-value="PHI" class="c-sub p2"><a href="/nba/rosters/phi/">PHI</a></td>
+<td data-value="-2.6740515790504427" class="c-score">-2.7</td>
+<td data-value="17.137835066647135" class="n">17.1</td>
+<td data-value="21.0595340811044" class="n">21.1</td>
+<td data-value="21.8" class="n">21.8</td>
+<td data-value="26.533333333333335" class="n p2">26.5</td>
+<td data-value="0.5390702274975272" class="n p2">53.9%</td>
+<td data-value="0.6374119154388213" class="n p2">63.7%</td>
+<td data-value="34.135000000000005" class="n p2">34.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+  </div>
+
+</div>
+<div class="tabs__panel" role="tabpanel" id="panel-form-15" aria-labelledby="tab-form-15">
+  <div class="hot-cold">
+    <section class="panel hot-cold__list hot-cold__list--hot" aria-labelledby="hot-15-heading">
+      <div class="panel__head"><h2 id="hot-15-heading">Hot</h2><span class="panel__note">Last 15 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="hot-15-caption" tabindex="0"><table id="hot-15" data-bundle-table="hot_15" class="data-table">
+<caption id="hot-15-caption">Hot: last 15 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Scoot Henderson" class="c-name"><a href="/nba/player/scoot-henderson/">Scoot Henderson</a></td>
+<td data-value="POR" class="c-sub p2"><a href="/nba/rosters/por/">POR</a></td>
+<td data-value="3.2855357068623388" class="c-score">+3.3</td>
+<td data-value="11.388812413965713" class="n">11.4</td>
+<td data-value="4.6241981202446665" class="n">4.6</td>
+<td data-value="14.0" class="n">14.0</td>
+<td data-value="8.7" class="n p2">8.7</td>
+<td data-value="0.5446058091286307" class="n p2">54.5%</td>
+<td data-value="0.45274771024146543" class="n p2">45.3%</td>
+<td data-value="26.636666666666667" class="n p2">26.6</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Kevin Durant" class="c-name"><a href="/nba/player/kevin-durant/">Kevin Durant</a></td>
+<td data-value="HOU" class="c-sub p2"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="2.8163410950477252" class="c-score">+2.8</td>
+<td data-value="19.313681642610288" class="n">19.3</td>
+<td data-value="16.707240704500975" class="n">16.7</td>
+<td data-value="21.933333333333334" class="n">21.9</td>
+<td data-value="20.8" class="n p2">20.8</td>
+<td data-value="0.6688079362497967" class="n p2">66.9%</td>
+<td data-value="0.6487025948103793" class="n p2">64.9%</td>
+<td data-value="32.79333333333333" class="n p2">32.8</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Cedric Coward" class="c-name"><a href="/nba/player/cedric-coward/">Cedric Coward</a></td>
+<td data-value="MEM" class="c-sub p2"><a href="/nba/rosters/mem/">MEM</a></td>
+<td data-value="2.643530607763087" class="c-score">+2.6</td>
+<td data-value="17.726468282119257" class="n">17.7</td>
+<td data-value="14.217560400707132" class="n">14.2</td>
+<td data-value="18.133333333333333" class="n">18.1</td>
+<td data-value="12.8" class="n p2">12.8</td>
+<td data-value="0.5973295853829936" class="n p2">59.7%</td>
+<td data-value="0.5757466714645556" class="n p2">57.6%</td>
+<td data-value="29.758888888888887" class="n p2">29.8</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Stephon Castle" class="c-name"><a href="/nba/player/stephon-castle/">Stephon Castle</a></td>
+<td data-value="SAS" class="c-sub p2"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="2.3377414752325802" class="c-score">+2.3</td>
+<td data-value="18.076720113659427" class="n">18.1</td>
+<td data-value="13.857585139318886" class="n">13.9</td>
+<td data-value="19.066666666666666" class="n">19.1</td>
+<td data-value="15.3" class="n p2">15.3</td>
+<td data-value="0.5911044973544973" class="n p2">59.1%</td>
+<td data-value="0.5054175475687103" class="n p2">50.5%</td>
+<td data-value="32.846666666666664" class="n p2">32.8</td>
+</tr>
+<tr data-row="4">
+<td data-value="5" class="n c-rank">5</td>
+<td data-value="Mikal Bridges" class="c-name"><a href="/nba/player/mikal-bridges/">Mikal Bridges</a></td>
+<td data-value="NYK" class="c-sub p2"><a href="/nba/rosters/nyk/">NYK</a></td>
+<td data-value="2.32909273849503" class="c-score">+2.3</td>
+<td data-value="12.098078760216538" class="n">12.1</td>
+<td data-value="7.4438247011952186" class="n">7.4</td>
+<td data-value="13.066666666666666" class="n">13.1</td>
+<td data-value="6.3" class="n p2">6.3</td>
+<td data-value="0.5893673322107289" class="n p2">58.9%</td>
+<td data-value="0.40509259259259256" class="n p2">40.5%</td>
+<td data-value="31.403333333333332" class="n p2">31.4</td>
+</tr>
+<tr data-row="5">
+<td data-value="6" class="n c-rank">6</td>
+<td data-value="Kel&#39;el Ware" class="c-name"><a href="/nba/player/kelel-ware/">Kel&#39;el Ware</a></td>
+<td data-value="MIL" class="c-sub p2"><a href="/nba/rosters/mil/">MIL</a></td>
+<td data-value="2.195454893065199" class="c-score">+2.2</td>
+<td data-value="18.208312694195524" class="n">18.2</td>
+<td data-value="12.625592417061611" class="n">12.6</td>
+<td data-value="12.066666666666666" class="n">12.1</td>
+<td data-value="8.545454545454545" class="n p2">8.5</td>
+<td data-value="0.6138090070537168" class="n p2">61.4%</td>
+<td data-value="0.47417271993543175" class="n p2">47.4%</td>
+<td data-value="24.674444444444443" class="n p2">24.7</td>
+</tr>
+<tr data-row="6">
+<td data-value="7" class="n c-rank">7</td>
+<td data-value="Carter Bryant" class="c-name"><a href="/nba/player/carter-bryant/">Carter Bryant</a></td>
+<td data-value="SAS" class="c-sub p2"><a href="/nba/rosters/sas/">SAS</a></td>
+<td data-value="2.0206059343585374" class="c-score">+2.0</td>
+<td data-value="7.891075761660825" class="n">7.9</td>
+<td data-value="4.500715762684905" class="n">4.5</td>
+<td data-value="4.4" class="n">4.4</td>
+<td data-value="3.1" class="n p2">3.1</td>
+<td data-value="0.5114693118412895" class="n p2">51.1%</td>
+<td data-value="0.48803526448362716" class="n p2">48.8%</td>
+<td data-value="16.484444444444446" class="n p2">16.5</td>
+</tr>
+<tr data-row="7">
+<td data-value="8" class="n c-rank">8</td>
+<td data-value="Brice Sensabaugh" class="c-name"><a href="/nba/player/brice-sensabaugh/">Brice Sensabaugh</a></td>
+<td data-value="UTA" class="c-sub p2"><a href="/nba/rosters/uta/">UTA</a></td>
+<td data-value="1.973381305282497" class="c-score">+2.0</td>
+<td data-value="16.477270759373106" class="n">16.5</td>
+<td data-value="11.024662234612912" class="n">11.0</td>
+<td data-value="16.2" class="n">16.2</td>
+<td data-value="7.090909090909091" class="n p2">7.1</td>
+<td data-value="0.6484842015371477" class="n p2">64.8%</td>
+<td data-value="0.5112742527530152" class="n p2">51.1%</td>
+<td data-value="25.66444444444444" class="n p2">25.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+    <section class="panel hot-cold__list hot-cold__list--cold" aria-labelledby="cold-15-heading">
+      <div class="panel__head"><h2 id="cold-15-heading">Cold</h2><span class="panel__note">Last 15 games against his usual</span></div>
+      <div class="table-scroll" role="region" aria-labelledby="cold-15-caption" tabindex="0"><table id="cold-15" data-bundle-table="cold_15" class="data-table">
+<caption id="cold-15-caption">Cold: last 15 games</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Rk" data-format="int" class="n c-rank">Rk</th>
+<th scope="col" data-col="Player" data-format="text" class="c-name">Player</th>
+<th scope="col" data-col="Team" data-format="text" class="c-sub p2">Team</th>
+<th scope="col" data-col="Form" data-format="signed1" class="c-score">Form</th>
+<th scope="col" data-col="GmSc/36" data-format="dec1" class="n">GmSc/36</th>
+<th scope="col" data-col="Usual GmSc/36" data-format="dec1" class="n">Usual GmSc/36</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="Usual PTS" data-format="dec1" class="n p2">Usual PTS</th>
+<th scope="col" data-col="TS%" data-format="pct1" class="n p2">TS%</th>
+<th scope="col" data-col="Usual TS%" data-format="pct1" class="n p2">Usual TS%</th>
+<th scope="col" data-col="MPG" data-format="dec1" class="n p2">MIN</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="0">
+<td data-value="1" class="n c-rank">1</td>
+<td data-value="Saddiq Bey" class="c-name"><a href="/nba/player/saddiq-bey/">Saddiq Bey</a></td>
+<td data-value="NOP" class="c-sub p2"><a href="/nba/rosters/nop/">NOP</a></td>
+<td data-value="-2.485731773842193" class="c-score">-2.5</td>
+<td data-value="11.833147942157952" class="n">11.8</td>
+<td data-value="16.329644134173336" class="n">16.3</td>
+<td data-value="13.933333333333334" class="n">13.9</td>
+<td data-value="15.454545454545455" class="n p2">15.5</td>
+<td data-value="0.5004789272030651" class="n p2">50.0%</td>
+<td data-value="0.5984229794424106" class="n p2">59.8%</td>
+<td data-value="31.964444444444442" class="n p2">32.0</td>
+</tr>
+<tr data-row="1">
+<td data-value="2" class="n c-rank">2</td>
+<td data-value="Jabari Smith Jr." class="c-name"><a href="/nba/player/jabari-smith/">Jabari Smith Jr.</a></td>
+<td data-value="HOU" class="c-sub p2"><a href="/nba/rosters/hou/">HOU</a></td>
+<td data-value="-1.7976311696968126" class="c-score">-1.8</td>
+<td data-value="12.58252427184466" class="n">12.6</td>
+<td data-value="15.635361216730038" class="n">15.6</td>
+<td data-value="14.266666666666667" class="n">14.3</td>
+<td data-value="17.3" class="n p2">17.3</td>
+<td data-value="0.5782533506268915" class="n p2">57.8%</td>
+<td data-value="0.6615172835729581" class="n p2">66.2%</td>
+<td data-value="30.785555555555558" class="n p2">30.8</td>
+</tr>
+<tr data-row="2">
+<td data-value="3" class="n c-rank">3</td>
+<td data-value="Ayo Dosunmu" class="c-name"><a href="/nba/player/ayo-dosunmu/">Ayo Dosunmu</a></td>
+<td data-value="MIN" class="c-sub p2"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="-1.6102425479643432" class="c-score">-1.6</td>
+<td data-value="13.72142857142857" class="n">13.7</td>
+<td data-value="16.519856991013626" class="n">16.5</td>
+<td data-value="18.333333333333332" class="n">18.3</td>
+<td data-value="18.09090909090909" class="n p2">18.1</td>
+<td data-value="0.6037056550755181" class="n p2">60.4%</td>
+<td data-value="0.626732174351222" class="n p2">62.7%</td>
+<td data-value="33.6" class="n p2">33.6</td>
+</tr>
+<tr data-row="3">
+<td data-value="4" class="n c-rank">4</td>
+<td data-value="Jonathan Kuminga" class="c-name"><a href="/nba/player/jonathan-kuminga/">Jonathan Kuminga</a></td>
+<td data-value="MIN" class="c-sub p2"><a href="/nba/rosters/min/">MIN</a></td>
+<td data-value="-1.5162860674905043" class="c-score">-1.5</td>
+<td data-value="11.075029909417195" class="n">11.1</td>
+<td data-value="13.119555935098209" class="n">13.1</td>
+<td data-value="15.133333333333333" class="n">15.1</td>
+<td data-value="13.1" class="n p2">13.1</td>
+<td data-value="0.5564816630711904" class="n p2">55.6%</td>
+<td data-value="0.5420390599139358" class="n p2">54.2%</td>
+<td data-value="32.50555555555555" class="n p2">32.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+    </section>
+  </div>
+
+</div>
+</div>
+<p class="note">Form score: how far his Game Score per 36 minutes in the stretch is from his usual, measured in his own game-to-game ups and downs.
+  1.5 or more is hot, −1.5 or less is cold. Usual = his games before the stretch (at least 10).</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Data through Dec 14, 2026.</p>
+    <p>Unofficial fan project. Not affiliated with the NBA or any other league, team or player.</p>
+    <p>Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a>.</p>
+    <p><a href="/about/">About Proof Sports</a> · Contact: <a class="contact" href="https://www.tiktok.com/@zlm253" rel="me">TikTok @zlm253</a></p>
+  </div>
+</footer>
+</body>
+</html>

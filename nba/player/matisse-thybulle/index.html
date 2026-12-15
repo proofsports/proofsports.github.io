@@ -30,7 +30,8 @@
 <script src="/assets/js/tables.js" defer></script>
 <script src="/assets/js/ui.js" defer></script>
 <script src="/assets/js/picker.js" defer></script>
-</head>
+<script src="/assets/js/format.js" defer></script>
+<script src="/assets/js/stretch.js" defer></script></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
@@ -63,7 +64,7 @@
         <details class="menu" data-menu>
           <summary class="menu__label">Players</summary>
           <ul class="menu__list">
-<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
+<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/hot-cold/">Hot &amp; Cold</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
         </details>
       </li>
       <li class="section-nav__item">
@@ -216,6 +217,535 @@
 
 </div>
   </div>
+</section>
+
+<section class="panel" aria-labelledby="stretch-heading" data-stretch>
+  <div class="panel__head"><h2 id="stretch-heading">Stretch</h2><span class="panel__note">Pick any dates to see how he played over them</span></div>
+  <form class="stretch__form" data-stretch-form hidden>
+    <div class="stretch__dates">
+      <label>From <input type="date" data-stretch-from min="2026-10-21" max="2026-12-10"></label>
+      <label>To <input type="date" data-stretch-to min="2026-10-21" max="2026-12-10"></label>
+    </div>
+    <div class="stretch__quick" role="group" aria-label="Quick ranges">
+      <button type="button" data-stretch-days="7">Last 7 days</button>
+      <button type="button" data-stretch-days="14">Last 14 days</button>
+      <button type="button" data-stretch-days="30">Last 30 days</button>
+      <button type="button" data-stretch-days="0">Season</button>
+    </div>
+  </form>
+  <div class="stretch__result" data-stretch-result aria-live="polite" hidden></div>
+  <details class="stretch__log">
+    <summary>Game log (24 games)</summary>
+    <div class="table-scroll" role="region" aria-labelledby="game-log-caption" tabindex="0"><table id="game-log" data-bundle-table="player_games" data-where="{&#34;Player&#34;: &#34;Matisse Thybulle&#34;}" class="data-table">
+<caption id="game-log-caption">Matisse Thybulle: game log</caption>
+<thead>
+<tr>
+<th scope="col" data-col="Date" data-format="date">Date</th>
+<th scope="col" data-col="H/A" data-format="text"></th>
+<th scope="col" data-col="Opp" data-format="text">Opp</th>
+<th scope="col" data-col="MIN" data-format="dec1" class="n">MIN</th>
+<th scope="col" data-col="PTS" data-format="dec1" class="n">PTS</th>
+<th scope="col" data-col="TRB" data-format="dec1" class="n">TRB</th>
+<th scope="col" data-col="AST" data-format="dec1" class="n">AST</th>
+<th scope="col" data-col="STL" data-format="dec1" class="n p2">STL</th>
+<th scope="col" data-col="BLK" data-format="dec1" class="n p2">BLK</th>
+<th scope="col" data-col="TOV" data-format="dec1" class="n p2">TOV</th>
+<th scope="col" data-col="FG" data-format="int" class="n p2">FG</th>
+<th scope="col" data-col="FGA" data-format="int" class="n p2">FGA</th>
+<th scope="col" data-col="3P" data-format="int" class="n p2">3P</th>
+<th scope="col" data-col="3PA" data-format="int" class="n p2">3PA</th>
+<th scope="col" data-col="FT" data-format="int" class="n p2">FT</th>
+<th scope="col" data-col="FTA" data-format="int" class="n p2">FTA</th>
+<th scope="col" data-col="GmSc" data-format="dec1" class="n">Game Score</th>
+<th scope="col" data-col="+/-" data-format="int" class="n p2">+/-</th>
+</tr>
+</thead>
+<tbody>
+<tr data-row="5450">
+<td data-value="2026-12-10">Dec 10, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="UTA">UTA</td>
+<td data-value="26.166666666666668" class="n">26.2</td>
+<td data-value="10.0" class="n">10.0</td>
+<td data-value="5.0" class="n">5.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="4.0" class="n p2">4.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="7.0" class="n p2">7</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="11.9" class="n">11.9</td>
+<td data-value="0.0" class="n p2">0</td>
+</tr>
+<tr data-row="5451">
+<td data-value="2026-12-06">Dec 6, 2026</td>
+<td data-value="@">@</td>
+<td data-value="OKC">OKC</td>
+<td data-value="24.583333333333332" class="n">24.6</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="-4.0" class="n p2">-4</td>
+</tr>
+<tr data-row="5452">
+<td data-value="2026-12-02">Dec 2, 2026</td>
+<td data-value="@">@</td>
+<td data-value="NOP">NOP</td>
+<td data-value="11.3" class="n">11.3</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="1.9" class="n">1.9</td>
+<td data-value="-15.0" class="n p2">-15</td>
+</tr>
+<tr data-row="5453">
+<td data-value="2026-11-30">Nov 30, 2026</td>
+<td data-value="@">@</td>
+<td data-value="HOU">HOU</td>
+<td data-value="22.45" class="n">22.4</td>
+<td data-value="14.0" class="n">14.0</td>
+<td data-value="4.0" class="n">4.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="8.0" class="n p2">8</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="12.6" class="n">12.6</td>
+<td data-value="-6.0" class="n p2">-6</td>
+</tr>
+<tr data-row="5454">
+<td data-value="2026-11-29">Nov 29, 2026</td>
+<td data-value="@">@</td>
+<td data-value="MEM">MEM</td>
+<td data-value="22.75" class="n">22.8</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="1.5" class="n">1.5</td>
+<td data-value="-4.0" class="n p2">-4</td>
+</tr>
+<tr data-row="5455">
+<td data-value="2026-11-27">Nov 27, 2026</td>
+<td data-value="@">@</td>
+<td data-value="SAS">SAS</td>
+<td data-value="21.2" class="n">21.2</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="4.0" class="n p2">4.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="3.5" class="n">3.5</td>
+<td data-value="-1.0" class="n p2">-1</td>
+</tr>
+<tr data-row="5456">
+<td data-value="2026-11-23">Nov 23, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="UTA">UTA</td>
+<td data-value="26.783333333333335" class="n">26.8</td>
+<td data-value="14.0" class="n">14.0</td>
+<td data-value="4.0" class="n">4.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="9.0" class="n p2">9</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="14.7" class="n">14.7</td>
+<td data-value="3.0" class="n p2">3</td>
+</tr>
+<tr data-row="5457">
+<td data-value="2026-11-20">Nov 20, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="SAC">SAC</td>
+<td data-value="27.333333333333332" class="n">27.3</td>
+<td data-value="14.0" class="n">14.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="8.0" class="n p2">8</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="12.7" class="n">12.7</td>
+<td data-value="5.0" class="n p2">5</td>
+</tr>
+<tr data-row="5458">
+<td data-value="2026-11-18">Nov 18, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="UTA">UTA</td>
+<td data-value="21.466666666666665" class="n">21.5</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="4.0" class="n p2">4.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="5.7" class="n">5.7</td>
+<td data-value="-12.0" class="n p2">-12</td>
+</tr>
+<tr data-row="5459">
+<td data-value="2026-11-17">Nov 17, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="CHO">CHO</td>
+<td data-value="31.183333333333334" class="n">31.2</td>
+<td data-value="7.0" class="n">7.0</td>
+<td data-value="5.0" class="n">5.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.2" class="n">6.2</td>
+<td data-value="8.0" class="n p2">8</td>
+</tr>
+<tr data-row="5460">
+<td data-value="2026-11-15">Nov 15, 2026</td>
+<td data-value="@">@</td>
+<td data-value="PHO">PHO</td>
+<td data-value="26.083333333333332" class="n">26.1</td>
+<td data-value="12.0" class="n">12.0</td>
+<td data-value="8.0" class="n">8.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="4.0" class="n p2">4.0</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="9.0" class="n p2">9</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="9.7" class="n">9.7</td>
+<td data-value="30.0" class="n p2">30</td>
+</tr>
+<tr data-row="5461">
+<td data-value="2026-11-11">Nov 11, 2026</td>
+<td data-value="@">@</td>
+<td data-value="MIL">MIL</td>
+<td data-value="23.016666666666666" class="n">23.0</td>
+<td data-value="8.0" class="n">8.0</td>
+<td data-value="5.0" class="n">5.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="8.9" class="n">8.9</td>
+<td data-value="4.0" class="n p2">4</td>
+</tr>
+<tr data-row="5462">
+<td data-value="2026-11-09">Nov 9, 2026</td>
+<td data-value="@">@</td>
+<td data-value="ATL">ATL</td>
+<td data-value="23.466666666666665" class="n">23.5</td>
+<td data-value="6.0" class="n">6.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="6.7" class="n">6.7</td>
+<td data-value="-3.0" class="n p2">-3</td>
+</tr>
+<tr data-row="5463">
+<td data-value="2026-11-08">Nov 8, 2026</td>
+<td data-value="@">@</td>
+<td data-value="DET">DET</td>
+<td data-value="28.166666666666668" class="n">28.2</td>
+<td data-value="4.0" class="n">4.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="4.0" class="n p2">4.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="4.7" class="n">4.7</td>
+<td data-value="0.0" class="n p2">0</td>
+</tr>
+<tr data-row="5464">
+<td data-value="2026-11-06">Nov 6, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="POR">POR</td>
+<td data-value="24.2" class="n">24.2</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="2.5" class="n">2.5</td>
+<td data-value="-8.0" class="n p2">-8</td>
+</tr>
+<tr data-row="5465">
+<td data-value="2026-11-04">Nov 4, 2026</td>
+<td data-value="@">@</td>
+<td data-value="SAC">SAC</td>
+<td data-value="23.133333333333333" class="n">23.1</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="5.4" class="n">5.4</td>
+<td data-value="-4.0" class="n p2">-4</td>
+</tr>
+<tr data-row="5466">
+<td data-value="2026-11-02">Nov 2, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="MIA">MIA</td>
+<td data-value="19.0" class="n">19.0</td>
+<td data-value="6.0" class="n">6.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="2.8" class="n">2.8</td>
+<td data-value="13.0" class="n p2">13</td>
+</tr>
+<tr data-row="5467">
+<td data-value="2026-11-01">Nov 1, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="TOR">TOR</td>
+<td data-value="25.0" class="n">25.0</td>
+<td data-value="6.0" class="n">6.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="7.3" class="n">7.3</td>
+<td data-value="10.0" class="n p2">10</td>
+</tr>
+<tr data-row="5468">
+<td data-value="2026-10-30">Oct 30, 2026</td>
+<td data-value="@">@</td>
+<td data-value="GSW">GSW</td>
+<td data-value="28.083333333333332" class="n">28.1</td>
+<td data-value="10.0" class="n">10.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="8.7" class="n">8.7</td>
+<td data-value="-1.0" class="n p2">-1</td>
+</tr>
+<tr data-row="5469">
+<td data-value="2026-10-28">Oct 28, 2026</td>
+<td data-value="@">@</td>
+<td data-value="LAC">LAC</td>
+<td data-value="28.433333333333334" class="n">28.4</td>
+<td data-value="15.0" class="n">15.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="0.0" class="n">0.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="12.6" class="n">12.6</td>
+<td data-value="0.0" class="n p2">0</td>
+</tr>
+<tr data-row="5470">
+<td data-value="2026-10-27">Oct 27, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="POR">POR</td>
+<td data-value="21.883333333333333" class="n">21.9</td>
+<td data-value="5.0" class="n">5.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="-0.6" class="n">-0.6</td>
+<td data-value="-12.0" class="n p2">-12</td>
+</tr>
+<tr data-row="5471">
+<td data-value="2026-10-25">Oct 25, 2026</td>
+<td data-value="@">@</td>
+<td data-value="UTA">UTA</td>
+<td data-value="25.983333333333334" class="n">26.0</td>
+<td data-value="11.0" class="n">11.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="3.0" class="n p2">3.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="8.0" class="n p2">8</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="7.0" class="n p2">7</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="11.3" class="n">11.3</td>
+<td data-value="12.0" class="n p2">12</td>
+</tr>
+<tr data-row="5472">
+<td data-value="2026-10-23">Oct 23, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="LAC">LAC</td>
+<td data-value="23.916666666666668" class="n">23.9</td>
+<td data-value="13.0" class="n">13.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="2.0" class="n">2.0</td>
+<td data-value="2.0" class="n p2">2.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="0.0" class="n p2">0.0</td>
+<td data-value="5.0" class="n p2">5</td>
+<td data-value="8.0" class="n p2">8</td>
+<td data-value="3.0" class="n p2">3</td>
+<td data-value="6.0" class="n p2">6</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="13.0" class="n">13.0</td>
+<td data-value="13.0" class="n p2">13</td>
+</tr>
+<tr data-row="5473">
+<td data-value="2026-10-21">Oct 21, 2026</td>
+<td data-value="vs">vs</td>
+<td data-value="GSW">GSW</td>
+<td data-value="23.166666666666668" class="n">23.2</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="3.0" class="n">3.0</td>
+<td data-value="1.0" class="n">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1.0</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="4.0" class="n p2">4</td>
+<td data-value="1.0" class="n p2">1</td>
+<td data-value="2.0" class="n p2">2</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="0.0" class="n p2">0</td>
+<td data-value="2.1" class="n">2.1</td>
+<td data-value="12.0" class="n p2">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="table-source">Data: <a href="https://www.basketball-reference.com/">Sports Reference LLC / Basketball-Reference</a></p>
+  </details>
 </section>
 
 <section class="panel" aria-labelledby="defense-heading">

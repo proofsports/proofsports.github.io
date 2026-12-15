@@ -60,7 +60,7 @@
         <details class="menu" data-menu>
           <summary class="menu__label">Players</summary>
           <ul class="menu__list">
-<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
+<li>  <a href="/nba/players/">Rankings</a></li><li>  <a href="/nba/most-valuable/">Most Valuable</a></li><li>  <a href="/nba/role-players/">Role Players</a></li><li>  <a href="/nba/worst-players/">Worst Players</a></li><li>  <a href="/nba/hot-cold/">Hot &amp; Cold</a></li><li>  <a href="/nba/compare/">Head-to-Head</a></li>          </ul>
         </details>
       </li>
       <li class="section-nav__item">
@@ -200,6 +200,14 @@
     <dt id="worst">Worst Players</dt>
     <dd>The lowest Best Player, offense and defense ratings among regulars: players with at least 10
       games and 20 minutes a game.</dd>
+    <dt id="hot-cold">Hot &amp; Cold</dt>
+    <dd>From each game's box score. A player's Game Score per 36 minutes over his last few games (Basketball-Reference's
+      one-number summary of a box score line) is compared with the same over his games before them, then divided by how much he
+      normally varies from game to game (adjusted for the number of games). That form score is like a z-score: around 0 is normal for him;
+      1.5 or more is <strong>hot</strong>, −1.5 or less is <strong>cold</strong>.
+      To count, he needs at least 10 games before the stretch, 15 minutes a game in it and
+      a game in the last 7 days. Games under 10 minutes are left out of his
+      game-to-game spread. Player pages also show any stretch of dates you pick.</dd>
     <dt id="power">Team power score (0-100)</dt>
     <dd>Win % (30%), net rating (35%) and schedule-adjusted margin
       (35%), then blended with the margin over the last 10 games (15%).</dd>
