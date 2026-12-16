@@ -593,6 +593,7 @@ h1 .badge { font-size: .3em; position: relative; top: -.2em; margin-left: .3em; 
 
 /* Game Predictor: how to read the lines */
 .lines-guide { margin: var(--space-3) 0; max-width: 60rem; }
+.lines-guide > .note { margin-top: var(--space-3); }
 .lines-guide__list { margin: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .lines-guide__list dt { font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-card-fg); }
 .lines-guide__list dd { margin: .2rem 0 0; font-size: var(--text-sm); }
