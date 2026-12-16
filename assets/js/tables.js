@@ -214,6 +214,7 @@
     if (!table) return;
     function show(all) {
       table.classList.toggle("cols-compact", !all);
+      table.classList.toggle("cols-all", all);
       button.setAttribute("aria-pressed", all ? "true" : "false");
     }
     button.addEventListener("click", function () { show(table.classList.contains("cols-compact")); });
@@ -221,7 +222,20 @@
     button.hidden = false;
   }
 
+  /* Every other table that hides columns on phones gets its own "All stats" button there. */
+  function addPhoneToggle(table) {
+    if (!table.querySelector("th.p2, th.p3") || document.querySelector('button[data-columns-for="' + table.id + '"]')) return;
+    var button = document.createElement("button"), box = table.closest(".table-scroll") || table;
+    button.type = "button"; button.className = "columns-toggle columns-toggle--phone"; button.textContent = "All stats";
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", function () {
+      button.setAttribute("aria-pressed", table.classList.toggle("cols-all") ? "true" : "false");
+    });
+    box.parentNode.insertBefore(button, box);
+  }
+
   document.querySelectorAll("button[data-columns-for]").forEach(setUpColumns);
+  document.querySelectorAll("table.data-table").forEach(addPhoneToggle);
   document.querySelectorAll("table[data-sortable]").forEach(setUpSorting);
   document.querySelectorAll("form[data-filters-for]").forEach(setUpFilters);
 })();

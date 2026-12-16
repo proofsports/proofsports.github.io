@@ -98,7 +98,27 @@
     return out;
   }
 
-  root.ProofCompare = { compareRows: compareRows, round1: round1, verdict: verdict };
+  /* The skill ring's paths, the same as proof/ring.py: the unlit print, then one path per tone. */
+  function ring(pcts) {
+    var out = ["", "", "", "", ""], n = pcts.length;
+    function at(r, deg) {
+      var t = deg * Math.PI / 180;
+      return (60 + r * Math.sin(t)).toFixed(1) + " " + (60 - r * Math.cos(t)).toFixed(1);
+    }
+    function arc(r, a, b) { return "M" + at(r, a) + "A" + r.toFixed(1) + " " + r.toFixed(1) + " 0 0 1 " + at(r, b); }
+    for (var k = 0; k < 8; k++) {
+      var r = 25 + k * 4.4, gap = 2.6 / r * 180 / Math.PI / 2;
+      for (var i = 0; i < n; i++) {
+        var a = i * 360 / n + gap + k * 2.5, b = (i + 1) * 360 / n - gap + k * 2.5;
+        var lit = a + (b - a) * Math.min(1, Math.max(0, pcts[i] / 100 * 8 - k));
+        out[0] += arc(r, a, b);
+        if (lit - a > 0.5) out[1 + Math.floor(k / 2)] += arc(r, a, lit);
+      }
+    }
+    return out;
+  }
+
+  root.ProofCompare = { compareRows: compareRows, round1: round1, verdict: verdict, ring: ring };
 
   if (typeof document === "undefined") return;
 
@@ -194,6 +214,12 @@
         var c = el("article", "h2h-card" + (won ? " h2h-card--better" : even ? " h2h-card--even" : ""));
         c.appendChild(el("p", "h2h-card__tag", won ? h.better_tag : even ? h.even_tag : "\u00a0"));
         if (!won && !even) c.lastChild.setAttribute("aria-hidden", "true");
+        var print = el("div", "h2h-card__ring"), ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("class", "ring"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("aria-hidden", "true");
+        ring(spec.percentiles.map(function (l) { return row[l.column] || 0; })).forEach(function (d, i) {
+          var path = document.createElementNS(ns, "path"); path.setAttribute("class", "ring__" + i); path.setAttribute("d", d); svg.appendChild(path);
+        });
+        print.appendChild(svg); c.appendChild(print);
         var name = el("h2", "h2h-card__name"); name.appendChild(nameLink(row)); c.appendChild(name);
         var meta = profile.filter(function (l) { return ["Tier", "Status"].indexOf(l.column) < 0; })
           .map(function (l) { return show(row, l.column); }).filter(function (x) { return x; });

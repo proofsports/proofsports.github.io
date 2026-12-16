@@ -1,64 +1,76 @@
 /* Design tokens: the only place colours, type and spacing are set.
 
-   The house style (chosen from the S4 mockups, direction B): a dark scoreboard look
-   with bold numerals, uppercase labels and one electric-lime highlight. Sport-neutral: nothing
-   here is specific to basketball.
+   The house style (2026-12-15): green light on black. Deep green-black surfaces, big tight headlines, one
+   electric lime, and a print of fine curved ridges: each player's skill ring (proof/ring.py) is drawn from
+   his own percentiles, and page headers carry the same ridges. Sport-neutral: nothing here is specific to
+   basketball.
 
    `python -m proof check` tests every --*-fg / --*-bg pair below (and text, muted and link against
    bg and surface) for WCAG AA contrast, so a colour change that hurts readability fails the check. */
 :root {
   /* surfaces and text */
-  --color-bg: #0e1114;
-  --color-surface: #161a1f;
-  --color-surface-2: #1d232a;
-  --color-stripe: #13171b;
-  --color-text: #eef1f5;
-  --color-muted: #a3adb9;
-  --color-link: #9dd6ff;
-  --color-border: #2b323b;
-  --color-accent: #c8f53b;
-  --color-focus: #c8f53b;
+  --color-bg: #060a08;
+  --color-surface: #0e1512;
+  --color-surface-2: #16201b;
+  --color-stripe: #0b110e;
+  --color-text: #f0f6f2;
+  --color-muted: #9cb0a5;
+  --color-link: #d5f2df;
+  --color-border: #22302a;
+  --color-accent: #b9f53c;
+  --color-focus: #b9f53c;
 
   /* text on the accent, and the accent as text */
-  --on-accent-fg: #0e1114; --on-accent-bg: #c8f53b;
-  --accent-fg: #c8f53b;    --accent-bg: #0e1114;
-  --accent-card-fg: #c8f53b; --accent-card-bg: #161a1f;
+  --on-accent-fg: #07110b; --on-accent-bg: #b9f53c;
+  --accent-fg: #b9f53c;    --accent-bg: #060a08;
+  --accent-card-fg: #b9f53c; --accent-card-bg: #0e1512;
+
+  /* deep green blocks: page headers, the top card, the winner's card */
+  --on-deep-fg: #f0f6f2;       --on-deep-bg: #0c3a27;
+  --on-deep-muted-fg: #b4d3c2; --on-deep-muted-bg: #0c3a27;
+  --on-deep-hi-fg: #b9f53c;    --on-deep-hi-bg: #0c3a27;
+
+  /* the skill ring, inside to outside, and its unlit ridges */
+  --ring-0: #1d2d25;
+  --ring-1: #12885a; --ring-2: #1fbf74; --ring-3: #6fe05a; --ring-4: #b9f53c;
 
   /* rank moves (always shown with ▲ / ▼, never colour alone) */
-  --up-fg: #5be38a;   --up-bg: #161a1f;
-  --down-fg: #ff8a80; --down-bg: #161a1f;
-  --up-page-fg: #5be38a;   --up-page-bg: #0e1114;
-  --down-page-fg: #ff8a80; --down-page-bg: #0e1114;
+  --up-fg: #4fe394;   --up-bg: #0e1512;
+  --down-fg: #ff8f80; --down-bg: #0e1512;
+  --up-page-fg: #4fe394;   --up-page-bg: #060a08;
+  --down-page-fg: #ff8f80; --down-page-bg: #060a08;
 
-  /* tier labels, best (1) to lowest (7): one lime hue fading to gray; the name is always written */
-  --tier1-fg: #0e1114; --tier1-bg: #c8f53b;
-  --tier2-fg: #e6fbb0; --tier2-bg: #3a4712;
-  --tier3-fg: #c8f53b; --tier3-bg: #232c0e;
-  --tier4-fg: #eef1f5; --tier4-bg: #2b323b;
-  --tier5-fg: #c9d1db; --tier5-bg: #222830;
-  --tier6-fg: #a3adb9; --tier6-bg: #1b2026;
-  --tier7-fg: #a3adb9; --tier7-bg: #161a1f;
+  /* tier labels, best (1) to lowest (7): lime through green to gray; the name is always written */
+  --tier1-fg: #07110b; --tier1-bg: #b9f53c;
+  --tier2-fg: #04140c; --tier2-bg: #2fce80;
+  --tier3-fg: #b8f5d2; --tier3-bg: #0f5236;
+  --tier4-fg: #d3e6da; --tier4-bg: #253a30;
+  --tier5-fg: #c3d1c9; --tier5-bg: #1d2924;
+  --tier6-fg: #9cb0a5; --tier6-bg: #16201b;
+  --tier7-fg: #9cb0a5; --tier7-bg: #0e1512;
 
-  /* score bars: one hue, length = score (0-100), always beside the number */
-  /* chart series, in this order: five hues stepped for the dark card, checked colour-blind safe as
-     neighbours (CVD ΔE ≥ 10) and 3:1 against --color-surface by proof check. Lines always carry
-     a written name too. */
+  /* chart series, in this order: five hues stepped for the dark card, 3:1 against --color-surface (proof
+     check). Lines always carry a written name too. */
   --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
-  --chart-grid: #232930;
-  --meter-track: #2b323b;
-  --meter-fill: #c8f53b;
+  --chart-grid: #1c2822;
+  /* score bars: length = score (0-100), always beside the number */
+  --meter-track: #1f2c26;
+  --meter-from: #12885a;
+  --meter-fill: #b9f53c;
+  --shadow: 0 16px 40px #000000b3;
 
   /* type */
-  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "SF Pro Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --text-xs: 0.7rem;
+  --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
   --text-md: 0.9375rem;
   --text-lg: 1.125rem;
   --text-xl: 1.6rem;
-  --text-hero: clamp(2rem, 6vw, 3rem);
-  --text-number: 2.6rem;
-  --tracking-label: 0.08em;
+  --text-hero: clamp(2.2rem, 7.5vw, 4.25rem);
+  --text-number: 3.1rem;
+  --tracking-label: 0;
 
   /* space and shape */
   --space-1: 0.25rem;
@@ -67,8 +79,8 @@
   --space-4: 1.25rem;
   --space-5: 2rem;
   --gutter: 1.25rem;
-  --radius: 12px;
-  --radius-sm: 6px;
+  --radius: 16px;
+  --radius-sm: 8px;
   --width-max: 80rem;
 }
 
