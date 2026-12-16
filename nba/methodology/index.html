@@ -103,6 +103,9 @@
       minutes, his scores are blended toward 40, so a hot first week doesn't make him a star.</li>
     <li><strong>Qualified players</strong> have played at least 14 of 27 games
       (50%) and 15 minutes a game.</li>
+    <li id="percentiles"><strong>Percentiles are different: they are ranks.</strong> On a player page, 92 means he beats about 92% of the
+      players in the league with that stat, however big or small the lead. They count everyone, including players with few minutes. "At a
+      glance" reads the same percentiles.</li>
     <li><strong>Read the tiers, not the decimals.</strong> Ranks are stable; raw ratings drift as everyone's stats change.</li>
   </ul>
 </section>
@@ -238,8 +241,11 @@
       shrunk toward replacement over his first 250 minutes, times his share of 48 minutes.
       His chance to play comes from Basketball-Reference's injury report that morning: Out 0%, Doubtful
       25%, Questionable or Day To Day 50%, Probable
-      75%. A player who isn't listed is expected to play as often as he did in his team's last
-      5 games. So a star who has missed half the season and is out again moves the line by about
+      75%. Many notes are
+      about one game only ("out for Monday's game"). For a later game, and for a player who isn't listed, the model goes by his team's games:
+      if he played the last one he is expected to play; after missing 1, 2, 3 or 4 or more in a row he is given
+53%, 37%, 24%, 12%, which is how often
+      regulars have played the next game this season. So a star who has missed half the season and is out again moves the line by about
       half his value, and a player back from a long absence adds to it. Players whose effect is at least
       0.5 points are named. Late scratches after the morning report aren't seen.</dd>
     <dt id="rest">Rest and travel</dt>
