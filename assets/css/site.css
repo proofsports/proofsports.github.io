@@ -731,3 +731,43 @@ a:hover { color: var(--accent-fg); text-decoration-color: currentColor; }
 }
 .data-table .c-notes { white-space: normal; min-width: 13rem; font-size: var(--text-sm); line-height: 1.4; }
 .data-table th.c-notes { min-width: 0; }
+
+/* ── finishing touches (2026-12-16) ─────────────────────────────────────────────────────────── */
+::selection { background: var(--on-accent-bg); color: var(--on-accent-fg); }
+.badge { letter-spacing: 0; }
+h1 .badge { font-size: max(.3em, .8rem); padding: .2em .6em; }
+.profile-head .meta span + span::before { margin: 0 .5em 0 .25em; }      /* here the space before the dot is in the markup */
+
+/* header search: a pill like the buttons beside it, with a magnifier drawn from two borders */
+.header-search .header-search__input { border-radius: 999px; padding-left: 2.5rem; }
+.header-search .picker::before, .header-search .picker::after { content: ""; position: absolute; pointer-events: none; z-index: 1; }
+.header-search .picker::before { left: 1rem; top: calc(50% - .45rem); width: .7rem; height: .7rem; border: 2px solid var(--color-muted); border-radius: 50%; }
+.header-search .picker::after { left: 1.6rem; top: calc(50% + .25rem); width: .4rem; height: 2px; background: var(--color-muted); transform: rotate(45deg); }
+.header-search .picker:focus-within::before { border-color: var(--color-accent); }
+.header-search .picker:focus-within::after { background: var(--color-accent); }
+
+/* the ring on the #1 card stays below its score bar; on the home page it fills the tall card */
+.leader__ring { right: -2.4rem; bottom: -6.4rem; }
+@media (min-width: 900px) { .preview__leaders .leader__ring { width: 17rem; right: -3.5rem; bottom: -4rem; opacity: .7; } }
+
+.data-table tbody tr:first-child td.c-rank { color: var(--accent-card-fg); }
+#contract th:last-child, #contract td:last-child { text-align: right; }
+.table-source + .stat-list { margin-top: var(--space-4); }
+.views__button, .days__step, .menu-toggle, .tabs__tab { transition: background-color .15s, color .15s, border-color .15s; }
+.views__button:hover, .days__step:hover, .menu-toggle:hover { border-color: var(--color-accent); }
+
+@media (max-width: 760px) { .js .menu__list { display: grid; grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) {
+  .records__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } .records__list .record:last-child { grid-column: 1 / -1; }
+  .record__wl { font-size: 1.9rem; }
+  .data-table .c-spread { white-space: normal; }
+  .data-table:not(:has(.c-final)) td.c-spread { white-space: nowrap; }      /* result days need the room */
+}
+
+/* one quiet entrance: bars fill and the player's ring eases into place */
+@media (prefers-reduced-motion: no-preference) {
+  .leader .meter > span, .rating .meter > span, .pctl__bar > span { transform-origin: left; animation: fill .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .profile-head__ring .ring, .h2h-card__ring .ring { animation: settle .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  @keyframes settle { from { transform: scale(.9); } }
+}
