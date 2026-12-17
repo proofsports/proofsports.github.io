@@ -227,13 +227,13 @@
       1.5 points for the home team. In that margin a win counts for at most
       15 points, so garbage time in a blowout doesn't inflate a team's rating (Team Rankings use full
       margins). The win chance assumes the projected margin is off by
-      15 points on a typical night. The model spread is the projected margin, written like a betting line with the
-      favored team: "MEM −14.2" means the model has Memphis by 14.2 ("PK" for a projected tie). It is the model's own number, not a
+      15 points on a typical night. The model spread is the projected margin to the nearest half point, written like a betting line with the
+      favored team: "MEM −14.0" means the model has Memphis by 14 ("PK" for a projected tie). It is the model's own number, not a
       sportsbook line. The <strong>model moneylines</strong> are fair American odds for the win chance, with no bookmaker's
       cut: a favorite at chance p is −100p/(1−p) ("−233" at 70%: bet $233 to win $100), an underdog +100(1−p)/p ("+233" at 30%),
       "EVEN" at 50%. Sportsbook lines include their cut, so both sides of a real line look a little worse than these.
       Each pick, its spread and its moneylines are locked at tip-off. Once a game is final: <strong>pick won</strong> if the picked
-      team won; <strong>spread right</strong> if it won by more than the model spread; <strong>off by</strong> is the picked team's
+      team won; <strong>spread right</strong> if it won by more than the model spread, or a <strong>push</strong> if by exactly that; <strong>off by</strong> is the picked team's
       actual margin minus the model spread (+ means it did better than projected).</dd>
     <dt id="lineups">Who's in and who's out</dt>
     <dd>A team's rating already holds each player in proportion to the games he has played. For each game, every player moves his
