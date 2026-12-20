@@ -5,6 +5,10 @@
    his own percentiles, and page headers carry the same ridges. Sport-neutral: nothing here is specific to
    basketball.
 
+   Lime means one thing (2026-12-18): the leader, the pick or the better player (a #1 rank, the top tier,
+   a lead in Head-to-Head), plus focus and the primary button. Selected tabs and view buttons are light
+   (--on-select-*); labels, small tags and record percentages are muted.
+
    `python -m proof check` tests every --*-fg / --*-bg pair below (and text, muted and link against
    bg and surface) for WCAG AA contrast, so a colour change that hurts readability fails the check. */
 :root {
@@ -24,6 +28,8 @@
   --on-accent-fg: #07110b; --on-accent-bg: #b9f53c;
   --accent-fg: #b9f53c;    --accent-bg: #060a08;
   --accent-card-fg: #b9f53c; --accent-card-bg: #0e1512;
+  /* a selected control (tab, view button): light, so lime stays for the leader, the pick and the better player */
+  --on-select-fg: #060a08; --on-select-bg: #f0f6f2;
 
   /* deep green blocks: page headers, the top card, the winner's card */
   --on-deep-fg: #f0f6f2;       --on-deep-bg: #0c3a27;
